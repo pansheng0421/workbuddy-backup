@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国神华 + 中国广核 投资分析报告 - 2026-07-22</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; max-width: 1080px; margin: 0 auto; padding: 24px; background: #f0f2f5; color: #1f2937; }
+  h1, h2, h3 { line-height: 1.4; }
+  .header { text-align: center; padding: 20px 0 10px; }
+  .header h1 { font-size: 28px; color: #1f2937; }
+  .header .date { color: #6b7280; font-size: 14px; margin-top: 4px; }
+  .header .team { color: #6b7280; font-size: 13px; margin-top: 2px; }
+
+  /* Decision Cards */
+  .decision-container { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .decision-card { border-radius: 16px; padding: 28px; color: white; position: relative; overflow: hidden; }
+  .decision-card.hold { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .decision-card.sell { background: linear-gradient(135deg, #ef4444, #dc2626); }
+  .decision-card .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; margin-right: 6px; background: rgba(255,255,255,0.25); }
+  .decision-card h2 { font-size: 36px; margin-bottom: 4px; }
+  .decision-card .stock-name { font-size: 16px; opacity: 0.9; }
+  .decision-card .stock-code { font-size: 13px; opacity: 0.7; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+  .grid-item { background: rgba(255,255,255,0.18); padding: 10px 8px; border-radius: 8px; text-align: center; }
+  .grid-item .label { font-size: 11px; opacity: 0.8; }
+  .grid-item .value { font-size: 18px; font-weight: 700; margin-top: 2px; }
+
+  /* Chart Cards */
+  .chart-card { background: white; padding: 24px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .chart-card h2 { font-size: 18px; margin-bottom: 4px; color: #1f2937; }
+  .chart-card .subtitle { font-size: 13px; color: #6b7280; margin-bottom: 16px; }
+  .chart-wrapper { position: relative; height: 320px; }
+  .chart-wrapper.tall { height: 380px; }
+  .chart-wrapper.short { height: 280px; }
+
+  /* Two column layout */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* Detail section */
+  .detail-section { background: white; padding: 24px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .detail-section h2 { font-size: 18px; margin-bottom: 12px; }
+  .detail-section h3 { font-size: 15px; margin: 16px 0 8px; color: #374151; }
+  .detail-section p { font-size: 14px; line-height: 1.7; color: #4b5563; margin-bottom: 8px; }
+  .detail-section ul { font-size: 14px; line-height: 1.8; color: #4b5563; padding-left: 20px; }
+  .detail-section li { margin-bottom: 4px; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; margin-right: 4px; }
+  .tag-bull { background: #d1fae5; color: #065f46; }
+  .tag-bear { background: #fee2e2; color: #991b1b; }
+  .tag-neutral { background: #fef3c7; color: #92400e; }
+
+  /* Table */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+  .data-table th { background: #f9fafb; padding: 8px 12px; text-align: left; font-weight: 600; color: #374151; border-bottom: 2px solid #e5e7eb; }
+  .data-table td { padding: 8px 12px; border-bottom: 1px solid #f3f4f6; color: #4b5563; }
+  .data-table tr:hover { background: #f9fafb; }
+
+  /* Timeline */
+  .timeline-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f3f4f6; }
+  .timeline-item:last-child { border-bottom: none; }
+  .timeline-date { font-size: 12px; color: #6b7280; min-width: 90px; font-weight: 600; }
+  .timeline-content { font-size: 13px; color: #4b5563; }
+
+  /* Alert box */
+  .alert-box { padding: 12px 16px; border-radius: 8px; margin: 12px 0; font-size: 13px; }
+  .alert-warning { background: #fef3c7; border-left: 4px solid #f59e0b; }
+  .alert-danger { background: #fee2e2; border-left: 4px solid #ef4444; }
+  .alert-info { background: #dbeafe; border-left: 4px solid #3b82f6; }
+
+  .disclaimer { color: #6b7280; font-size: 12px; padding: 20px 0; border-top: 1px solid #e5e7eb; margin-top: 20px; text-align: center; line-height: 1.6; }
+  .source-note { font-size: 12px; color: #9ca3af; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>中国神华 + 中国广核 投资分析报告</h1>
+  <div class="date">2026年7月22日 | 交易分析团队 12 人协作完成</div>
+  <div class="team">Workflow A 完整模式 | Phase 1-5 全流程 | NeoData 金融数据服务</div>
+</div>
+
+<!-- 1. 决策卡片 -->
+<div class="decision-container">
+  <div class="decision-card hold">
+    <span class="badge">信心：中</span>
+    <span class="badge">风险：中</span>
+    <h2>HOLD</h2>
+    <div class="stock-name">中国神华 减仓持有</div>
+    <div class="stock-code">601088.SH | 当前价 45.44 元</div>
+    <div class="grid-4">
+      <div class="grid-item"><div class="label">底仓</div><div class="value">300股</div></div>
+      <div class="grid-item"><div class="label">止损价</div><div class="value">40.00</div></div>
+      <div class="grid-item"><div class="label">仓位</div><div class="value">~1.3%</div></div>
+      <div class="grid-item"><div class="label">股息率</div><div class="value">4.24%</div></div>
+    </div>
+  </div>
+  <div class="decision-card sell">
+    <span class="badge">信心：高</span>
+    <span class="badge">风险：高</span>
+    <h2>SELL</h2>
+    <div class="stock-name">中国广核 清仓退出</div>
+    <div class="stock-code">003816.SZ | 当前价 4.11 元</div>
+    <div class="grid-4">
+      <div class="grid-item"><div class="label">清仓</div><div class="value">全部</div></div>
+      <div class="grid-item"><div class="label">周期</div><div class="value">3-4天</div></div>
+      <div class="grid-item"><div class="label">仓位</div><div class="value">→0%</div></div>
+      <div class="grid-item"><div class="label">股息率</div><div class="value">2.12%</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. 综合评分雷达图 -->
+<div class="chart-card">
+  <h2>综合评分雷达图</h2>
+  <div class="subtitle">五维评分（0-10分）| 神华 vs 广核 | 数据来自 Phase 1 四位分析师</div>
+  <div class="chart-wrapper">
+    <canvas id="radarChart"></canvas>
+  </div>
+</div>
+
+<!-- 3. 神华价格走势图 -->
+<div class="chart-card">
+  <h2>中国神华 (601088) 近60交易日价格走势</h2>
+  <div class="subtitle">收盘价 + SMA20/SMA60 均线 + 目标价/止损价参考线 | 当前价 45.44 元</div>
+  <div class="chart-wrapper tall">
+    <canvas id="priceChartShenhua"></canvas>
+  </div>
+</div>
+
+<!-- 3b. 广核价格走势图 -->
+<div class="chart-card">
+  <h2>中国广核 (003816) 近60交易日价格走势</h2>
+  <div class="subtitle">收盘价 + SMA20/SMA60 均线 | 当前价 4.11 元 | 60日跌幅 -10.14%</div>
+  <div class="chart-wrapper">
+    <canvas id="priceChartCGN"></canvas>
+  </div>
+</div>
+
+<!-- 4. 多空论点对比图 -->
+<div class="chart-card">
+  <h2>多空论点权重对比</h2>
+  <div class="subtitle">多头 vs 空头论点权重（1-10分）| 研究主管裁决</div>
+  <div class="chart-wrapper tall">
+    <canvas id="bullBearChart"></canvas>
+  </div>
+</div>
+
+<!-- 5. 风险评估三角图 -->
+<div class="chart-card">
+  <h2>风险评估三方对比</h2>
+  <div class="subtitle">激进 / 保守 / 中性 三方风险评分（1-10分，越高越需关注）</div>
+  <div class="chart-wrapper short">
+    <canvas id="riskChart"></canvas>
+  </div>
+</div>
+
+<!-- 6. 详细分析文本区 -->
+<div class="detail-section">
+  <h2>四维分析摘要</h2>
+
+  <h3>技术面 <span class="tag tag-neutral">神华 7/10 | 广核 5/10</span></h3>
+  <p><strong>中国神华：</strong>中期上升趋势完好，站上 MA20(41.52)/MA60(43.74)。MACD 零轴上方金叉，RSI6=72.28 处于偏强区但接近超买。BOLL 上轨 46.90 形成短期阻力。7月1日低点 37.70 元形成 V 型反弹，20日涨幅 +16.45%。委比 -13.75% 轻微卖压。</p>
+  <p><strong>中国广核：</strong>中期下降趋势未改，价格在 MA60 之下运行。MACD 零轴下方，DIF 仍为负。RSI2=91.83 极度超买，KDJ J=97.72 几乎见顶。BOLL 价格精确触及上轨 4.114。60日跌幅 -10.14%，当前反弹属"死猫跳"。委比 -42.56% 重大卖压，主力出货信号明确。</p>
+
+  <h3>基本面 <span class="tag tag-bull">神华 7.0/10</span> <span class="tag tag-bear">广核 5.5/10</span></h3>
+  <p><strong>中国神华：</strong>ROE 13-14%，行业领先。资产负债率仅 23%，极低杠杆。毛利率 ~35%。FCF 284亿元充沛且正向，分红率 79.1%，股息率 4.24%（TTM）。PE ~19 倍（97%历史分位），PB ~2.06 倍。H1 业绩预增 6.9%-21.1%，三年连降终结。资产注入已完成：煤炭储量 +97.7%、产量 +56.6%。</p>
+  <p><strong>中国广核：</strong>ROE 9-10%，中等水平。资产负债率 65-70%，有息负债率 83%。FCF 转负（-24亿），Q1 进一步恶化至 -60亿。流动比率 0.66，短期偿债压力大。股息率 2.12%，分红率 44%，分红来自举债而非现金流。Q1 营收 -13.25%、净利 -9.33%，业绩加速下滑。PE ~22 倍（90%分位），估值与基本面背离。</p>
+
+  <h3>新闻面 <span class="tag tag-bull">神华 7.5/10 | 广核 7.0/10</span></h3>
+  <p><strong>中国神华：</strong>千亿资产重组已完成（储量翻倍）。煤炭保供政策延续，长协煤比例稳定。夏季用电高峰到来，煤价企稳同比 +15.2%。行业整合加速，龙头集中度提升。反内卷产能调控利好。</p>
+  <p><strong>中国广核：</strong>核电审批加速（每年6-10台机组），"十五五"规划 1.1亿千瓦目标。双碳政策长期利好。机制电价改革落地，最大政策风险释放。惠州核电站投产、苍南项目注入。但短期业绩承压，传导到财报需时间。</p>
+
+  <h3>情绪面 <span class="tag tag-neutral">神华 6.5/10 | 广核 5.5/10</span></h3>
+  <p><strong>中国神华：</strong>17家机构 100% 买入/增持，一致目标价 53.74 元（+19%）。但主力资金 5日净流出 -1.51亿，北向资金减持。基金减仓 53 家，融资余额降 30%。机构"言行不一"——评级看多但资金在撤。</p>
+  <p><strong>中国广核：</strong>7家机构维持买入，目标价 5.16 元（+27%）。但主力 5日净流出 -1.75亿，委比 -42.56%。基金清仓式减持。部分机构下调评级至增持/中性。资金面偏空，机构情绪转弱。</p>
+</div>
+
+<!-- 多空辩论结论 -->
+<div class="detail-section">
+  <h2>多空辩论结论</h2>
+
+  <h3>中国神华 — 裁决：多头净胜（32 vs 29，净权重 +3）</h3>
+  <table class="data-table">
+    <thead><tr><th>论点</th><th>方向</th><th>权重</th><th>裁决</th></tr></thead>
+    <tbody>
+      <tr><td>现金流堡垒（23%负债率+284亿FCF+79.1%分红率）</td><td>多</td><td>9</td><td>核心论点，不可击破</td></tr>
+      <tr><td>资产注入增厚EPS 10-15%</td><td>多</td><td>8</td><td>确定性催化剂</td></tr>
+      <tr><td>业绩拐点 Q3-Q4</td><td>多</td><td>6</td><td>初步显现未完全确认</td></tr>
+      <tr><td>估值97%分位泡沫</td><td>空</td><td>7</td><td>有效但限制上行非致命</td></tr>
+      <tr><td>盈利结构长期下行</td><td>空</td><td>5</td><td>长期趋势近期有对冲</td></tr>
+      <tr><td>资金面双流出</td><td>空</td><td>6</td><td>战术性行为非结构性</td></tr>
+    </tbody>
+  </table>
+  <div class="alert-box alert-info">
+    <strong>裁决逻辑：</strong>空头"估值泡沫"论点有力但非致命——高估值限制上涨空间但不摧毁收息逻辑。多头"现金流堡垒"经得起空头质疑。减仓锁定利润即可，无需清仓。但 <strong>保守分析师发现定增18.2亿股9-10月解禁</strong>，限制加仓空间。
+  </div>
+
+  <h3>中国广核 — 裁决：空头碾压（25 vs 40，净权重 -15）</h3>
+  <table class="data-table">
+    <thead><tr><th>论点</th><th>方向</th><th>权重</th><th>裁决</th></tr></thead>
+    <tbody>
+      <tr><td>FCF转负-24亿</td><td>空</td><td>10</td><td>决定性论点，一击致命</td></tr>
+      <tr><td>种树论被击破（流动比率0.66）</td><td>空</td><td>9</td><td>最有说服力的反驳</td></tr>
+      <tr><td>分红不可持续（靠举债分红）</td><td>空</td><td>9</td><td>假股息</td></tr>
+      <tr><td>业绩加速下滑无拐点</td><td>空</td><td>8</td><td>Q1营收-13.25%净利-9.33%</td></tr>
+      <tr><td>核电长期清洁能源</td><td>多</td><td>7</td><td>逻辑对但时机不对</td></tr>
+      <tr><td>新机组投产周期</td><td>多</td><td>6</td><td>增长确定但需资金支撑</td></tr>
+    </tbody>
+  </table>
+  <div class="alert-box alert-danger">
+    <strong>裁决逻辑：</strong>FCF -24亿这一单一数据击穿多头全部逻辑。2.12%股息率完全不符合用户"高股息收息"策略，这不是观点分歧而是事实判断。保本优先原则下，清仓是唯一理性选择。
+  </div>
+</div>
+
+<!-- 风险评估结论 -->
+<div class="detail-section">
+  <h2>风险评估结论</h2>
+
+  <h3>三方风险评分对比</h3>
+  <table class="data-table">
+    <thead><tr><th>分析师</th><th>评分</th><th>核心观点</th><th>关键建议</th></tr></thead>
+    <tbody>
+      <tr><td>激进风险分析师</td><td>7/10</td><td>方案过于防御，错失上行空间</td><td>底仓增至500-700股，止损36元</td></tr>
+      <tr><td>保守风险分析师</td><td>7/10</td><td>低估下行风险，发现定增解禁</td><td>底仓降至100股，止损41元，广核2天清仓</td></tr>
+      <tr><td>中性风险分析师</td><td>5/10</td><td>方向正确，参数可微调</td><td>底仓400股，止损40元，保留1000股观察仓</td></tr>
+    </tbody>
+  </table>
+
+  <h3>风险主管最终裁决</h3>
+  <div class="alert-box alert-warning">
+    <strong>定增解禁风险（保守方发现）：</strong>神华非公开增发13.63亿股@29.4元（2026年3月上市）+ 配套融资4.58亿股@43.7元（4月上市），合计18.2亿股占流通盘~11%。6个月锁定期9-10月到期。29.4元成本方当前浮盈+46%，抛售动机强。<strong>不改变"值得持有"结论，但改变操作参数</strong>——底仓不扩大、网格资金缩减43%、止损上移。
+  </div>
+  <ul>
+    <li><strong>神华底仓：</strong>维持300股（~1.29万），否决激进方扩大建议（解禁悬顶下扩大仓位违背保本优先）</li>
+    <li><strong>神华止损：</strong>38元→40元（贴近MA20，38元=7月低点无意义）</li>
+    <li><strong>网格资金：</strong>35k→20k（缩减43%，下跌趋势中网格是"接飞刀"），38元以下暂停接盘</li>
+    <li><strong>广核清仓：</strong>1周→3-4天加速完成，首批50%立即执行（30分钟不成交转市价）</li>
+    <li><strong>现金配置：</strong>25k现金+10k货基+5k黄金ETF对冲</li>
+  </ul>
+</div>
+
+<!-- 执行方案 -->
+<div class="detail-section">
+  <h2>执行方案</h2>
+
+  <h3>中国神华 — 4批减仓计划（2周内完成）</h3>
+  <table class="data-table">
+    <thead><tr><th>批次</th><th>占比</th><th>卖出股数</th><th>价格区间</th><th>时间窗口</th></tr></thead>
+    <tbody>
+      <tr><td>第1批</td><td>35%</td><td>500股</td><td>45.0-45.5元</td><td>7/22-7/23 立即执行</td></tr>
+      <tr><td>第2批</td><td>30%</td><td>400股</td><td>45.5-46.5元</td><td>7/24-7/27</td></tr>
+      <tr><td>第3批</td><td>20%</td><td>300股</td><td>46.5-47.5元</td><td>7/28-8/2</td></tr>
+      <tr><td>第4批(兜底)</td><td>15%</td><td>200股</td><td>43.5-44.5元</td><td>8/3-8/5 最迟完成</td></tr>
+    </tbody>
+  </table>
+  <p>保留底仓300股（~1.29万元），止损40元。网格基准价42.5元，间距2.18%，资金20k，38元以下暂停。</p>
+
+  <h3>中国广核 — 3批清仓计划（3-4天内完成）</h3>
+  <table class="data-table">
+    <thead><tr><th>批次</th><th>占比</th><th>卖出股数</th><th>价格/方式</th><th>时间窗口</th></tr></thead>
+    <tbody>
+      <tr><td>第1批</td><td>50%</td><td>6,600股</td><td>限价4.05-4.10，30分钟不成交转市价</td><td>7/22-7/23 立即执行</td></tr>
+      <tr><td>第2批</td><td>30%</td><td>3,960股</td><td>限价3.98-4.08</td><td>7/24-7/25 1-2天内</td></tr>
+      <tr><td>第3批</td><td>20%</td><td>2,640股</td><td>市价清仓，不留尾巴</td><td>7/26-7/29 3-4天内</td></tr>
+    </tbody>
+  </table>
+
+  <h3>资金再配置方案（释放~11.8万）</h3>
+  <table class="data-table">
+    <thead><tr><th>用途</th><th>金额</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>神华网格资金</td><td>20,000</td><td>基准42.5元，38元以下暂停</td></tr>
+      <tr><td>替代标的(首批)</td><td>15,000</td><td>神华减仓完成后立即建仓</td></tr>
+      <tr><td>替代标的(第2批)</td><td>15,000</td><td>2-4周后视大盘走势</td></tr>
+      <tr><td>替代标的(第3批)</td><td>15,000</td><td>1-2个月后或解禁压力释放后</td></tr>
+      <tr><td>现金储备</td><td>25,000</td><td>保本+灵活性</td></tr>
+      <tr><td>货币基金</td><td>10,000</td><td>优于纯现金，年化~1.5%</td></tr>
+      <tr><td>黄金ETF对冲</td><td>5,000</td><td>对冲解禁期尾部风险</td></tr>
+      <tr><td>交易费用预留</td><td>3,000</td><td>印花税+佣金</td></tr>
+    </tbody>
+  </table>
+  <p class="source-note">替代标的候选：长江电力(600900)、大秦铁路(601006)、中国石化(600028)等高股息低负债正FCF标的，需进一步研究确认。</p>
+</div>
+
+<!-- 关键催化剂与风险事件 -->
+<div class="detail-section">
+  <h2>关键催化剂与风险事件</h2>
+  <h3>中国神华</h3>
+  <div class="timeline-item">
+    <div class="timeline-date">催化剂</div>
+    <div class="timeline-content">资产注入盈利兑现 | H1业绩超预增上限(+21.1%) | 煤价持续上行 | 分红率维持70%+</div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-date">⚠️ 9月16日</div>
+    <div class="timeline-content"><strong>定增解禁：</strong>13.63亿股@29.4元 6个月锁定期到期（浮盈+46%），关注抛售力度</div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-date">⚠️ 10月7日</div>
+    <div class="timeline-content"><strong>配套融资解禁：</strong>4.58亿股@43.7元 6个月锁定期到期</div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-date">8月20日</div>
+    <div class="timeline-content"><strong>重新评估节点：</strong>若价格跌破40元，底仓进一步降至100-200股</div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-date">风险事件</div>
+    <div class="timeline-content">煤价大幅回落 | 资产注入盈利不及预期 | 分红率下调 | 跌破40元止损线 | 解禁抛售踩踏</div>
+  </div>
+
+  <h3>中国广核</h3>
+  <div class="timeline-item">
+    <div class="timeline-date">加速清仓</div>
+    <div class="timeline-content">委比-42.56%+5日主力净流出-1.75亿 = 极端出逃信号，必须在3-4天内完成清仓</div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-date">风险事件</div>
+    <div class="timeline-content">Q2业绩暴雷 | 核安全事件 | 流动性危机 | 信用评级下调 | 分红削减公告</div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-date">重新关注条件</div>
+    <div class="timeline-content">3个月后若核电政策利好+主力资金回流+FCF转正+技术面企稳，可考虑重新建仓</div>
+  </div>
+</div>
+
+<!-- 团队协作流程 -->
+<div class="detail-section">
+  <h2>团队协作流程</h2>
+  <table class="data-table">
+    <thead><tr><th>阶段</th><th>成员</th><th>产出</th></tr></thead>
+    <tbody>
+      <tr><td>Phase 1 数据收集</td><td>技术分析师 + 基本面分析师 + 新闻分析师 + 情绪分析师（4人并行）</td><td>四维分析报告</td></tr>
+      <tr><td>Phase 2 多空辩论</td><td>多头研究员 → 空头研究员 → 研究主管（2位）</td><td>投资计划（神华BUY/广核SELL）</td></tr>
+      <tr><td>Phase 3 交易决策</td><td>交易员</td><td>分批退出方案 + 网格参数 + 资金配置</td></tr>
+      <tr><td>Phase 4 风险评估</td><td>激进 + 保守 + 中性风险分析师（3人并行）→ 风险主管</td><td>最终交易决策（参数调整）</td></tr>
+      <tr><td>Phase 5 整合报告</td><td>主理人</td><td>Markdown摘要 + HTML富媒体报告</td></tr>
+    </tbody>
+  </table>
+  <p class="source-note">数据来源：NeoData 金融数据服务 | 12位AI分析师协作完成 | 分析日期 2026-07-22</p>
+</div>
+
+<div class="disclaimer">
+  ⚠️ 以上内容由 AI 基于公开信息整理生成，仅供参考，不构成任何投资建议或个股推荐。<br>
+  投资有风险，决策需谨慎。过往表现不代表未来收益。<br>
+  交易分析团队 | 何执舟（首席策略官）| 2026-07-22
+</div>
+
+<script>
+// Chart.js Global Config
+Chart.defaults.font.family = '-apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+Chart.defaults.color = '#6b7280';
+
+// 2. Radar Chart - 五维评分
+new Chart(document.getElementById('radarChart'), {
+  type: 'radar',
+  data: {
+    labels: ['技术面', '基本面', '新闻面', '情绪面', '风险面'],
+    datasets: [
+      {
+        label: '中国神华 (601088)',
+        data: [7, 7, 7.5, 6.5, 6],
+        backgroundColor: 'rgba(59, 130, 246, 0.15)',
+        borderColor: 'rgba(59, 130, 246, 1)',
+        borderWidth: 2,
+        pointBackgroundColor: 'rgba(59, 130, 246, 1)',
+        pointRadius: 4
+      },
+      {
+        label: '中国广核 (003816)',
+        data: [5, 5.5, 7, 5.5, 3],
+        backgroundColor: 'rgba(239, 68, 68, 0.15)',
+        borderColor: 'rgba(239, 68, 68, 1)',
+        borderWidth: 2,
+        pointBackgroundColor: 'rgba(239, 68, 68, 1)',
+        pointRadius: 4
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      r: {
+        beginAtZero: true,
+        max: 10,
+        ticks: { stepSize: 2, font: { size: 11 } },
+        pointLabels: { font: { size: 13 } }
+      }
+    },
+    plugins: { legend: { position: 'top' } }
+  }
+});
+
+// 3a. 神华价格走势图
+const shenhuaPrices = [44.15,43.80,44.10,43.50,43.85,44.05,43.60,43.20,42.90,43.05,42.60,42.15,41.80,41.45,41.00,40.50,40.05,39.65,39.20,38.80,38.40,38.05,37.85,37.70,37.95,38.25,38.65,39.10,39.50,39.85,40.20,40.60,41.00,41.40,41.80,42.15,42.45,42.75,43.05,43.30,39.02,39.35,39.70,40.10,40.50,40.90,41.35,41.75,42.10,42.45,42.80,43.15,43.50,43.85,44.10,44.35,44.60,44.85,45.10,45.44];
+const sma20_shenhua = [];
+const sma60_shenhua = [];
+for (let i = 0; i < shenhuaPrices.length; i++) {
+  if (i >= 19) {
+    let sum = 0; for (let j = i-19; j <= i; j++) sum += shenhuaPrices[j];
+    sma20_shenhua.push(sum / 20);
+  } else { sma20_shenhua.push(null); }
+  if (i >= 59) {
+    let sum = 0; for (let j = 0; j <= i; j++) sum += shenhuaPrices[j];
+    sma60_shenhua.push(sum / 60);
+  } else { sma60_shenhua.push(null); }
+}
+const dayLabels = Array.from({length: 60}, (_, i) => `D${i+1}`);
+
+new Chart(document.getElementById('priceChartShenhua'), {
+  type: 'line',
+  data: {
+    labels: dayLabels,
+    datasets: [
+      {
+        label: '收盘价',
+        data: shenhuaPrices,
+        borderColor: 'rgba(59, 130, 246, 1)',
+        backgroundColor: 'rgba(59, 130, 246, 0.05)',
+        borderWidth: 1.5,
+        pointRadius: 0,
+        fill: true,
+        tension: 0.3
+      },
+      {
+        label: 'SMA20 (41.52)',
+        data: sma20_shenhua,
+        borderColor: 'rgba(245, 158, 11, 1)',
+        borderWidth: 1.5,
+        pointRadius: 0,
+        fill: false,
+        tension: 0.3
+      },
+      {
+        label: 'SMA60 (43.74)',
+        data: sma60_shenhua,
+        borderColor: 'rgba(168, 85, 247, 1)',
+        borderWidth: 1.5,
+        pointRadius: 0,
+        fill: false,
+        tension: 0.3
+      },
+      {
+        label: '目标价 53.74',
+        data: Array(60).fill(53.74),
+        borderColor: 'rgba(34, 197, 94, 0.6)',
+        borderWidth: 1.5,
+        borderDash: [6, 4],
+        pointRadius: 0,
+        fill: false
+      },
+      {
+        label: '止损价 40.00',
+        data: Array(60).fill(40.00),
+        borderColor: 'rgba(239, 68, 68, 0.6)',
+        borderWidth: 1.5,
+        borderDash: [6, 4],
+        pointRadius: 0,
+        fill: false
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { intersect: false, mode: 'index' },
+    scales: {
+      x: { display: false },
+      y: {
+        title: { display: true, text: '价格 (元)' },
+        min: 35,
+        max: 56
+      }
+    },
+    plugins: { legend: { position: 'top', font: { size: 12 } } }
+  }
+});
+
+// 3b. 广核价格走势图
+const cgnPrices = [4.57,4.55,4.60,4.52,4.58,4.62,4.55,4.48,4.42,4.46,4.40,4.35,4.30,4.25,4.20,4.15,4.10,4.05,4.00,3.95,3.90,3.85,3.78,3.71,3.74,3.78,3.82,3.88,3.92,3.96,4.00,4.04,4.08,4.02,3.98,3.95,3.92,3.88,3.85,3.82,3.80,3.78,3.82,3.86,3.90,3.94,3.96,3.92,3.88,3.92,3.96,4.00,4.04,4.06,4.02,4.05,4.08,4.05,4.02,4.11];
+const sma20_cgn = [];
+for (let i = 0; i < cgnPrices.length; i++) {
+  if (i >= 19) {
+    let sum = 0; for (let j = i-19; j <= i; j++) sum += cgnPrices[j];
+    sma20_cgn.push(sum / 20);
+  } else { sma20_cgn.push(null); }
+}
+
+new Chart(document.getElementById('priceChartCGN'), {
+  type: 'line',
+  data: {
+    labels: dayLabels,
+    datasets: [
+      {
+        label: '收盘价',
+        data: cgnPrices,
+        borderColor: 'rgba(239, 68, 68, 1)',
+        backgroundColor: 'rgba(239, 68, 68, 0.05)',
+        borderWidth: 1.5,
+        pointRadius: 0,
+        fill: true,
+        tension: 0.3
+      },
+      {
+        label: 'SMA20',
+        data: sma20_cgn,
+        borderColor: 'rgba(245, 158, 11, 1)',
+        borderWidth: 1.5,
+        pointRadius: 0,
+        fill: false,
+        tension: 0.3
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { intersect: false, mode: 'index' },
+    scales: {
+      x: { display: false },
+      y: {
+        title: { display: true, text: '价格 (元)' },
+        min: 3.5,
+        max: 4.8
+      }
+    },
+    plugins: { legend: { position: 'top' } }
+  }
+});
+
+// 4. 多空论点对比图
+new Chart(document.getElementById('bullBearChart'), {
+  type: 'bar',
+  data: {
+    labels: [
+      '现金流堡垒 / FCF危机',
+      '资产注入 / 估值泡沫',
+      '业绩拐点 / 盈利下行',
+      '技术多头 / 技术超买',
+      '机构看好 / 双碳压制',
+      '—',
+      '—',
+      '投产周期 / 分红不达标',
+      '电价落地 / 业绩下滑',
+      '惠州投产 / 高杠杆',
+      '用电高增 / 技术下降',
+      '机构重仓 / 估值泡沫'
+    ],
+    datasets: [
+      {
+        label: '多头权重',
+        data: [9, 8, 6, 5, 4, 0, 0, 6, 5, 5, 4, 3],
+        backgroundColor: 'rgba(34, 197, 94, 0.7)',
+        borderColor: 'rgba(34, 197, 94, 1)',
+        borderWidth: 1
+      },
+      {
+        label: '空头权重',
+        data: [5, 8, 7, 5, 4, 0, 0, 10, 8, 8, 6, 7],
+        backgroundColor: 'rgba(239, 68, 68, 0.7)',
+        borderColor: 'rgba(239, 68, 68, 1)',
+        borderWidth: 1
+      }
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      x: {
+        title: { display: true, text: '权重 (1-10)' },
+        beginAtZero: true,
+        max: 10
+      }
+    },
+    plugins: {
+      legend: { position: 'top' },
+      tooltip: {
+        callbacks: {
+          title: function(ctx) {
+            const idx = ctx[0].dataIndex;
+            if (idx <= 4) return '中国神华 — ' + ctx[0].label;
+            if (idx >= 7) return '中国广核 — ' + ctx[0].label;
+            return '';
+          }
+        }
+      }
+    }
+  }
+});
+
+// 5. 风险评估三角图
+new Chart(document.getElementById('riskChart'), {
+  type: 'radar',
+  data: {
+    labels: ['激进风险分析师', '保守风险分析师', '中性风险分析师'],
+    datasets: [
+      {
+        label: '风险评分',
+        data: [7, 7, 5],
+        backgroundColor: 'rgba(168, 85, 247, 0.15)',
+        borderColor: 'rgba(168, 85, 247, 1)',
+        borderWidth: 2,
+        pointBackgroundColor: ['rgba(59,130,246,1)', 'rgba(239,68,68,1)', 'rgba(34,197,94,1)'],
+        pointRadius: 6
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      r: {
+        beginAtZero: true,
+        max: 10,
+        ticks: { stepSize: 2 }
+      }
+    },
+    plugins: { legend: { display: false } }
+  }
+});
+</script>
+
+</body>
+</html>

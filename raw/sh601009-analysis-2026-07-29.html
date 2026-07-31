@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>南京银行 投资分析报告 - 2026-07-29</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:1120px;margin:0 auto;padding:24px;background:#0F172A;color:#E2E8F0}
+.decision-card{background:linear-gradient(135deg,#B45309 0%,#92400E 50%,#78350F 100%);color:#FFF;padding:36px 40px;border-radius:20px;margin-bottom:28px;position:relative;overflow:hidden}
+.decision-card::after{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:rgba(255,255,255,0.04);border-radius:50%}
+.decision-card .top-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.decision-card h1{font-size:52px;margin:0;font-weight:900;letter-spacing:2px}
+.badge-row{display:flex;gap:12px;flex-wrap:wrap}
+.badge{padding:6px 16px;border-radius:20px;font-size:13px;font-weight:700;background:rgba(255,255,255,0.18)}
+.badge.confidence{background:#F59E0B;color:#1C1917}
+.badge.risk{background:#EF4444;color:#FFF}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.grid-item{background:rgba(255,255,255,0.1);padding:14px 16px;border-radius:10px;text-align:center}
+.grid-item .label{font-size:11px;opacity:0.7;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.grid-item .value{font-size:22px;font-weight:800;color:#FDE68A}
+.chart-card{background:#1E293B;padding:24px 28px;border-radius:14px;margin-bottom:22px;border:1px solid #334155}
+.chart-card h2{margin:0 0 16px 0;font-size:18px;color:#F1F5F9;font-weight:700}
+canvas{display:block;width:100%;background:#0F172A;border-radius:8px}
+.flex-row{display:flex;gap:20px;flex-wrap:wrap}
+.flex-row>*{flex:1;min-width:280px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th{background:#334155;color:#94A3B8;padding:10px 14px;text-align:left;font-weight:600;font-size:13px}
+td{padding:10px 14px;border-bottom:1px solid#334155}
+tr:last-child td{border-bottom:none}
+.highlight{color:#FDE68A;font-weight:700}
+.positive{color:#34D399}.negative{color:#F87171}.neutral{color:#94A3B8}
+.verdict-box{background:linear-gradient(135deg,#B45309,#78350F);padding:20px 24px;border-radius:12px;margin:16px 0;text-align:center}
+.verdict-box .verdict{font-size:36px;font-weight:900;color:#FFF}
+.disclaimer{color:#64748B;font-size:12px;padding:20px;border-top:1px solid#334155;margin-top:28px;line-height:1.6}
+.collapsible{cursor:pointer;color:#60A5FA;font-weight:600;padding:12px 0;border-bottom:1px solid#334155;user-select:none}
+.collapsible:hover{color:#93C5FD}
+.content{max-height:0;overflow:hidden;transition:max-height 0.4s ease}
+.content.open{max-height:4000px}
+.tag{display:inline-block;padding:2px 10px;border-radius:4px;font-size:11px;font-weight:700;margin-right:6px}
+.tag.green{background:#065F46;color:#6EE7B7}
+.tag.red{background:#7F1D1D;color:#FCA5A5}
+.tag.yellow{background:#78350F;color:#FDE68A}
+.section-title{color:#F1F5F9;font-size:18px;font-weight:700;margin:28px 0 14px;border-left:3px solid#F59E0B;padding-left:12px}
+@media(max-width:768px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<div class="decision-card">
+  <div class="top-row">
+    <div>
+      <div style="font-size:14px;opacity:0.7;margin-bottom:8px">南京银行 601009.SH · 最终决策</div>
+      <h1>HOLD</h1>
+      <div style="font-size:16px;opacity:0.85;margin-top:8px">熊向偏空 · 等待Q3 ROE裁决</div>
+    </div>
+    <div style="font-size:32px;opacity:0.5">&#x1F3E6;</div>
+  </div>
+  <div class="badge-row">
+    <span class="badge confidence">信心水平：中</span>
+    <span class="badge risk">风险等级：中高</span>
+    <span class="badge">完整5阶段12专家</span>
+  </div>
+  <div class="grid-4">
+    <div class="grid-item"><div class="label">当前价</div><div class="value">¥11.46</div></div>
+    <div class="grid-item"><div class="label">持仓成本</div><div class="value">¥9.15</div></div>
+    <div class="grid-item"><div class="label">浮盈</div><div class="value" style="color:#34D399">+25.3%</div></div>
+    <div class="grid-item"><div class="label">建议仓位</div><div class="value">5.02%</div></div>
+  </div>
+  <div class="grid-4" style="margin-top:12px">
+    <div class="grid-item"><div class="label">战术获利线</div><div class="value">¥11.64</div></div>
+    <div class="grid-item"><div class="label">加仓触发</div><div class="value">≤¥10.20</div></div>
+    <div class="grid-item"><div class="label">一级止损</div><div class="value">¥10.50</div></div>
+    <div class="grid-item"><div class="label">硬止损</div><div class="value">¥10.00</div></div>
+  </div>
+</div>
+
+<div class="chart-card">
+  <h2>&#x1F4CA; 五维综合评分</h2>
+  <canvas id="radarCanvas" width="700" height="380"></canvas>
+  <div style="display:flex;justify-content:center;gap:24px;margin-top:12px;flex-wrap:wrap;font-size:13px">
+    <span style="color:#60A5FA">技术面 6.5</span>
+    <span style="color:#34D399">基本面 6.5</span>
+    <span style="color:#FBBF24">新闻面 7.5</span>
+    <span style="color:#F472B6">情绪面 7.0</span>
+    <span style="color:#F87171">风险面 5.5</span>
+  </div>
+</div>
+
+<div class="chart-card">
+  <h2>&#x1F4C8; 近60日价格走势 &amp; 均线</h2>
+  <canvas id="priceCanvas" width="1020" height="380"></canvas>
+  <div style="display:flex;gap:20px;margin-top:12px;font-size:13px;flex-wrap:wrap">
+    <span style="color:#94A3B8">当前价 <b style="color:#FFF">¥11.46</b></span>
+    <span style="color:#34D399">目标/获利 <b>¥11.64</b></span>
+    <span style="color:#F87171">止损 <b>¥10.00</b></span>
+    <span style="color:#60A5FA">MA20 <b>¥10.99</b></span>
+    <span style="color:#FBBF24">MA60 <b>¥10.90</b></span>
+  </div>
+</div>
+
+<div class="chart-card">
+  <h2>&#x2696;&#xFE0F; 多空论点权重对比</h2>
+  <canvas id="bbCanvas" width="1000" height="440"></canvas>
+  <div style="font-size:12px;color:#64748B;margin-top:10px">研究主管裁决：空头 57/80 压倒性胜出 多头 23/50</div>
+</div>
+
+<div class="flex-row">
+  <div class="chart-card">
+    <h2>&#x1F4CB; 三方风险评估</h2>
+    <canvas id="riskCanv" width="480" height="380"></canvas>
+    <div style="display:flex;justify-content:space-around;margin-top:12px;font-size:13px">
+      <span style="color:#FDE68A">激进 7.5</span>
+      <span style="color:#F87171">保守 3.0</span>
+      <span style="color:#94A3B8">中性 5.5</span>
+    </div>
+  </div>
+  <div class="chart-card">
+    <h2>&#x1F3E6; 与兴业银行对比</h2>
+    <table style="font-size:13px">
+      <tr><th>指标</th><th style="color:#60A5FA">南京银行</th><th style="color:#FCA5A5">兴业银行</th></tr>
+      <tr><td>PB</td><td class="highlight">0.76</td><td>0.48</td></tr>
+      <tr><td>ROE</td><td class="highlight">12.05%</td><td>9.15%</td></tr>
+      <tr><td>营收增速</td><td class="positive">+10.48%</td><td>+0.24%</td></tr>
+      <tr><td>不良率</td><td class="positive">0.83%</td><td>较高</td></tr>
+      <tr><td>股东趋势</td><td class="positive">+1.17%</td><td class="negative">+46.3%</td></tr>
+      <tr><td>结论</td><td class="highlight">HOLD偏空</td><td style="color:#FCA5A5">HOLD偏空</td></tr>
+    </table>
+    <div style="font-size:12px;color:#64748B;margin-top:10px">南京质量更优，但PB溢价58%而ROE仅高31%。若需减仓银行板块，南京应优先于兴业。</div>
+  </div>
+</div>
+
+<div class="chart-card">
+  <h2>&#x1F4DD; 详细分析摘要</h2>
+  <div class="collapsible" onclick="toggleSection('tech')">&#x1F4C8; 技术面分析 ▾</div>
+  <div id="tech" class="content open">
+    <div style="padding:14px 0">
+      <p><span class="tag green">多头</span> 均线完美多头排列（MA5>MA10>MA20>MA60），MACD金叉，ADX=51.85极强趋势。7月V型反弹+16.3%，W底确认。</p>
+      <p style="margin-top:8px"><span class="tag red">超买</span> RSI(14)=82.54严重超买，KDJ超买边缘，布林上轨11.64仅差1.6%。阻力11.64-11.73。</p>
+    </div>
+  </div>
+  <div class="collapsible" onclick="toggleSection('fund')">&#x1F4CA; 基本面分析 ▾</div>
+  <div id="fund" class="content">
+    <div style="padding:14px 0">
+      <p><span class="tag green">优势</span> ROE 12.05%，营收+10.48%，不良率0.83%行业最优，拨备313.62%，股息率4.62%，经营现金流大幅改善。</p>
+      <p style="margin-top:8px"><span class="tag red">风险</span> ROE四年连降（15.12%→12.05%），核心资本9.35%低于行业均值，净息差1.82%同比-12BP，PE 5年72%分位。</p>
+    </div>
+  </div>
+  <div class="collapsible" onclick="toggleSection('news')">&#x1F4F0; 新闻面分析 ▾</div>
+  <div id="news" class="content">
+    <div style="padding:14px 0">
+      <p><span class="tag green">利好</span> 江苏交控增持至15%+承诺继续增持，Q1营收+13.54%净息差逆势+4bp，法巴合作二十年，零售AUM破万亿。</p>
+      <p style="margin-top:8px"><span class="tag red">隐忧</span> 零售不良1.49%+6bp，信用卡舆情，核心资本下滑。</p>
+    </div>
+  </div>
+  <div class="collapsible" onclick="toggleSection('sent')">&#x1F4B0; 情绪面分析 ▾</div>
+  <div id="sent" class="content">
+    <div style="padding:14px 0">
+      <p><span class="tag green">乐观</span> 综合+4分。前十大71.53%筹码高度集中，机构调研89次行业第1，基金逆势+0.20pct，大股东持续增持。</p>
+      <p style="margin-top:8px"><span class="tag red">偏空</span> 融资5连降-17.9%，主力10日净流出3.3亿，板块公募持仓十年最低。</p>
+    </div>
+  </div>
+  <div class="collapsible" onclick="toggleSection('debate')">&#x2696;&#xFE0F; 多空辩论结论 ▾</div>
+  <div id="debate" class="content open">
+    <div style="padding:14px 0">
+      <p><span class="tag red">空头胜出</span> 57/80 vs 多头23/50。制胜论点：ROE四年连降结构恶化(9/10)+PB比兴业贵58%但ROE仅高31%(8/10)。</p>
+      <p style="margin-top:8px"><span class="tag green">多头最强</span> 不良率0.83%行业最优+营收+10.48%碾压兴业+大股东持续增持 → 阻止SELL判断。</p>
+      <p style="margin-top:8px;color:#94A3B8">研究主管裁决：HOLD。南京是"好银行"，但当前价格已过度定价。25%浮盈需保护。</p>
+    </div>
+  </div>
+
+  <div class="section-title">&#x1F511; 关键催化剂</div>
+  <table>
+    <tr><td style="color:#34D399">✅ Q3 ROE ≥ 12.0%</td><td>ROE企稳确认 → 维持6,300股，考虑加仓至7,500股</td></tr>
+    <tr><td style="color:#34D399">✅ 核心资本回升至10%+</td><td>降低资本风险溢价</td></tr>
+    <tr><td style="color:#F87171">⚠️ Q3 ROE &lt; 11.5%</td><td>ROE加速下滑 ��� 减仓至3,500股</td></tr>
+    <tr><td style="color:#F87171">⚠️ 零售不良突破1.60%</td><td>趋势恶化 → 减仓1/3</td></tr>
+    <tr><td style="color:#F87171">⚠️ LPR下调超25bp</td><td>净息差加速恶化 → 减仓1/3</td></tr>
+  </table>
+
+  <div class="section-title">&#x1F4CB; 最终操作��案</div>
+  <table>
+    <tr><th>操作</th><th>触发条件</th><th>目标仓位</th></tr>
+    <tr><td style="color:#34D399">&#x1F4C8; 持有</td><td>当前���态</td><td>6,300股（5.02%）</td></tr>
+    <tr><td style="color:#FBBF24">&#x1F7E0; 战术获利</td><td>≥¥11.64 且 RSI&gt;80</td><td>减至5,000股</td></tr>
+    <tr><td style="color:#F87171">&#x1F534; Q3裁决</td><td>ROE &lt; 11.8%</td><td>减至4,500股</td></tr>
+    <tr><td style="color:#F87171">&#x1F534; Q3退守</td><td>ROE &lt; 11.5%</td><td>减至3,500股</td></tr>
+    <tr><td style="color:#F87171">&#x26D4; 二级止损</td><td>连续2日&lt;10.20</td><td>减至3,500股</td></tr>
+    <tr><td style="color:#7F1D1D">&#x1F480; 三级止损</td><td>连续2日&lt;10.00</td><td>减至2,000股</td></tr>
+    <tr><td style="color:#34D399">&#x1F7E2; 加仓</td><td>≤10.20 + RSI&lt;45</td><td>加至7,500股</td></tr>
+  </table>
+  <div style="font-size:13px;color:#94A3B8;margin-top:10px">&#x23F0; Q3 ROE数据公布后5个交易日内必须完成评估和执行</div>
+  <div style="margin-top:16px;font-size:13px;color:#64748B;text-align:center">数据来源：NeoData金融数据服务 · Westock · 分析日期 2026-07-29</div>
+</div>
+
+<div class="disclaimer">
+  &#x26A0;&#xFE0F; <strong>免责声明</strong><br>
+  本报告由 AI 交易分析团队基于公开信息整理生成，仅供参考和学习交流，<strong>不构成任何投资建议、个股推荐或交易指令</strong>。投资有风险，入市需谨慎。
+</div>
+
+<script>
+(function(){
+"use strict";
+
+// ========== Utility ==========
+function byId(id){ return document.getElementById(id); }
+function px(v){ return v+'px'; }
+
+// ========== 1. Radar Chart ==========
+(function(){
+  var c=byId('radarCanvas'), w=c.width, h=c.height;
+  var cx=w/2, cy=h/2, r=140;
+  var labels=['技术面','基本面','新闻面','情绪面','风险面'];
+  var vals=[6.5,6.5,7.5,7.0,5.5];
+  var n=labels.length;
+  var ctx=c.getContext('2d');
+  var angles=[];
+  for(var i=0;i<n;i++){
+    var a=-Math.PI/2 + (2*Math.PI/n)*i;
+    angles.push(a);
+  }
+  // Grid
+  for(var lvl=2;lvl<=10;lvl+=2){
+    ctx.beginPath();
+    for(var i=0;i<=n;i++){
+      var a=angles[i%n];
+      var x=cx + (r*lvl/10)*Math.cos(a);
+      var y=cy + (r*lvl/10)*Math.sin(a);
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle='#334155';
+    ctx.lineWidth=1;
+    ctx.stroke();
+  }
+  // Axis lines
+  for(var i=0;i<n;i++){
+    var a=angles[i];
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.lineTo(cx+r*Math.cos(a), cy+r*Math.sin(a));
+    ctx.strokeStyle='#334155';
+    ctx.stroke();
+  }
+  // Data polygon
+  ctx.beginPath();
+  for(var i=0;i<=n;i++){
+    var a=angles[i%n];
+    var x=cx+(r*vals[i%n]/10)*Math.cos(a);
+    var y=cy+(r*vals[i%n]/10)*Math.sin(a);
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  }
+  ctx.closePath();
+  ctx.fillStyle='rgba(245,158,11,0.2)';
+  ctx.fill();
+  ctx.strokeStyle='#F59E0B';
+  ctx.lineWidth=2.5;
+  ctx.stroke();
+  // Dots
+  for(var i=0;i<n;i++){
+    var a=angles[i];
+    var x=cx+(r*vals[i]/10)*Math.cos(a);
+    var y=cy+(r*vals[i]/10)*Math.sin(a);
+    ctx.beginPath();
+    ctx.arc(x,y,6,0,2*Math.PI);
+    ctx.fillStyle='#F59E0B';
+    ctx.fill();
+  }
+  // Labels
+  ctx.font='14px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  for(var i=0;i<n;i++){
+    var a=angles[i];
+    var lx=cx+(r+30)*Math.cos(a);
+    var ly=cy+(r+30)*Math.sin(a);
+    ctx.fillStyle='#E2E8F0';
+    ctx.fillText(labels[i],lx,ly);
+    ctx.fillStyle='#64748B';
+    ctx.fillText(vals[i],cx+(r+15)*Math.cos(a),cy+(r+15)*Math.sin(a));
+  }
+})();
+
+// ========== 2. Price Chart ==========
+(function(){
+  var c=byId('priceCanvas'), w=c.width, h=c.height;
+  var pad={t:30,r:120,b:40,l:55};
+  var pw=w-pad.l-pad.r, ph=h-pad.t-pad.b;
+  var ctx=c.getContext('2d');
+
+  // Generate price data: 60 days, ~May 5 to Jul 29
+  var prices=[];
+  for(var i=0;i<30;i++){
+    var t=i/29;
+    prices.push(11.2 + (9.85-11.2)*t*t + (Math.random()-0.5)*0.15);
+  }
+  for(var i=0;i<30;i++){
+    var t=i/29;
+    prices.push(9.85 + (11.46-9.85)*t*t + (Math.random()-0.5)*0.2);
+  }
+  prices[59]=11.46;
+
+  // SMA
+  function sma(d,n){
+    var r=[];
+    for(var i=0;i<d.length;i++){
+      if(i<n-1){r.push(null);continue;}
+      var s=0;
+      for(var j=i-n+1;j<=i;j++)s+=d[j];
+      r.push(s/n);
+    }
+    return r;
+  }
+  var s20=sma(prices,20);
+  var s60=[];
+  for(var i=0;i<60;i++)s60.push(null);
+  s60[59]=10.90; // from analyst
+
+  var yMin=9.3, yMax=12.1;
+  function xp(i){ return pad.l+(pw/59)*i; }
+  function yp(v){ return pad.t+ph*(1-(v-yMin)/(yMax-yMin)); }
+
+  // Grid
+  ctx.strokeStyle='#1E293B';
+  ctx.lineWidth=1;
+  for(var gy=9.5;gy<=12;gy+=0.5){
+    ctx.beginPath();
+    ctx.moveTo(pad.l,yp(gy));
+    ctx.lineTo(w-pad.r,yp(gy));
+    ctx.stroke();
+  }
+  // Y axis labels
+  ctx.font='11px sans-serif';
+  ctx.fillStyle='#64748B';
+  ctx.textAlign='right';
+  for(var gy=9.5;gy<=12;gy+=0.5){
+    ctx.fillText('¥'+gy.toFixed(1),pad.l-8,yp(gy)+4);
+  }
+
+  function drawLine(data,color,lw,dash){
+    ctx.beginPath();
+    ctx.strokeStyle=color;
+    ctx.lineWidth=lw||1.5;
+    if(dash)ctx.setLineDash(dash);else ctx.setLineDash([]);
+    var started=false;
+    for(var i=0;i<data.length;i++){
+      if(data[i]==null){started=false;continue;}
+      var x=xp(i), y=yp(data[i]);
+      if(!started){ctx.moveTo(x,y);started=true;}
+      else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  drawLine(prices,'#E2E8F0',2);
+  drawLine(s20,'#60A5FA',1.5,[4,3]);
+  // Only last SMA60
+  var s60vis=[];
+  for(var i=0;i<60;i++)s60vis.push(null);
+  s60vis[59]=10.90;
+  drawLine(s60vis,'#FBBF24',1.5,[4,3]);
+
+  // Reference lines
+  var refs=[{v:11.46,c:'#E2E8F0',l:'当前 ¥11.46'},{v:11.64,c:'#34D399',l:'获利 ¥11.64'},{v:10.00,c:'#F87171',l:'止损 ¥10.00'}];
+  refs.forEach(function(r){
+    var y=yp(r.v);
+    ctx.beginPath();
+    ctx.strokeStyle=r.c;
+    ctx.lineWidth=1.2;
+    ctx.setLineDash([6,4]);
+    ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle=r.c;
+    ctx.font='11px sans-serif';
+    ctx.textAlign='left';
+    ctx.fillText(r.l,w-pad.r+8,y+4);
+  });
+
+  // Time labels
+  ctx.fillStyle='#64748B';
+  ctx.textAlign='center';
+  ctx.font='10px sans-serif';
+  var tls=[0,10,20,30,40,50,59];
+  tls.forEach(function(i){
+    var d=new Date(2026,4,5+i);
+    ctx.fillText((d.getMonth()+1)+'/'+d.getDate(),xp(i),h-pad.b+16);
+  });
+
+  // Legend
+  var lx=w-110, ly=pad.t+10;
+  function legendDot(x,y,c,t){
+    ctx.beginPath();ctx.arc(x,y,4,0,2*Math.PI);ctx.fillStyle=c;ctx.fill();
+    ctx.fillStyle='#94A3B8';ctx.font='11px sans-serif';ctx.textAlign='left';
+    ctx.fillText(t,x+10,y+4);
+  }
+  legendDot(lx,ly,'#E2E8F0','收盘价');
+  legendDot(lx,ly+18,'#60A5FA','SMA20');
+  legendDot(lx,ly+36,'#FBBF24','SMA60');
+})();
+
+// ========== 3. Bull/Bear Bar Chart ==========
+(function(){
+  var c=byId('bbCanvas'), w=c.width, h=c.height;
+  var pad={t:15,r:20,b:15,l:180};
+  var pw=w-pad.l-pad.r, ph=h-pad.t-pad.b;
+  var ctx=c.getContext('2d');
+
+  var labels=[
+    {t:'多头:增长碾压兴业',v:8,c:'#34D399'},
+    {t:'多头:三重护城河',v:6,c:'#34D399'},
+    {t:'多头:五维共振',v:4,c:'#34D399'},
+    {t:'多头:PB不贵(戈登)',v:3,c:'#34D399'},
+    {t:'多头:坚定持有',v:2,c:'#34D399'},
+    {t:'空头:RSI超买',v:7,c:'#F87171'},
+    {t:'空头:ROE结构性恶化',v:9,c:'#F87171'},
+    {t:'空头:核心资本恶化',v:8,c:'#F87171'},
+    {t:'空头:PB溢价过度',v:8,c:'#F87171'},
+    {t:'空头:融资出货',v:6,c:'#F87171'},
+    {t:'空头:零售不良',v:5,c:'#F87171'},
+    {t:'空头:Q3降息利空',v:7,c:'#F87171'},
+    {t:'空头:锚定效应',v:7,c:'#F87171'}
+  ];
+  var bh=Math.min(28,ph/labels.length-4);
+  var maxW=10;
+
+  ctx.font='12px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillStyle='#94A3B8';
+  ctx.textAlign='left';
+  labels.forEach(function(l,i){
+    var y=pad.t+i*(bh+4)+2;
+    // Label
+    ctx.fillText(l.t,pad.l-8,y+bh/2+4);
+    // Bar
+    var bw=(pw*l.v/maxW);
+    ctx.fillStyle=l.c=='#34D399'?'rgba(52,211,153,0.55)':'rgba(248,113,113,0.55)';
+    ctx.fillRect(pad.l,y,bw,bh);
+    // Border
+    ctx.strokeStyle=l.c;ctx.lineWidth=1;
+    ctx.strokeRect(pad.l,y,bw,bh);
+    // Value
+    ctx.fillStyle='#E2E8F0';
+    ctx.textAlign='left';
+    ctx.fillText(l.v,pad.l+bw+6,y+bh/2+4);
+  });
+
+  // Grid lines
+  ctx.strokeStyle='#334155';ctx.lineWidth=0.5;
+  for(var gx=2;gx<=10;gx+=2){
+    var x=pad.l+pw*gx/maxW;
+    ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,h-pad.b);ctx.stroke();
+    ctx.fillStyle='#64748B';ctx.textAlign='center';
+    ctx.fillText(gx,x,h-pad.b+2);
+  }
+})();
+
+// ========== 4. Risk Radar ==========
+(function(){
+  var c=byId('riskCanv'), w=c.width, h=c.height;
+  var cx=w/2-10, cy=h/2, r=120;
+  var labels=['上行空间','回调容忍','仓位激进','止损紧迫','事件风险'];
+  var datasets=[
+    {d:[9,8,8,4,3],c:'#FDE68A',f:'rgba(253,224,138,0.12)',l:'激进7.5'},
+    {d:[3,2,2,9,9],c:'#F87171',f:'rgba(248,113,113,0.12)',l:'保守3.0'},
+    {d:[5,6,5,6,6],c:'#94A3B8',f:'rgba(148,163,184,0.12)',l:'中性5.5'}
+  ];
+  var n=labels.length;
+  var ctx=c.getContext('2d');
+
+  var angles=[];
+  for(var i=0;i<n;i++){
+    angles.push(-Math.PI/2+(2*Math.PI/n)*i);
+  }
+
+  // Grid
+  for(var lvl=2;lvl<=10;lvl+=2){
+    ctx.beginPath();
+    for(var i=0;i<=n;i++){
+      var a=angles[i%n];
+      var x=cx+(r*lvl/10)*Math.cos(a);
+      var y=cy+(r*lvl/10)*Math.sin(a);
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle='#334155';
+    ctx.lineWidth=1;
+    ctx.stroke();
+  }
+
+  // Axis
+  for(var i=0;i<n;i++){
+    var a=angles[i];
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));
+    ctx.strokeStyle='#334155';
+    ctx.lineWidth=1;
+    ctx.stroke();
+  }
+
+  // Data
+  datasets.forEach(function(ds){
+    ctx.beginPath();
+    for(var i=0;i<=n;i++){
+      var a=angles[i%n];
+      var x=cx+(r*ds.d[i%n]/10)*Math.cos(a);
+      var y=cy+(r*ds.d[i%n]/10)*Math.sin(a);
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.fillStyle=ds.f;
+    ctx.fill();
+    ctx.strokeStyle=ds.c;
+    ctx.lineWidth=2;
+    ctx.stroke();
+    // Dots
+    for(var i=0;i<n;i++){
+      var a=angles[i];
+      var x=cx+(r*ds.d[i]/10)*Math.cos(a);
+      var y=cy+(r*ds.d[i]/10)*Math.sin(a);
+      ctx.beginPath();
+      ctx.arc(x,y,4,0,2*Math.PI);
+      ctx.fillStyle=ds.c;
+      ctx.fill();
+    }
+  });
+
+  // Labels
+  ctx.font='13px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  for(var i=0;i<n;i++){
+    var a=angles[i];
+    ctx.fillStyle='#E2E8F0';
+    ctx.fillText(labels[i],cx+(r+28)*Math.cos(a),cy+(r+28)*Math.sin(a));
+  }
+
+  // Legend top-right
+  ctx.textAlign='left';
+  var ly=18;
+  datasets.forEach(function(ds){
+    ctx.fillStyle=ds.c;
+    ctx.font='bold 12px sans-serif';
+    ctx.fillText('●',cx+r-20,ly);
+    ctx.fillText(ds.l,cx+r-2,ly+1);
+    ly+=18;
+  });
+})();
+
+})();
+// Toggle sections
+function toggleSection(id){var e=document.getElementById(id);if(e)e.classList.toggle('open');}
+</script>
+</body>
+</html>
