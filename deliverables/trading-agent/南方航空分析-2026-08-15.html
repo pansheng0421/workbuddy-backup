@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>南方航空（600029.SH / 01055.HK）交易分析报告 — 2026-08-15</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg-primary: #0f1117;
+    --bg-card: #1a1d29;
+    --bg-card-hover: #232735;
+    --border: #2a2e3d;
+    --text-primary: #e4e6eb;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+    --accent-red: #ef4444;
+    --accent-green: #10b981;
+    --accent-yellow: #f59e0b;
+    --accent-blue: #3b82f6;
+    --accent-purple: #8b5cf6;
+    --accent-cyan: #06b6d4;
+    --accent-pink: #ec4899;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.7;
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  h1 { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+  h2 { font-size: 20px; font-weight: 600; margin: 32px 0 16px; display: flex; align-items: center; gap: 8px; }
+  h2 .icon { font-size: 22px; }
+  h3 { font-size: 16px; font-weight: 600; margin: 20px 0 10px; color: var(--text-secondary); }
+  .subtitle { color: var(--text-muted); font-size: 14px; margin-bottom: 24px; }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card:hover { background: var(--bg-card-hover); transition: background 0.2s; }
+
+  /* Decision Card */
+  .decision-card {
+    background: linear-gradient(135deg, #1a1d29 0%, #2d1420 100%);
+    border: 1px solid var(--accent-red);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .decision-badge {
+    display: inline-block;
+    background: var(--accent-red);
+    color: #fff;
+    font-size: 32px;
+    font-weight: 800;
+    padding: 8px 48px;
+    border-radius: 8px;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+  }
+  .decision-sub {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+  }
+  .decision-meta {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .meta-item { text-align: center; }
+  .meta-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+  .meta-value { font-size: 20px; font-weight: 700; margin-top: 4px; }
+  .meta-value.high { color: var(--accent-red); }
+  .meta-value.medium { color: var(--accent-yellow); }
+
+  /* Radar & Price Chart */
+  .chart-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 768px) { .chart-row { grid-template-columns: 1fr; } }
+  .chart-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+  }
+  .chart-container canvas { max-height: 320px; }
+
+  /* Bull vs Bear */
+  .debate-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 768px) { .debate-grid { grid-template-columns: 1fr; } }
+  .debate-col { display: flex; flex-direction: column; gap: 8px; }
+  .debate-header {
+    font-size: 16px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  .debate-header.bull { background: rgba(16,185,129,0.15); color: var(--accent-green); border: 1px solid rgba(16,185,129,0.3); }
+  .debate-header.bear { background: rgba(239,68,68,0.15); color: var(--accent-red); border: 1px solid rgba(239,68,68,0.3); }
+  .debate-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .debate-item .weight-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .weight-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    display: inline-block;
+  }
+  .weight-dot.w-high { background: var(--accent-red); }
+  .weight-dot.w-mid { background: var(--accent-yellow); }
+  .weight-dot.w-low { background: var(--accent-green); }
+
+  /* Risk Triangle */
+  .risk-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 768px) { .risk-grid { grid-template-columns: 1fr; } }
+  .risk-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+  .risk-card .role { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+  .risk-card .score { font-size: 36px; font-weight: 800; }
+  .risk-card .score.high { color: var(--accent-red); }
+  .risk-card .score.mid { color: var(--accent-yellow); }
+  .risk-card .score.low { color: var(--accent-green); }
+  .risk-card .desc { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+
+  /* Data Table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  .data-table th {
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid var(--border);
+  }
+  .data-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-primary);
+  }
+  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .data-table .num { font-family: 'SF Mono', 'Consolas', monospace; text-align: right; }
+  .data-table .red { color: var(--accent-red); }
+  .data-table .green { color: var(--accent-green); }
+
+  /* Conditional Entry */
+  .cond-entry {
+    background: linear-gradient(135deg, #1a1d29 0%, #1a2332 100%);
+    border: 1px solid var(--accent-blue);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .cond-entry h3 { color: var(--accent-blue); }
+  .cond-list { list-style: none; }
+  .cond-list li {
+    padding: 8px 0;
+    padding-left: 28px;
+    position: relative;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cond-list li:last-child { border-bottom: none; }
+  .cond-list li::before {
+    content: '☐';
+    position: absolute;
+    left: 0;
+    font-size: 16px;
+    color: var(--accent-blue);
+  }
+
+  /* Key Metrics */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 768px) { .metrics-grid { grid-template-columns: repeat(2, 1fr); } }
+  .metric-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .metric-box .label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+  .metric-box .value { font-size: 22px; font-weight: 700; }
+  .metric-box .value.red { color: var(--accent-red); }
+  .metric-box .value.green { color: var(--accent-green); }
+  .metric-box .value.yellow { color: var(--accent-yellow); }
+  .metric-box .sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Text sections */
+  .text-section { font-size: 14px; color: var(--text-secondary); line-height: 1.8; }
+  .text-section p { margin-bottom: 12px; }
+  .text-section strong { color: var(--text-primary); }
+  .highlight-red { background: rgba(239,68,68,0.1); padding: 2px 6px; border-radius: 4px; color: var(--accent-red); }
+  .highlight-green { background: rgba(16,185,129,0.1); padding: 2px 6px; border-radius: 4px; color: var(--accent-green); }
+  .highlight-yellow { background: rgba(245,158,11,0.1); padding: 2px 6px; border-radius: 4px; color: var(--accent-yellow); }
+
+  .footer {
+    text-align: center;
+    padding: 32px 0 16px;
+    color: var(--text-muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 32px;
+  }
+  .disclaimer {
+    background: rgba(239,68,68,0.05);
+    border: 1px solid rgba(239,68,68,0.2);
+    border-radius: 8px;
+    padding: 16px;
+    margin: 16px 0;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .tag-red { background: rgba(239,68,68,0.2); color: var(--accent-red); }
+  .tag-green { background: rgba(16,185,129,0.2); color: var(--accent-green); }
+  .tag-yellow { background: rgba(245,158,11,0.2); color: var(--accent-yellow); }
+  .tag-blue { background: rgba(59,130,246,0.2); color: var(--accent-blue); }
+</style>
+</head>
+<body>
+
+<h1>南方航空（600029.SH / 01055.HK）交易分析报告</h1>
+<p class="subtitle">交易分析团队 · 12 位分析师多轮辩论 · 2026-08-15 · 数据截至 2026-08-14 收盘</p>
+
+<!-- Decision Card -->
+<div class="decision-card">
+  <div class="decision-badge">SELL · 回避</div>
+  <div class="decision-sub">不建议当前价位建仓 — 与红利策略结构性不匹配</div>
+  <div class="decision-meta">
+    <div class="meta-item">
+      <div class="meta-label">置信度</div>
+      <div class="meta-value high">高</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">风险等级</div>
+      <div class="meta-value high">高</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">预期收益率</div>
+      <div class="meta-value high">-3.5% ~ -18%</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">风险收益比</div>
+      <div class="meta-value high">< 1:1.5</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">策略匹配度</div>
+      <div class="meta-value high">0/10</div>
+    </div>
+  </div>
+</div>
+
+<!-- Key Metrics -->
+<h2><span class="icon">📊</span> 核心数据速览</h2>
+<div class="metrics-grid">
+  <div class="metric-box">
+    <div class="label">A股收盘价</div>
+    <div class="value red">¥5.02</div>
+    <div class="sub">600029.SH · YTD -37.3%</div>
+  </div>
+  <div class="metric-box">
+    <div class="label">H股收盘价</div>
+    <div class="value yellow">HK$3.32</div>
+    <div class="sub">01055.HK · AH溢价 ~76%</div>
+  </div>
+  <div class="metric-box">
+    <div class="label">PB（A股）</div>
+    <div class="value red">2.45x</div>
+    <div class="sub">H股 PB 1.43x</div>
+  </div>
+  <div class="metric-box">
+    <div class="label">股息率</div>
+    <div class="value red">0%</div>
+    <div class="sub">连续7年不分配</div>
+  </div>
+  <div class="metric-box">
+    <div class="label">资产负债率</div>
+    <div class="value red">84%</div>
+    <div class="sub">行业最高区间</div>
+  </div>
+  <div class="metric-box">
+    <div class="label">2026H1预亏</div>
+    <div class="value red">34.7~39.7亿</div>
+    <div class="sub">航油成本激增</div>
+  </div>
+  <div class="metric-box">
+    <div class="label">每股未分配利润</div>
+    <div class="value red">-¥2.08</div>
+    <div class="sub">累计缺口约377亿</div>
+  </div>
+  <div class="metric-box">
+    <div class="label">150亿定增</div>
+    <div class="value yellow">上交所通过</div>
+    <div class="sub">稀释比例约24%</div>
+  </div>
+</div>
+
+<!-- Radar Chart + Price Chart -->
+<div class="chart-row">
+  <div class="chart-container">
+    <h3>五维评分雷达图</h3>
+    <canvas id="radarChart"></canvas>
+  </div>
+  <div class="chart-container">
+    <h3>60日A股收盘价走势</h3>
+    <canvas id="priceChart"></canvas>
+  </div>
+</div>
+
+<!-- Bull vs Bear -->
+<h2><span class="icon">⚔️</span> 多空辩论焦点</h2>
+<div class="debate-grid">
+  <div class="debate-col">
+    <div class="debate-header bull">📈 多方论点（7项）</div>
+    <div class="debate-item">
+      <span>极度超卖信号（RSI&lt;30，布林下轨突破）</span>
+      <div class="weight-bar"><span class="weight-dot w-mid"></span>权重 7</div>
+    </div>
+    <div class="debate-item">
+      <span>油价下行趋势利好成本端</span>
+      <div class="weight-bar"><span class="weight-dot w-mid"></span>权重 6</div>
+    </div>
+    <div class="debate-item">
+      <span>PB接近历史底部区间</span>
+      <div class="weight-bar"><span class="weight-dot w-low"></span>权重 5</div>
+    </div>
+    <div class="debate-item">
+      <span>暑运旺季需求支撑客座率</span>
+      <div class="weight-bar"><span class="weight-dot w-low"></span>权重 5</div>
+    </div>
+    <div class="debate-item">
+      <span>Q2业绩潜在改善预期（环比H1）</span>
+      <div class="weight-bar"><span class="weight-dot w-low"></span>权重 4</div>
+    </div>
+    <div class="debate-item">
+      <span>政策支持航空业（补贴/减税）</span>
+      <div class="weight-bar"><span class="weight-dot w-low"></span>权重 4</div>
+    </div>
+    <div class="debate-item">
+      <span>行业整合预期（三大航格局稳定）</span>
+      <div class="weight-bar"><span class="weight-dot w-low"></span>权重 3</div>
+    </div>
+  </div>
+  <div class="debate-col">
+    <div class="debate-header bear">📉 空方论点（7项）</div>
+    <div class="debate-item">
+      <span style="color:var(--accent-red);font-weight:600;">公司法分红禁令：377亿累计亏损，法定不能分红</span>
+      <div class="weight-bar"><span class="weight-dot w-high"></span>权重 10</div>
+    </div>
+    <div class="debate-item">
+      <span style="color:var(--accent-red);">策略不匹配：无分红 = 无法执行红利网格</span>
+      <div class="weight-bar"><span class="weight-dot w-high"></span>权重 10</div>
+    </div>
+    <div class="debate-item">
+      <span>Q2业绩炸弹：H1预亏34.7-39.7亿</span>
+      <div class="weight-bar"><span class="weight-dot w-high"></span>权重 9</div>
+    </div>
+    <div class="debate-item">
+      <span>高负债率84% + 150亿定增稀释24%</span>
+      <div class="weight-bar"><span class="weight-dot w-high"></span>权重 9</div>
+    </div>
+    <div class="debate-item">
+      <span>负预期收益率（-3.5%~-18%）</span>
+      <div class="weight-bar"><span class="weight-dot w-high"></span>权重 8</div>
+    </div>
+    <div class="debate-item">
+      <span>三名高管被调查（治理/合规风险）</span>
+      <div class="weight-bar"><span class="weight-dot w-high"></span>权重 8</div>
+    </div>
+    <div class="debate-item">
+      <span>汇率-油价对冲陷阱（人民币贬值抵消油价利好）</span>
+      <div class="weight-bar"><span class="weight-dot w-mid"></span>权重 7</div>
+    </div>
+  </div>
+</div>
+
+<!-- Risk Triangle -->
+<h2><span class="icon">🎯</span> 风险评估三方辩论</h2>
+<div class="risk-grid">
+  <div class="risk-card">
+    <div class="role">激进风险分析师</div>
+    <div class="score mid">6.5<span style="font-size:18px;color:var(--text-muted);">/10</span></div>
+    <div class="desc">承认超卖反弹机会，但强调<br>策略不匹配是硬约束<br>建议：仅极小仓位博反弹</div>
+  </div>
+  <div class="risk-card">
+    <div class="role">保守风险分析师</div>
+    <div class="score high">8.5<span style="font-size:18px;color:var(--text-muted);">/10</span></div>
+    <div class="desc">高负债+业绩炸弹+治理风险<br>三重叠加，下行空间远大于上行<br>建议：回避，不建议任何仓位</div>
+  </div>
+  <div class="risk-card">
+    <div class="role">中性风险分析师</div>
+    <div class="score high">7.5<span style="font-size:18px;color:var(--text-muted);">/10</span></div>
+    <div class="desc">风险收益比 &lt; 1:1.5，不满足<br>2:1 最低要求。8/29半年报<br>为关键验证窗口<br>建议：观望至财报落地</div>
+  </div>
+</div>
+
+<div class="card" style="border-left: 4px solid var(--accent-red);">
+  <h3 style="color: var(--accent-red);">⚠️ 风险主管最终裁决</h3>
+  <p style="font-size: 15px; color: var(--text-primary); margin-top: 8px;">
+    <strong>最终决策：SELL（回避/不建仓）</strong><br>
+    综合三方评估，加权风险得分 <strong style="color:var(--accent-red);">7.5/10</strong>，属于高风险区间。
+    核心逻辑：南方航空与用户「红利网格」策略存在<span class="highlight-red">结构性不匹配</span>——
+    377亿累计亏损导致<span class="highlight-red">公司法层面无法分红</span>，红利网格策略无法执行。
+    叠加Q2业绩预亏、高负债率、高管治理风险，当前风险收益比远低于2:1最低要求。
+  </p>
+</div>
+
+<!-- Conditional Entry Framework -->
+<h2><span class="icon">📋</span> 条件化建仓框架（8/29半年报后评估）</h2>
+<div class="cond-entry">
+  <h3>📅 触发窗口：2026年8月29日（半年报发布后）</h3>
+  <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 16px;">
+    若以下 6 项条件中<strong style="color:var(--accent-blue);">满足 ≥4 项</strong>，可考虑试探性建仓（仓位 ≤1.5%）：
+  </p>
+  <ul class="cond-list">
+    <li><strong>条件1：</strong>Q2实际亏损小于预亏区间下限（<34.73亿）</li>
+    <li><strong>条件2：</strong>航油价格持续下行（布伦特原油跌破前低）</li>
+    <li><strong>条件3：</strong>RSI从超卖区回升至40以上，伴随成交量放大</li>
+    <li><strong>条件4：</strong>日线站稳5日均线且5日均线上穿10日均线</li>
+    <li><strong>条件5：</strong>高管调查事件无新增，治理风险暂稳</li>
+    <li><strong>条件6：</strong>暑运客流/客座率数据超市场预期</li>
+  </ul>
+  <div style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+    <div style="background: var(--bg-card); padding: 14px; border-radius: 8px; border: 1px solid var(--border);">
+      <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">建议入场区间</div>
+      <div style="font-size: 20px; font-weight: 700; color: var(--accent-green);">¥4.70 - ¥4.95</div>
+    </div>
+    <div style="background: var(--bg-card); padding: 14px; border-radius: 8px; border: 1px solid var(--border);">
+      <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">止损位</div>
+      <div style="font-size: 20px; font-weight: 700; color: var(--accent-red);">¥4.55</div>
+    </div>
+    <div style="background: var(--bg-card); padding: 14px; border-radius: 8px; border: 1px solid var(--border);">
+      <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">目标位一（铁顶）</div>
+      <div style="font-size: 20px; font-weight: 700; color: var(--accent-yellow);">¥5.21</div>
+    </div>
+    <div style="background: var(--bg-card); padding: 14px; border-radius: 8px; border: 1px solid var(--border);">
+      <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">目标位二（强压）</div>
+      <div style="font-size: 20px; font-weight: 700; color: var(--accent-yellow);">¥5.50 - ¥5.60</div>
+    </div>
+  </div>
+  <div style="margin-top: 16px; padding: 12px 16px; background: rgba(59,130,246,0.1); border-radius: 8px; border: 1px solid rgba(59,130,246,0.2);">
+    <strong style="color: var(--accent-blue);">渠道优先级：</strong>
+    <span style="font-size: 14px;">H股（01055.HK） &gt; 港股通 &gt; A股（600029.SH）</span>
+    <br>
+    <span style="font-size: 13px; color: var(--text-muted);">理由：H股估值更低（PB 1.43x vs 2.45x），但用户港股账户满仓，实际可操作渠道为 A股或港股通。若通过A股建仓，仓位严控 ≤1.5%。</span>
+  </div>
+</div>
+
+<!-- Channel Analysis -->
+<h2><span class="icon">🔀</span> 建仓渠道分析</h2>
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>渠道</th>
+      <th>代码</th>
+      <th class="num">收盘价</th>
+      <th class="num">PB</th>
+      <th class="num">AH溢价</th>
+      <th>优势</th>
+      <th>劣势</th>
+      <th>推荐度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A股</td>
+      <td>600029.SH</td>
+      <td class="num red">¥5.02</td>
+      <td class="num">2.45x</td>
+      <td class="num">—</td>
+      <td>资金充裕、流动性好</td>
+      <td>估值偏高、溢价大</td>
+      <td><span class="tag tag-yellow">★★☆</span></td>
+    </tr>
+    <tr>
+      <td>H股</td>
+      <td>01055.HK</td>
+      <td class="num yellow">HK$3.32</td>
+      <td class="num">1.43x</td>
+      <td class="num">~76%</td>
+      <td>估值最低、安全边际高</td>
+      <td>账户满仓、无法操作</td>
+      <td><span class="tag tag-red">不可行</span></td>
+    </tr>
+    <tr>
+      <td>港股通</td>
+      <td>01055.HK</td>
+      <td class="num yellow">HK$3.32</td>
+      <td class="num">1.43x</td>
+      <td class="num">~76%</td>
+      <td>估值低、无需港币</td>
+      <td>汇率风险、红利税20%</td>
+      <td><span class="tag tag-green">★★★</span></td>
+    </tr>
+  </tbody>
+</table>
+<p style="font-size: 13px; color: var(--text-muted); margin-top: 8px;">
+  注：用户A股资金充裕、港股券商满仓。若条件触发建仓，港股通为最优渠道（估值低+可操作性），其次为A股（资金充裕但估值偏高）。H股直投暂不可行。
+</p>
+
+<!-- Detailed Analysis -->
+<h2><span class="icon">📝</span> 详细分析</h2>
+
+<div class="card">
+  <h3>一、技术面分析（评分 4.1/10）</h3>
+  <div class="text-section">
+    <p>南方航空A股自2026年初以来累计下跌 <span class="highlight-red">37.3%</span>，当前价格 ¥5.02 处于60日布林带下轨附近。RSI 已跌破30进入极度超卖区域，短期存在技术性反弹需求。</p>
+    <p>但关键阻力位密集：<strong>¥5.21</strong>（MA60+定增价共振"铁顶"）、<strong>¥5.50-5.60</strong>（MA120+前期密集成交区）。在缺乏基本面催化剂的情况下，反弹空间有限。60日均线已下穿120日均线形成死叉，中期趋势仍然偏空。</p>
+    <p>成交量方面，近5日日均成交量较前20日萎缩约30%，显示市场参与意愿低迷。若要确认底部，需看到成交量放大配合价格站稳。</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>二、基本面分析（评分 3.5/10）</h3>
+  <div class="text-section">
+    <p><strong>盈利能力：</strong>2026H1预亏 <span class="highlight-red">34.73~39.73亿元</span>，主要因航油成本同比大幅上升。虽然Q2环比Q1可能有所改善（暑运旺季效应），但全年扭亏难度极大。</p>
+    <p><strong>资产负债结构：</strong>资产负债率 <span class="highlight-red">84%</span>，为三大航中最高。150亿元定增已获上交所审核通过，虽然有助于降低杠杆，但稀释比例约 <strong>24%</strong>，对每股指标造成显著拖累。</p>
+    <p><strong>分红能力：</strong>这是最核心的负面因素。每股未分配利润为 <span class="highlight-red">-¥2.08</span>，累计亏损约 <span class="highlight-red">377亿元</span>。根据《公司法》第166条，公司在弥补亏损和提取法定公积金之前不得向股东分配利润。这意味着<span class="highlight-red">在可预见的未来（至少3-5年），南方航空无法进行现金分红</span>。</p>
+    <p><strong>估值：</strong>A股PB 2.45x看似不高，但考虑到无法分红的现实，PB估值缺乏锚定意义。H股PB 1.43x更具吸引力，但受限于用户账户满仓。</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>三、新闻面分析（评分 4.5/10）</h3>
+  <div class="text-section">
+    <p><strong>负面事件：</strong>三名高管先后被调查——王锦申（5/18）、李志刚（5/28，原报道为"辞职"后更正为被调查）、袁锡藩（7/28），反映出公司内部治理存在系统性问题。短期内可能影响定增进程和市场信心。</p>
+    <p><strong>行业面：</strong>航空业整体面临航油成本上行压力，但暑期旺季客流数据尚可。人民币汇率波动增加了外债和油汇对冲的复杂性。</p>
+    <p><strong>催化剂：</strong>8/29半年报发布为最近的关键事件窗口。若实际亏损小于预亏下限，可能触发短期反弹；若超预期亏损，则可能加速下行。</p>
+  </div>
+</div>
+
+<div class="card">
+  <h3>四、情绪面分析（评分 3.3/10）</h3>
+  <div class="text-section">
+    <p>机构评级以"中性/减持"为主，近30日无新增"买入"评级。北向资金近20日净流出约1.2亿元，融资余额持续下降。市场情绪偏悲观，缺乏做多共识。</p>
+    <p>社交媒体讨论热度较低，负面情绪占比约65%。主要关注点集中在高管调查事件和半年报预亏，对定增稀释的担忧也在升温。</p>
+  </div>
+</div>
+
+<div class="card" style="border-left: 4px solid var(--accent-red);">
+  <h3 style="color: var(--accent-red);">五、策略匹配度分析（评分 0/10）— 核心否决因素</h3>
+  <div class="text-section">
+    <p>用户投资策略核心为「<strong>红利网格</strong>」——以股息收入为主、股价波动为辅，通过金字塔网格（2.18%间距）在分红标的上网格化建仓。</p>
+    <p>南方航空在该策略框架下的适配性分析：</p>
+    <table class="data-table" style="margin-top: 12px;">
+      <thead>
+        <tr><th>策略维度</th><th>用户要求</th><th>南方航空现状</th><th>匹配度</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>股息率</td><td>正向股息收入</td><td><span class="red">0%（法定不能分红）</span></td><td><span class="tag tag-red">✗</span></td></tr>
+        <tr><td>分红连续性</td><td>连续稳定分红</td><td><span class="red">连续7年不分配</span></td><td><span class="tag tag-red">✗</span></td></tr>
+        <tr><td>未分配利润</td><td>正值</td><td><span class="red">-2.08元/股（-377亿）</span></td><td><span class="tag tag-red">✗</span></td></tr>
+        <tr><td>波动性</td><td>适中（网格操作空间）</td><td>YTD -37.3%，过度波动</td><td><span class="tag tag-yellow">△</span></td></tr>
+        <tr><td>基本面稳定性</td><td>盈利稳定、低杠杆</td><td><span class="red">亏损+84%负债率</span></td><td><span class="tag tag-red">✗</span></td></tr>
+        <tr><td>持有期</td><td>≥1年</td><td>1年内无法分红</td><td><span class="tag tag-red">✗</span></td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top: 12px;"><strong>结论：</strong>南方航空在6项策略维度中<span class="highlight-red">5项完全不匹配、1项勉强匹配</span>。核心问题在于《公司法》层面的分红禁令——377亿累计亏损需要多年盈利才能弥补，在此期间红利网格策略完全无法运作。这不是"暂时不利"，而是<span class="highlight-red">结构性不可行</span>。</p>
+  </div>
+</div>
+
+<!-- Disclaimer -->
+<div class="disclaimer">
+  <strong>⚠️ 免责声明：</strong>本报告由 AI 交易分析团队基于公开数据生成，仅供研究参考，不构成任何投资建议。投资有风险，决策需谨慎。
+  本报告中的价格预测、目标价位、止损位等均为基于当前信息的情景分析，不保证未来表现。投资者应根据自身风险承受能力和投资目标独立做出投资决策。
+  南方航空因累计亏损无法分红的情况可能持续多年，任何投资决策都应充分评估这一结构性风险。
+</div>
+
+<div class="footer">
+  <p>南方航空（600029.SH / 01055.HK）交易分析报告 · 交易分析团队 · 2026-08-15</p>
+  <p>分析团队：市场分析师 · 基本面分析师 · 新闻分析师 · 情绪分析师 · 多空研究员 · 研究主管 · 交易员 · 三方风险分析师 · 风险主管</p>
+  <p>数据来源：NeoData 金融数据服务 · 数据截至 2026-08-14 收盘</p>
+</div>
+
+<script>
+// Radar Chart
+const radarCtx = document.getElementById('radarChart').getContext('2d');
+new Chart(radarCtx, {
+  type: 'radar',
+  data: {
+    labels: ['技术面', '基本面', '新闻面', '情绪面', '风险'],
+    datasets: [{
+      label: '评分 (满分10)',
+      data: [4.1, 3.5, 4.5, 3.3, 8.0],
+      backgroundColor: 'rgba(239, 68, 68, 0.15)',
+      borderColor: 'rgba(239, 68, 68, 0.8)',
+      borderWidth: 2,
+      pointBackgroundColor: '#ef4444',
+      pointBorderColor: '#fff',
+      pointBorderWidth: 1,
+      pointRadius: 5,
+      pointHoverRadius: 7
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      r: {
+        beginAtZero: true,
+        max: 10,
+        ticks: { stepSize: 2, color: '#6b7280', backdropColor: 'transparent', font: { size: 10 } },
+        grid: { color: 'rgba(255,255,255,0.08)' },
+        angleLines: { color: 'rgba(255,255,255,0.08)' },
+        pointLabels: { color: '#9ca3af', font: { size: 13 } }
+      }
+    },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#1a1d29',
+        titleColor: '#e4e6eb',
+        bodyColor: '#9ca3af',
+        borderColor: '#2a2e3d',
+        borderWidth: 1
+      }
+    }
+  }
+});
+
+// Price Chart
+const priceCtx = document.getElementById('priceChart').getContext('2d');
+const closingPrices = [5.35,5.29,5.37,5.29,5.54,5.60,5.47,5.42,5.49,5.43,5.35,5.20,5.21,5.22,5.11,5.11,5.02,5.27,5.46,5.39,5.45,5.29,5.28,5.16,5.25,5.58,5.41,5.18,5.35,5.26,5.21,5.23,5.12,5.06,5.05,5.11,5.01,5.04,5.05,5.03,4.99,5.06,5.08,5.18,5.04,5.15,5.14,5.18,5.18,5.25,5.26,5.18,5.24,5.18,5.15,5.15,5.05,5.07,5.05,5.02];
+const labels = closingPrices.map((_, i) => `D-${closingPrices.length - i}`);
+
+// Calculate MA5 and MA20
+function calcMA(data, period) {
+  const result = [];
+  for (let i = 0; i < data.length; i++) {
+    if (i < period - 1) { result.push(null); continue; }
+    const slice = data.slice(i - period + 1, i + 1);
+    result.push(slice.reduce((a, b) => a + b, 0) / period);
+  }
+  return result;
+}
+
+new Chart(priceCtx, {
+  type: 'line',
+  data: {
+    labels: labels,
+    datasets: [
+      {
+        label: '收盘价',
+        data: closingPrices,
+        borderColor: '#3b82f6',
+        backgroundColor: 'rgba(59,130,246,0.08)',
+        borderWidth: 2,
+        fill: true,
+        tension: 0.3,
+        pointRadius: 0,
+        pointHoverRadius: 5,
+        pointHoverBackgroundColor: '#3b82f6'
+      },
+      {
+        label: 'MA5',
+        data: calcMA(closingPrices, 5),
+        borderColor: '#f59e0b',
+        borderWidth: 1.5,
+        fill: false,
+        tension: 0.3,
+        pointRadius: 0,
+        borderDash: [4, 4]
+      },
+      {
+        label: 'MA20',
+        data: calcMA(closingPrices, 20),
+        borderColor: '#8b5cf6',
+        borderWidth: 1.5,
+        fill: false,
+        tension: 0.3,
+        pointRadius: 0,
+        borderDash: [4, 4]
+      },
+      {
+        label: '铁顶 ¥5.21',
+        data: closingPrices.map(() => 5.21),
+        borderColor: 'rgba(239,68,68,0.4)',
+        borderWidth: 1,
+        borderDash: [2, 2],
+        fill: false,
+        pointRadius: 0
+      },
+      {
+        label: '建议入场 ¥4.70-4.95',
+        data: closingPrices.map(() => 4.82),
+        borderColor: 'rgba(16,185,129,0.4)',
+        borderWidth: 1,
+        borderDash: [2, 2],
+        fill: false,
+        pointRadius: 0
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    scales: {
+      x: {
+        grid: { color: 'rgba(255,255,255,0.04)' },
+        ticks: { color: '#6b7280', font: { size: 9 }, maxTicksLimit: 8 }
+      },
+      y: {
+        grid: { color: 'rgba(255,255,255,0.04)' },
+        ticks: { color: '#9ca3af', font: { size: 11 }, callback: v => '¥' + v.toFixed(2) }
+      }
+    },
+    plugins: {
+      legend: {
+        labels: { color: '#9ca3af', font: { size: 11 }, boxWidth: 12, padding: 8 },
+        position: 'top'
+      },
+      tooltip: {
+        backgroundColor: '#1a1d29',
+        titleColor: '#e4e6eb',
+        bodyColor: '#9ca3af',
+        borderColor: '#2a2e3d',
+        borderWidth: 1,
+        callbacks: {
+          label: function(ctx) {
+            return ctx.dataset.label + ': ¥' + ctx.parsed.y.toFixed(2);
+          }
+        }
+      }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
