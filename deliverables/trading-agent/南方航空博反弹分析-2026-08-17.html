@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>南方航空（600029.SH）短期博反弹分析 — 2026-08-17</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root { --up:#d32f2f; --down:#2e7d32; --ink:#1f2937; --sub:#6b7280; --line:#e5e7eb; --bg:#f8fafc; --card:#ffffff; --accent:#1d4ed8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; padding:24px; }
+  .wrap { max-width:1080px; margin:0 auto; }
+  .hero { background:linear-gradient(135deg,#1e3a8a,#1d4ed8); color:#fff; border-radius:14px; padding:28px 32px; margin-bottom:20px; }
+  .hero h1 { font-size:24px; margin-bottom:6px; }
+  .hero .sub { opacity:.85; font-size:13px; }
+  .badge { display:inline-block; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35); padding:2px 10px; border-radius:20px; font-size:12px; margin:4px 4px 0 0; }
+  .tldr { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 26px; margin-bottom:20px; }
+  .tldr h2 { font-size:17px; color:var(--accent); margin-bottom:12px; }
+  .verdict { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:14px; }
+  .vcard { flex:1; min-width:200px; background:#f0f4ff; border:1px solid #dbe4ff; border-radius:10px; padding:12px 14px; }
+  .vcard .k { font-size:12px; color:var(--sub); }
+  .vcard .v { font-size:18px; font-weight:700; margin-top:2px; }
+  .vcard .v.up { color:var(--up); } .vcard .v.down { color:var(--down); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 24px; margin-bottom:20px; }
+  .card h2 { font-size:17px; margin-bottom:6px; display:flex; align-items:center; gap:8px; }
+  .card h3 { font-size:14px; color:var(--accent); margin:14px 0 6px; }
+  .tag { font-size:11px; background:#eef2ff; color:var(--accent); padding:1px 8px; border-radius:10px; }
+  .src { font-size:11px; color:var(--sub); margin-top:8px; border-top:1px dashed var(--line); padding-top:6px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin:10px 0; }
+  th,td { border:1px solid var(--line); padding:6px 10px; text-align:left; }
+  th { background:#f1f5f9; font-weight:600; white-space:nowrap; }
+  .chart { width:100%; height:340px; margin:8px 0 2px; }
+  .chart-sm { width:100%; height:300px; margin:8px 0 2px; }
+  ul { margin:6px 0 6px 20px; } li { margin:4px 0; }
+  .pos { color:var(--up); font-weight:600; } .neg { color:var(--down); font-weight:600; }
+  .frame { border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:12px 0; }
+  .frame table { margin:0; }
+  .frame th { background:#1e3a8a; color:#fff; }
+  .disclaimer { background:#fff7ed; border:1px solid #fed7aa; border-radius:10px; padding:14px 18px; font-size:12px; color:#7c2d12; margin-top:16px; }
+  .kw { display:inline-block; background:#fee2e2; color:#b91c1c; font-size:11px; padding:1px 7px; border-radius:8px; margin-left:6px; }
+  .kwg { display:inline-block; background:#dcfce7; color:#15803d; font-size:11px; padding:1px 7px; border-radius:8px; margin-left:6px; }
+  @media(max-width:760px){ .grid2{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>南方航空（600029.SH / 01055.HK）短期博反弹专项分析</h1>
+    <div class="sub">分析日期 2026-08-17（周一）· 数据截至 2026-08-17 收盘 · 视角：跳出红利网格，纯短期反弹博弈 · A股 5.03 元 / H股 3.32 港元</div>
+    <div>
+      <span class="badge">① 美元负债 × 汇率 × 美元利率</span>
+      <span class="badge">② 油价 × 伊朗局势</span>
+      <span class="badge">③ 供需 × 客座率 × 票价</span>
+      <span class="badge">博反弹盈利预估</span>
+    </div>
+  </div>
+
+  <!-- ============ TL;DR ============ -->
+  <div class="tldr">
+    <h2>📌 首屏结论：短期具备「超跌+事件驱动」型博反弹条件，属高风险博弈，非价值买入</h2>
+    <div class="verdict">
+      <div class="vcard"><div class="k">博反弹可行性</div><div class="v" style="color:#b45309;">可博弈·有条件</div></div>
+      <div class="vcard"><div class="k">当前价（8/17收盘）</div><div class="v">¥5.03 <span style="font-size:12px;color:var(--sub);">距60日低点4.95仅+1.6%</span></div></div>
+      <div class="vcard"><div class="k">概率加权期望收益（30/45/25）</div><div class="v up">约 +6%~+8%</div></div>
+      <div class="vcard"><div class="k">最大风险（止损-5%）</div><div class="v down">-5%（至4.75）</div></div>
+      <div class="vcard"><div class="k">核心时间窗</div><div class="v">8/29 中报（12天后）</div></div>
+    </div>
+    <ul>
+      <li><b>一句话判断</b>：南航当前是「<b>三大航中基本面相对最差、但股价超跌最深</b>」的标的（YTD -37.2%，60日低点4.95就在脚下），博反弹的<b>赔率</b>尚可、<b>胜率</b>取决于三个变量——<span class="pos">油价是否回落</span>、<span class="pos">人民币是否续升</span>、<span class="pos">8/29中报是否利空出尽</span>。</li>
+      <li><b>三角度净评估</b>：①汇率/美元负债 <span class="kwg">偏正</span>（人民币升值3.4%→汇兑收益；美元负债已压降20%）；②油价 <span class="kw">中性偏空</span>（布伦特88-89高位震荡、伊朗局势反复，是最大单变量）；③供需/票价 <span class="kwg">中性偏正</span>（客座率85.2%创新高、量增，但票价-10.9%「量升价弱」）。</li>
+      <li><b>盈利预估（入场¥5.00基准）</b>：弱势(30%) -5%｜中性(45%) +4%~+10%｜乐观(25%) +12%~+30%；<b>概率加权期望 +6%~+8%</b>，若8/29利空出尽后右侧参与，期望可上修至 +8%~+10%。</li>
+      <li><b>关键提醒</b>：R/R 至第一目标5.21仅约 1:0.84（不划算），<b>必须博到 5.50-5.60（1:2.2）才值得</b>；中报前左侧博弈胜率低（~35-40%），中报后右侧确认胜率更高（~55-60%）。</li>
+    </ul>
+  </div>
+
+  <!-- ============ 图1 股价 ============ -->
+  <div class="card">
+    <h2>📈 60日价格走势与技术位定位 <span class="tag">数据源：NeoData 日K 截至2026-08-14 · 8/17收盘5.03元（westock）</span></h2>
+    <div id="chart_price" class="chart"></div>
+    <div class="src">60日收盘序列（2026-05-19 → 08-14）。当前价5.03 全部跌破 MA5(5.11)/MA10(5.18)/MA20(5.18)，均线空头排列；下方支撑 4.95（60日低点/52周低位），上方双重"铁顶"5.21（≈MA60/2020定增价）、5.60（≈MA120/2022定增价）——超跌是真的，但反弹空间被结构性压制。</div>
+  </div>
+
+  <!-- ============ 三角度 ============ -->
+  <div class="grid2">
+
+    <!-- 角度1 -->
+    <div class="card">
+      <h2>① 美元负债 × 汇率 × 美元利率 <span class="tag">成本侧</span></h2>
+      <div class="verdict" style="margin:10px 0;">
+        <div class="vcard" style="min-width:120px;"><div class="k">美元有息负债(2025末)</div><div class="v" style="font-size:15px;">¥315亿</div></div>
+        <div class="vcard" style="min-width:120px;"><div class="k">占比/同比</div><div class="v" style="font-size:15px;">13.2% / -20%</div></div>
+        <div class="vcard" style="min-width:120px;"><div class="k">汇率敏感(±1%)</div><div class="v" style="font-size:15px;">净利±2.26亿</div></div>
+      </div>
+      <h3>传导链</h3>
+      <ul>
+        <li><b>人民币升值 → 汇兑收益</b>：2025年人民币升值4.4%录得汇兑收益3.45亿（2024年为损失9.12亿）；<b>2026年以来中间价7.029→6.79、升值约3.4%</b>，在岸6.7396创三年半新高 → H1已隐含可观汇兑收益，H2若续升继续利好。</li>
+        <li><b>美元利率上行 → 浮动利息成本↑</b>：浮动利率有息负债663亿（占28%），美元贷款利率已从4.13%升至约4.5%；但美元负债体量仅315亿且主动压降，冲击可控。</li>
+        <li><b>美联储9月加息风险 → 人民币贬值传导</b>：CME口径9月加息概率51.2%（8/11），若加息落地→美元反弹→人民币承压→汇兑收益回吐，这是本角度<b>最大的反向风险</b>（8/19议息会议是近端观察点）。</li>
+      </ul>
+      <h3>短期净评估</h3>
+      <p style="font-size:13px;"><span class="kwg">偏正</span> —— 人民币升值路径未破坏前，汇率对南航是"顺风"；美元利率/加息是尾部扰动而非主变量。按1%≈2.26亿测算，年内3.4%升值≈潜在汇兑收益7.7亿量级，可对冲部分油价压力（2025年全年净利仅8.57亿，量级可观）。</p>
+      <div class="src">来源：2025年年报（2026-03-30披露/HKEX）、联合资信可转债跟踪评级（2026-05）、外汇行情USDCNY 2026-08-17、CME/公开新闻2026-08。</div>
+    </div>
+
+    <!-- 角度2 -->
+    <div class="card">
+      <h2>② 油价 × 伊朗局势 <span class="tag">成本侧·最大单变量</span></h2>
+      <div class="verdict" style="margin:10px 0;">
+        <div class="vcard" style="min-width:120px;"><div class="k">航油占营业成本</div><div class="v" style="font-size:15px;">32.1%</div></div>
+        <div class="vcard" style="min-width:120px;"><div class="k">油价±10%</div><div class="v" style="font-size:15px;">成本±52.5亿</div></div>
+        <div class="vcard" style="min-width:120px;"><div class="k">布伦特(8/17)</div><div class="v" style="font-size:15px;">88.5-89.4</div></div>
+      </div>
+      <h3>传导链</h3>
+      <ul>
+        <li><b>航油成本525.3亿（2025）</b>，占营业成本32.1%，是最大单一成本项；油价±10%→成本±52.5亿，而全年净利仅8.57亿——<b>油价是决定盈亏方向的"放大器"</b>。</li>
+        <li><b>2026轨迹</b>：年初5500元/吨 → 3月美伊开战 → 5月峰值11435元/吨（同比+112%）→ Q2综采10352元/吨（<b>同比+90%</b>）→ 7月回落至8030元/吨（环比-17.5%、同比+46%）→ 但8月布伦特再度反弹至88-89。</li>
+        <li><b>伊朗局势（当前核心变量）</b>：霍尔木兹海峡承载全球1/5石油，通行量从130艘/日锐减至8-15艘，约800万桶/日产量关停；谈判反复——8/1取消打击(油价周跌9%) → 8/8伊朗提5项条件(僵局) → 8/11油价+4%。机构：高盛80-90震荡、花旗Q3 80/Q4 70、EIA全年87；<b>若海峡长期关闭可上探120</b>。</li>
+      </ul>
+      <h3>短期净评估</h3>
+      <p style="font-size:13px;"><span class="kw">中性偏空（高位震荡）</span> —— 油价已从5月峰值大幅回落（H2成本环比改善是明确的），但88-89美元仍处高位且地缘主导、双向大幅波动。<b>博反弹的本质是赌"谈判进展→油价回落至80"的期权</b>；若局势升级，成本逻辑重新恶化，反弹逻辑即告失效。</p>
+      <div class="src">来源：2025年报（航油成本/敏感性）、业绩预告（2026-07-14）、华创/财联社/高盛/花旗/EIA、上海能源中心SC原油，检索时点2026-08-17。</div>
+    </div>
+
+  </div>
+
+  <!-- 油价图 -->
+  <div class="card">
+    <h2>🛢 油价轨迹：从"战前70"到"峰值126"再到"88-89震荡" <span class="tag">布伦特（美元/桶）· 财联社/路透/高盛 2026-08</span></h2>
+    <div id="chart_oil" class="chart"></div>
+    <div class="src">关键节点：战前约70（2026-01）→ 2月底美伊开战 → 春季峰值126（+75%）→ 7月95 → 8月初78（谈判）→ 8/17约88.5-89.4（僵局）。当前价仍显著高于战前，地缘溢价尚未出清——油价回落空间=南航成本修复空间。</div>
+  </div>
+
+  <!-- 角度3 -->
+  <div class="card">
+    <h2>③ 供需 × 客座率 × 票价 <span class="tag">营收侧</span></h2>
+    <div class="verdict" style="margin:10px 0;">
+      <div class="vcard" style="min-width:120px;"><div class="k">7月客座率</div><div class="v" style="font-size:15px;">85.20%（+0.82pct）</div></div>
+      <div class="vcard" style="min-width:120px;"><div class="k">7月RPK</div><div class="v" style="font-size:15px;">+5.25%</div></div>
+      <div class="vcard" style="min-width:120px;"><div class="k">8月裸票价</div><div class="v" style="font-size:15px;">-10.9%</div></div>
+    </div>
+    <h3>传导链</h3>
+    <ul>
+      <li><b>量：需求端韧性强</b>——7月载客1673万人次(+3.8%)，暑运上半程民航旅客7447.6万人次创历史新高(+3.7%)；南航7月RPK+5.25%，国际线ASK+10.3%高增长（免签红利+航线扩张）。</li>
+      <li><b>价：旺季"量升价弱"</b>——7月国内经济舱票价834.7元（同比-0.7%、较2019低7.1%）；<b>8/8-14国内裸票价同比-10.9%、含油票价-5.2%</b>，旺季票价修复不充分。客座率升主要靠"以价换量"。</li>
+      <li><b>供给端：行业收缩=中期利好</b>——"反内卷"+机队引进放缓（南航2026年客机仅净增16架/+1.7%），供给增速低于需求（民航量增速1.5-2倍GDP），<b>客座率高企是未来票价弹性的种子，但兑现需要油价回落配合</b>。</li>
+      <li><b>收入端</b>：H1收入规模持续扩大（Q1营收477.82亿/+10.1%），但"量增价弱"导致单位收益承压，收入增长难以对冲油价冲击 → H1预亏34.7-39.7亿（Q2单季亏49.5-54.5亿）。</li>
+    </ul>
+    <h3>短期净评估</h3>
+    <p style="font-size:13px;"><span class="kwg">中性偏正</span> —— 客运量+客座率是"硬数据"（需求真在），票价是"软肋"（赚钱效率弱）。对博反弹而言，<b>量增+供给收缩支撑"跌不动"，票价弹性决定"涨多高"</b>——后者仍卡在油价与居民消费信心上。</p>
+    <div class="src">来源：公司7月运营公告（2026-08-14）、航班管家/去哪儿/同程票价口径（8/8-14）、华创证券航空周报（2026-08-16）、中报业绩预告（2026-07-14）。</div>
+  </div>
+
+  <!-- 供需图 -->
+  <div class="card">
+    <h2>📊 7月供需与票价：量在升、价在跌 <span class="tag">公司公告+第三方平台 2026-08</span></h2>
+    <div id="chart_demand" class="chart"></div>
+    <div class="src">左轴：7月ASK/RPK同比（%）与客座率（%）；右轴：8/8-14国内票价同比（%）。"量升价弱"格局一目了然——客座率85.2%创新高，但裸票价-10.9%，以价换量。</div>
+  </div>
+
+  <!-- ============ 博反弹框架 ============ -->
+  <div class="card">
+    <h2>🎯 博反弹交易框架（条件化，非荐股）</h2>
+    <div class="frame">
+      <table>
+        <tr><th>要素</th><th>左侧方案（中报前，8/18-8/28）</th><th>右侧方案（中报后，8/29起）</th></tr>
+        <tr><td>逻辑</td><td>超跌+利空出尽预期+人民币升值对冲</td><td>中报落地验证+油价方向确认，确定性更高</td></tr>
+        <tr><td>建议仓位</td><td>试探仓 ≤2%（总资金口径）</td><td>确认后加至 ≤4%</td></tr>
+        <tr><td>入场区间</td><td>4.95-5.05（60日低点附近分批）</td><td>站稳5日均线+放量（约5.10-5.20）</td></tr>
+        <tr><td>止损</td><td>4.75（-5%），跌破4.90且中报预亏超上限则提前离场</td><td>4.90（跌破前低确认反弹失败）</td></tr>
+        <tr><td>目标1</td><td colspan="2">5.21（铁顶1/MA60，+4.2%）—— 减1/3</td></tr>
+        <tr><td>目标2</td><td colspan="2">5.50-5.60（铁顶2/MA120，+9%~+11%）—— 再减1/3，剩余看油价</td></tr>
+        <tr><td>乐观延伸</td><td colspan="2">油价回落至80+人民币续升 → 6.00-6.50（+19%~+29%，机构目标7.43为参考上限）</td></tr>
+        <tr><td>时间窗</td><td>持有至8/29前（事件驱动，不恋战）</td><td>8/29→10月底Q3（约2个月波段）</td></tr>
+      </table>
+    </div>
+    <h3>失效条件（出现即走，不解释）</h3>
+    <ul>
+      <li>❌ 中报实际亏损 &gt; 39.7亿（超预亏上限）→ 反弹逻辑证伪</li>
+      <li>❌ 布伦特突破95美元/伊朗局势升级 → 成本逻辑重新恶化</li>
+      <li>❌ 美联储9月意外加息 → 人民币转向贬值 + 汇兑收益回吐</li>
+      <li>❌ 股价放量跌破4.90 → 超跌反弹失败，转入下跌中继</li>
+    </ul>
+  </div>
+
+  <!-- ============ 盈利预估 ============ -->
+  <div class="card">
+    <h2>💰 博反弹盈利预估（概率加权，入场¥5.00基准）</h2>
+    <div id="chart_scenario" class="chart-sm"></div>
+    <table>
+      <tr><th>情景</th><th>概率</th><th>路径</th><th>目标价</th><th>收益率</th><th>贡献期望</th></tr>
+      <tr><td>弱势 A</td><td>30%</td><td>中报超预期差 / 油价再冲高 / 加息冲击</td><td>4.70-4.85</td><td class="neg">-3%~-6%</td><td class="neg">-1.5%</td></tr>
+      <tr><td>中性 B</td><td>45%</td><td>利空出尽、震荡反弹至铁顶</td><td>5.21-5.50</td><td class="pos">+4%~+10%</td><td class="pos">+3.2%</td></tr>
+      <tr><td>乐观 C</td><td>25%</td><td>油价回落至80+人民币续升+旺季兑现</td><td>5.60-6.50</td><td class="pos">+12%~+30%</td><td class="pos">+4.5%</td></tr>
+      <tr><td colspan="6"><b>概率加权期望收益（中报前左侧）：约 +6%</b> ｜ 若中报后利空出尽（B 50%/C 30%/A 20%）：<b>约 +8%~+10%</b></td></tr>
+    </table>
+    <p style="font-size:13px;margin-top:8px;">⚠️ 关键约束：至目标1(5.21)的R/R仅约1:0.84，<b>不划算</b>；至目标2(5.50-5.60)约1:2.2，<b>可接受</b>。因此本策略<b>必须博目标2及以上</b>，且依赖油价方向（最大变量），不适合期望"稳稳赚小钱"的参与方式——要么不参与，要么就按"高赔率事件博弈"来做。</p>
+    <div class="src">情景参数为AI基于 8/29中报、油价区间、汇率路径 的主观概率设定，非精确预测；实际以8/29中报与油价表现为准。</div>
+  </div>
+
+  <!-- ============ 风险清单 ============ -->
+  <div class="card">
+    <h2>⚠️ 风险清单（博反弹必须认清的对面）</h2>
+    <table>
+      <tr><th>风险</th><th>性质</th><th>对博反弹的影响</th></tr>
+      <tr><td>油价地缘"双刃"：布伦特88-89高位、霍尔木兹僵局</td><td>最大单变量</td><td>升级→反弹逻辑直接证伪；回落→核心催化</td></tr>
+      <tr><td>8/29中报：Q2单季预亏49.5-54.5亿</td><td>确定性事件</td><td>中报前左侧参与=赌利空出尽，兑现时可能"最后一跌"</td></tr>
+      <tr><td>美联储9月加息概率51.2% → 人民币贬值传导</td><td>汇率反向</td><td>汇兑收益回吐，1%≈2.26亿净利反向</td></tr>
+      <tr><td>票价"量升价弱"：8月裸票价-10.9%</td><td>营收质量</td><td>限制反弹高度，铁顶5.21/5.60压制</td></tr>
+      <tr><td>基本面硬伤：负债率84%、流动比率0.28、未弥补亏损377亿</td><td>结构性问题</td><td>只影响反弹斜率，不参与价值判断（本报告不讨论）</td></tr>
+      <tr><td>150亿定增摊薄约24%（发行价引力）</td><td>供给压制</td><td>上行时存在"发行价锚"压制，反弹至定增价附近阻力大</td></tr>
+    </table>
+  </div>
+
+  <div class="disclaimer">
+    <b>数据来源与口径：</b>公司公告（2025年报2026-03-30、中报预告2026-07-14、7月运营数据2026-08-14）、HKEX披露、联合资信评级、华创/华泰等券商研报（非一手来源，需核实原文）、财联社/路透/高盛/花旗/EIA（油价）、外汇行情与CME（汇率/利率）、NeoData日K与westock行情（股价）。行情数据可能有延迟，以交易所为准。不同来源口径差异（如PE静态/TTM、票价含油/裸价）已在文中标注。<br><br>
+    <b>免责声明：</b>以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+  </div>
+
+</div>
+
+<script>
+// ============ 图1 股价走势 ============
+var dates = ["2026-05-19","2026-05-20","2026-05-21","2026-05-22","2026-05-25","2026-05-26","2026-05-27","2026-05-28","2026-05-29","2026-06-01","2026-06-02","2026-06-03","2026-06-04","2026-06-05","2026-06-09","2026-06-10","2026-06-11","2026-06-12","2026-06-15","2026-06-16","2026-06-17","2026-06-18","2026-06-22","2026-06-23","2026-06-24","2026-06-25","2026-06-26","2026-06-30","2026-07-01","2026-07-02","2026-07-03","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14"];
+var closes = [5.36,5.33,5.49,5.39,5.58,5.66,5.58,5.58,5.68,5.5,5.39,5.3,5.24,5.3,5.13,5.13,5.04,5.3,5.68,5.48,5.51,5.44,5.29,5.33,5.4,5.64,5.54,5.28,5.38,5.43,5.31,5.29,5.21,5.11,5.06,5.13,5.04,5.04,5.05,5.07,5.05,5.12,5.1,5.19,5.16,5.19,5.22,5.19,5.23,5.25,5.29,5.27,5.29,5.27,5.17,5.16,5.15,5.08,5.09,5.06];
+function ma(arr, n){
+  var out=[];
+  for(var i=0;i<arr.length;i++){
+    if(i<n-1){out.push(null);}else{var s=0;for(var j=i-n+1;j<=i;j++){s+=arr[j];}out.push(+(s/n).toFixed(3));}
+  }
+  return out;
+}
+var ma5=ma(closes,5), ma10=ma(closes,10), ma20=ma(closes,20);
+var markLineData = [
+  { yAxis: 5.21, name:'铁顶1/MA60' },
+  { yAxis: 5.60, name:'铁顶2/MA120' },
+  { yAxis: 4.95, name:'60日低点' }
+];
+var chartPrice = echarts.init(document.getElementById('chart_price'));
+chartPrice.setOption({
+  tooltip:{ trigger:'axis' },
+  legend:{ data:['收盘','MA5','MA10','MA20'], top:0 },
+  grid:{ left:50, right:50, top:30, bottom:40 },
+  xAxis:{ type:'category', data:dates, axisLabel:{ fontSize:10, interval:10 } },
+  yAxis:{ type:'value', scale:true, min:4.8, max:5.8 },
+  series:[
+    { name:'收盘', type:'line', data:closes, smooth:false, lineStyle:{ width:2, color:'#1d4ed8' }, itemStyle:{ color:'#1d4ed8' }, markLine:{ silent:true, symbol:'none', lineStyle:{ type:'dashed' }, data:markLineData.map(function(d){return { yAxis:d.yAxis, name:d.name, lineStyle:{ color:(d.yAxis===4.95?'#2e7d32':'#d32f2f') }, label:{ formatter:d.name+' '+d.yAxis, position:'insideEndTop', fontSize:10 } };}) } },
+    { name:'MA5', type:'line', data:ma5, showSymbol:false, lineStyle:{ width:1, color:'#f59e0b' } },
+    { name:'MA10', type:'line', data:ma10, showSymbol:false, lineStyle:{ width:1, color:'#8b5cf6' } },
+    { name:'MA20', type:'line', data:ma20, showSymbol:false, lineStyle:{ width:1, color:'#64748b' } }
+  ]
+});
+
+// ============ 图2 油价轨迹 ============
+var chartOil = echarts.init(document.getElementById('chart_oil'));
+chartOil.setOption({
+  tooltip:{ trigger:'axis' },
+  legend:{ data:['布伦特(美元/桶)'], top:0 },
+  grid:{ left:50, right:50, top:30, bottom:40 },
+  xAxis:{ type:'category', data:['2026-01 战前','2月底 开战','春季 峰值','7月 冲高','8月初 谈判','8/17 当前'] },
+  yAxis:{ type:'value', min:60, max:130 },
+  series:[{
+    name:'布伦特(美元/桶)', type:'line', data:[70, 85, 126, 95, 78, 89],
+    lineStyle:{ width:3, color:'#d32f2f' }, itemStyle:{ color:'#d32f2f' },
+    markPoint:{ data:[
+      { coord:['春季 峰值',126], value:126, itemStyle:{ color:'#d32f2f' }, label:{ formatter:'峰值 126', position:'top' } },
+      { coord:['8/17 当前',89], value:89, label:{ formatter:'当前 ~89', position:'top' } }
+    ]}
+  }]
+});
+
+// ============ 图3 供需票价 ============
+var chartDemand = echarts.init(document.getElementById('chart_demand'));
+chartDemand.setOption({
+  tooltip:{ trigger:'axis' },
+  legend:{ data:['ASK同比%','RPK同比%','客座率%','8月裸票价同比%'], top:0 },
+  grid:{ left:55, right:60, top:30, bottom:40 },
+  xAxis:{ type:'category', data:['整体','国内','国际'] },
+  yAxis:[
+    { type:'value', name:'增速/客座率(%)', min:-15, max:20 },
+    { type:'value', name:'票价同比(%)', min:-15, max:0 }
+  ],
+  series:[
+    { name:'ASK同比%', type:'bar', data:[4.23, 2.34, 10.30], itemStyle:{ color:'#93c5fd' } },
+    { name:'RPK同比%', type:'bar', data:[5.25, 4.40, 8.18], itemStyle:{ color:'#1d4ed8' } },
+    { name:'客座率%', type:'line', data:[85.20, 86.5, 79.5], itemStyle:{ color:'#d32f2f' }, lineStyle:{ color:'#d32f2f' } },
+    { name:'8月裸票价同比%', type:'line', yAxisIndex:1, data:[-10.9, -10.9, null], itemStyle:{ color:'#2e7d32' }, lineStyle:{ color:'#2e7d32', type:'dashed' } }
+  ]
+});
+
+// ============ 图4 情景盈利 ============
+var chartScen = echarts.init(document.getElementById('chart_scenario'));
+chartScen.setOption({
+  tooltip:{ trigger:'axis', formatter:function(params){ var p=params[0]; return p.name+': '+p.value+'%'; } },
+  legend:{ data:['收益率%'], top:0 },
+  grid:{ left:50, right:30, top:30, bottom:30 },
+  xAxis:{ type:'category', data:['弱势A(30%)','中性B(45%)','乐观C(25%)','概率加权'] },
+  yAxis:{ type:'value', min:-10, max:25, axisLabel:{ formatter:'{value}%' } },
+  series:[{
+    name:'收益率%', type:'bar', barWidth:42,
+    data:[
+      { value:-4.5, itemStyle:{ color:'#2e7d32' } },
+      { value:7, itemStyle:{ color:'#f59e0b' } },
+      { value:18, itemStyle:{ color:'#d32f2f' } },
+      { value:6.2, itemStyle:{ color:'#1d4ed8' } }
+    ],
+    label:{ show:true, position:'top', formatter:'{c}%' }
+  }]
+});
+
+window.addEventListener('resize', function(){
+  chartPrice.resize(); chartOil.resize(); chartDemand.resize(); chartScen.resize();
+});
+</script>
+</body>
+</html>
