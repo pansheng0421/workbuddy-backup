@@ -52,7 +52,7 @@ tags: [相关标签]
 
 ## 四、交叉引用规则
 
-- 链接格式：`[[相对路径]]`，如 `[[topics/topic-2026-dividend-tracker]]`、`[[raw/dividend-2026-report-20260718.md]]`
+- 链接格式：`[[相对路径]]`，如 `[[topics/topic-2026分红跟踪]]`、`[[raw/2026分红报告-20260718.md]]`
 - 引用原始资料时给出文件名和引用说明
 - 双向链接：在页面 A 引用 B 后，尽量在 B 中也回链 A
 
@@ -85,6 +85,6 @@ tags: [相关标签]
 ## 七、当前领域
 
 本知识库当前聚焦：**A股上市公司分红跟踪**（2026年度）。
-- 主入口：[[topics/topic-2026-dividend-tracker]]
-- 术语参考：[[concepts/concept-stock-dividend]]
+- 主入口：[[topics/topic-2026分红跟踪]]
+- 术语参考：[[concepts/concept-股票分红]]
 - 数据工具：腾讯自选股 westock-data（`dividend list` 命令）

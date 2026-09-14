@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>江苏金租 SH600901 交易分析报告 | 2026-08-13</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#0d1117; --surface:#161b22; --surface2:#21262d; --border:#30363d;
+  --text:#e6edf3; --text2:#8b949e; --red:#f85149; --green:#3fb950; --yellow:#d29922;
+  --blue:#58a6ff; --purple:#bc8cff; --teal:#39d0d8; --orange:#e8873a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.6;padding:20px;max-width:1200px;margin:0 auto}
+h1{font-size:1.8rem;margin-bottom:4px;background:linear-gradient(135deg,var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+h2{font-size:1.3rem;margin:32px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--border);color:var(--blue)}
+h3{font-size:1.05rem;margin:20px 0 10px;color:var(--text)}
+.subtitle{color:var(--text2);font-size:.9rem;margin-bottom:24px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+.grid{display:grid;gap:16px}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:768px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+.metric{text-align:center;padding:16px}
+.metric .label{font-size:.75rem;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.metric .value{font-size:1.6rem;font-weight:700}
+.metric .sub{font-size:.75rem;color:var(--text2);margin-top:4px}
+.decision-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:24px;border-radius:12px;margin-bottom:24px}
+.decision-banner.buy{background:linear-gradient(135deg,rgba(63,185,80,.15),rgba(63,185,80,.05));border:1px solid rgba(63,185,80,.3)}
+.decision-badge{font-size:2.2rem;font-weight:800;padding:8px 32px;border-radius:8px}
+.decision-badge.buy{background:rgba(63,185,80,.2);color:var(--green);border:1px solid var(--green)}
+.tag{display:inline-block;padding:2px 10px;border-radius:4px;font-size:.8rem;font-weight:600;margin:2px}
+.tag-red{background:rgba(248,81,73,.15);color:var(--red)}
+.tag-green{background:rgba(63,185,80,.15);color:var(--green)}
+.tag-yellow{background:rgba(210,153,34,.15);color:var(--yellow)}
+.tag-blue{background:rgba(88,166,255,.15);color:var(--blue)}
+.tag-purple{background:rgba(188,140,255,.15);color:var(--purple)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.88rem}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--border)}
+th{color:var(--text2);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.5px}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.positive{color:var(--green)}
+.negative{color:var(--red)}
+.chart-container{position:relative;height:320px;margin:16px 0}
+.chart-container-sm{position:relative;height:260px;margin:16px 0}
+.scenario-card{padding:16px;border-radius:8px;border-left:3px solid}
+.scenario-a{border-color:var(--green);background:rgba(63,185,80,.05)}
+.scenario-b{border-color:var(--yellow);background:rgba(210,153,34,.05)}
+.scenario-c{border-color:var(--red);background:rgba(248,81,73,.05)}
+.scenario-title{font-weight:700;margin-bottom:8px}
+ul{list-style:none;padding-left:0}
+ul li{padding:6px 0 6px 24px;position:relative;font-size:.9rem}
+ul li::before{content:'';position:absolute;left:0;top:14px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+ul li.bull::before{background:var(--green)}
+ul li.bear::before{background:var(--red)}
+.section-header{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.section-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+.disclaimer{background:rgba(248,81,73,.05);border:1px solid rgba(248,81,73,.2);border-radius:8px;padding:16px;margin-top:32px;font-size:.8rem;color:var(--text2)}
+.disclaimer strong{color:var(--red)}
+.footer{text-align:center;color:var(--text2);font-size:.8rem;margin-top:24px;padding-top:16px;border-top:1px solid var(--border)}
+.score-bar{display:inline-block;width:100px;height:8px;border-radius:4px;background:var(--surface2);overflow:hidden;vertical-align:middle;margin:0 8px}
+.score-fill{height:100%;border-radius:4px}
+.progress{width:100%;height:20px;background:var(--surface2);border-radius:10px;overflow:hidden;margin:8px 0}
+.progress-fill{height:100%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#fff}
+</style>
+</head>
+<body>
+
+<h1>江苏金租 SH600901 — 交易分析报告</h1>
+<p class="subtitle">分析日期：2026-08-13 | 收盘价：6.55 元 | 总市值：约 380 亿元 | 分析团队：12 Agent 多角色辩论</p>
+
+<!-- 决策卡 -->
+<div class="decision-banner buy">
+  <div>
+    <div class="decision-badge buy">BUY</div>
+    <div style="margin-top:8px;color:var(--text2)">置信度：<span class="tag tag-yellow">中等</span> &nbsp; 风险等级：<span class="tag tag-yellow">中等</span> &nbsp; 预期回报：<span class="positive">+15.6%</span></div>
+  </div>
+  <div style="text-align:right">
+    <div style="font-size:.8rem;color:var(--text2)">分析师共识</div>
+    <div style="font-size:1.1rem;font-weight:600">18 家机构 · 100% 买入/增持</div>
+    <div style="font-size:.8rem;color:var(--text2)">平均目标价 7.96 元（+21.5%）</div>
+  </div>
+</div>
+
+<!-- 核心指标 -->
+<h2>核心指标一览</h2>
+<div class="grid grid-4">
+  <div class="card metric">
+    <div class="label">收盘价</div><div class="value">6.55</div><div class="sub">元/股</div>
+  </div>
+  <div class="card metric">
+    <div class="label">PE(TTM)</div><div class="value">11.53</div><div class="sub tag tag-red">5年 89.8%分位</div>
+  </div>
+  <div class="card metric">
+    <div class="label">PB</div><div class="value">1.52</div><div class="sub tag tag-red">5年 93.2%分位</div>
+  </div>
+  <div class="card metric">
+    <div class="label">ROE</div><div class="value">13.11%</div><div class="sub tag tag-green">行业最高</div>
+  </div>
+  <div class="card metric">
+    <div class="label">股息率(TTM)</div><div class="value">4.58%</div><div class="sub tag tag-green">连续8年分红</div>
+  </div>
+  <div class="card metric">
+    <div class="label">派息率</div><div class="value">53.62%</div><div class="sub">稳健适中</div>
+  </div>
+  <div class="card metric">
+    <div class="label">不良率</div><div class="value">0.88%</div><div class="sub tag tag-green">5年最低</div>
+  </div>
+  <div class="card metric">
+    <div class="label">拨备覆盖率</div><div class="value">401%</div><div class="sub tag tag-yellow">↓ 从 430%</div>
+  </div>
+</div>
+
+<!-- 多维评分雷达图 -->
+<h2>多维度评分</h2>
+<div class="card">
+  <div class="chart-container">
+    <canvas id="radarChart"></canvas>
+  </div>
+  <p style="font-size:.85rem;color:var(--text2);text-align:center;margin-top:8px">
+    综合评分：6.55 / 10（技术 6.5 · 基本面 7.3 · 新闻面 7.5 · 情绪面 4.9）
+  </p>
+</div>
+
+<!-- 价格走势 + 操作区间 -->
+<h2>价格走势与操作区间</h2>
+<div class="card">
+  <div class="chart-container">
+    <canvas id="priceChart"></canvas>
+  </div>
+  <div style="display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;margin-top:12px;text-align:center">
+    <div><div style="font-size:.75rem;color:var(--text2)">止损价</div><div class="negative" style="font-size:1.2rem;font-weight:700">5.50</div></div>
+    <div><div style="font-size:.75rem;color:var(--text2)">当前价</div><div style="font-size:1.2rem;font-weight:700;color:var(--blue)">6.55</div></div>
+    <div><div style="font-size:.75rem;color:var(--text2)">阶段一买入</div><div class="positive" style="font-size:1.2rem;font-weight:700">6.40</div></div>
+    <div><div style="font-size:.75rem;color:var(--text2)">目标价1</div><div class="positive" style="font-size:1.2rem;font-weight:700">7.20</div></div>
+    <div><div style="font-size:.75rem;color:var(--text2)">目标价2</div><div class="positive" style="font-size:1.2rem;font-weight:700">7.50</div></div>
+    <div><div style="font-size:.75rem;color:var(--text2)">机构均目标</div><div class="positive" style="font-size:1.2rem;font-weight:700">7.96</div></div>
+  </div>
+</div>
+
+<!-- 多空辩论 -->
+<h2>多空辩论核心观点</h2>
+<div class="grid grid-2">
+  <div class="card">
+    <div class="section-header"><div class="section-icon" style="background:rgba(63,185,80,.2);color:var(--green)">多</div><h3 style="margin:0">看多论点（权重前5）</h3></div>
+    <ul>
+      <li class="bull"><strong>ROE 行业最高（13.11%）</strong>，租赁行业龙头地位稳固，盈利能力远超同业</li>
+      <li class="bull"><strong>8年连续分红 + 4.58% 股息率</strong>，派息率53.62%适中且可持续，红利属性突出</li>
+      <li class="bull"><strong>不良率 0.88% 创5年新低</strong>，资产质量实质改善，风险缓冲充足</li>
+      <li class="bull"><strong>18家机构100%买入评级</strong>，平均目标价7.96元（+21.5%），卖方共识极度看多</li>
+      <li class="bull"><strong>政策利好持续</strong>：金融监管总局鼓励融资租赁服务实体经济，监管环境友好</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="section-header"><div class="section-icon" style="background:rgba(248,81,73,.2);color:var(--red)">空</div><h3 style="margin:0">看空论点（权重前5）</h3></div>
+    <ul>
+      <li class="bear"><strong>信用减值暴增 +42.75%</strong>（2025年），2026Q1续增+44.10%，资产质量恶化信号明确</li>
+      <li class="bear"><strong>经营性现金流 -96.3 亿</strong>，净利润含金量 -29.62%，利润质量存疑</li>
+      <li class="bear"><strong>估值处5年高位</strong>：PE 89.8%分位、PB 93.2%分位，估值极贵</li>
+      <li class="bear"><strong>拨备覆盖率 430%→401% 持续下降</strong>，安全垫被消耗，若跌破380%将触发止损</li>
+      <li class="bear"><strong>北向资金连续2季减持</strong>（0.80%→0.70%），融券卖出量处70%分位，聪明钱在离场</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 多空评分对比柱状图 -->
+<div class="card">
+  <div class="chart-container-sm">
+    <canvas id="bullBearChart"></canvas>
+  </div>
+</div>
+
+<!-- 风险三角 -->
+<h2>风险评估三角</h2>
+<div class="card">
+  <div class="grid grid-3">
+    <div class="scenario-card scenario-a">
+      <div class="scenario-title" style="color:var(--green)">激进视角</div>
+      <div style="font-size:.8rem;color:var(--text2);margin-bottom:8px">Aggressive Risk Analyst</div>
+      <div style="font-size:2rem;font-weight:700;color:var(--green)">3.0<span style="font-size:1rem">/10</span></div>
+      <div style="margin-top:8px;font-size:.85rem">
+        <span class="tag tag-green">低风险</span><br>
+        当前估值有基本面支撑，信用减值是主动审慎拨备，非被动恶化。建议仓位 8-10%。
+      </div>
+    </div>
+    <div class="scenario-card scenario-b">
+      <div class="scenario-title" style="color:var(--yellow)">中性视角</div>
+      <div style="font-size:.8rem;color:var(--text2);margin-bottom:8px">Neutral Risk Analyst</div>
+      <div style="font-size:2rem;font-weight:700;color:var(--yellow)">5.5<span style="font-size:1rem">/10</span></div>
+      <div style="margin-top:8px;font-size:.85rem">
+        <span class="tag tag-yellow">中等风险</span><br>
+        多空交织，信用减值是核心变量。建议两段式部署：先2%试探，中报后视情况加至4.9%。
+      </div>
+    </div>
+    <div class="scenario-card scenario-c">
+      <div class="scenario-title" style="color:var(--red)">保守视角</div>
+      <div style="font-size:.8rem;color:var(--text2);margin-bottom:8px">Conservative Risk Analyst</div>
+      <div style="font-size:2rem;font-weight:700;color:var(--red)">7.0<span style="font-size:1rem">/10</span></div>
+      <div style="margin-top:8px;font-size:.85rem">
+        <span class="tag tag-red">偏高风险</span><br>
+        估值历史高位+现金流恶化+信用减值加速，三重风险叠加。建议≤1-2%或等待中报。
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:16px;padding:12px;background:var(--surface2);border-radius:8px;text-align:center">
+    <strong style="color:var(--yellow)">风险主管综合裁定：中等风险（5.5/10）</strong> — 采纳中性分析师两段式部署方案，以基本面止损替代纯价格止损
+  </div>
+</div>
+
+<!-- 交易计划 -->
+<h2>交易执行计划</h2>
+<div class="card">
+  <h3>当前持仓</h3>
+  <table>
+    <tr><th>项目</th><th>数值</th><th>说明</th></tr>
+    <tr><td>持仓股数</td><td class="num">800 股</td><td>已有底仓</td></tr>
+    <tr><td>持仓成本</td><td class="num positive">≈0.01 元（负成本）</td><td>纯利润仓位，无成本压力</td></tr>
+    <tr><td>占总仓位</td><td class="num">0.35%</td><td>极轻仓</td></tr>
+    <tr><td>持仓市值</td><td class="num">5,240 元</td><td>800 × 6.55</td></tr>
+  </table>
+
+  <h3 style="margin-top:20px">阶段一：中报前部署（8/13-8/18）</h3>
+  <table>
+    <tr><th>操作</th><th>价格</th><th>数量</th><th>仓位</th><th>触发条件</th></tr>
+    <tr>
+      <td><span class="tag tag-green">限价买入</span></td>
+      <td class="num">6.40 元</td>
+      <td class="num">~3,000 股</td>
+      <td class="num">~2.0%</td>
+      <td>挂单等待，8/18前有效</td>
+    </tr>
+    <tr>
+      <td><span class="tag tag-blue">持有底仓</span></td>
+      <td class="num">6.55 元</td>
+      <td class="num">800 股</td>
+      <td class="num">0.35%</td>
+      <td>不动，享受分红</td>
+    </tr>
+  </table>
+
+  <h3 style="margin-top:20px">阶段二：中报后条件部署（3 种情景）</h3>
+  <div class="grid grid-3">
+    <div class="scenario-card scenario-a">
+      <div class="scenario-title" style="color:var(--green)">情景 A · 乐观（概率 20%）</div>
+      <ul style="margin-top:8px">
+        <li>中报信用减值增速放缓</li>
+        <li>ROE 维持 13%+</li>
+        <li>拨备覆盖率 ≥400%</li>
+      </ul>
+      <div style="margin-top:8px">
+        <span class="tag tag-green">加仓至 4.9%</span><br>
+        <span style="font-size:.85rem">目标价 7.50，止损 5.80</span>
+      </div>
+    </div>
+    <div class="scenario-card scenario-b">
+      <div class="scenario-title" style="color:var(--yellow)">情景 B · 中性（概率 50%）</div>
+      <ul style="margin-top:8px">
+        <li>信用减值温和增长</li>
+        <li>ROE 小幅回落至 12-13%</li>
+        <li>拨备覆盖率 390-400%</li>
+      </ul>
+      <div style="margin-top:8px">
+        <span class="tag tag-yellow">维持 3.0%</span><br>
+        <span style="font-size:.85rem">目标价 7.20，止损 5.50</span>
+      </div>
+    </div>
+    <div class="scenario-card scenario-c">
+      <div class="scenario-title" style="color:var(--red)">情景 C · 悲观（概率 30%）</div>
+      <ul style="margin-top:8px">
+        <li>信用减值继续加速</li>
+        <li>ROE 跌破 12%</li>
+        <li>拨备覆盖率跌破 390%</li>
+      </ul>
+      <div style="margin-top:8px">
+        <span class="tag tag-red">减至 0.35% 或清仓</span><br>
+        <span style="font-size:.85rem">仅保留底仓或退出</span>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:20px">预期收益与止损</h3>
+  <table>
+    <tr><th>指标</th><th>数值</th><th>说明</th></tr>
+    <tr><td>预期收益率</td><td class="num positive">+15.6%</td><td>加权期望：(20%×25% + 50%×12% + 30%×10%)</td></tr>
+    <tr><td>最大回撤</td><td class="num negative">-16.0%</td><td>6.55→5.50 价格止损</td></tr>
+    <tr><td>盈亏比</td><td class="num">5.20 : 1</td><td>预期涨幅/最大回撤</td></tr>
+    <tr><td>价格止损</td><td class="num negative">5.50 元</td><td>跌破即无条件减仓</td></tr>
+  </table>
+
+  <h3 style="margin-top:20px">基本面止损线（优先于价格止损）</h3>
+  <div class="grid grid-3">
+    <div class="card metric" style="border:1px solid rgba(248,81,73,.3)">
+      <div class="label">拨备覆盖率</div>
+      <div class="value negative">&lt; 380%</div>
+      <div class="sub">当前 401%，距离阈值 21pct</div>
+    </div>
+    <div class="card metric" style="border:1px solid rgba(248,81,73,.3)">
+      <div class="label">不良率</div>
+      <div class="value negative">&gt; 1.20%</div>
+      <div class="sub">当前 0.88%，距离阈值 32bp</div>
+    </div>
+    <div class="card metric" style="border:1px solid rgba(248,81,73,.3)">
+      <div class="label">分红削减幅度</div>
+      <div class="value negative">&gt; 15%</div>
+      <div class="sub">连续8年分红，关注年报</div>
+    </div>
+  </div>
+</div>
+
+<!-- 红利适配性分析 -->
+<h2>红利策略适配性分析</h2>
+<div class="card">
+  <table>
+    <tr><th>维度</th><th>评估</th><th>得分</th><th>说明</th></tr>
+    <tr>
+      <td>股息率</td>
+      <td><span class="tag tag-green">优秀</span></td>
+      <td class="num">9/10</td>
+      <td>4.58% TTM，显著高于1年期国债收益率(≈1.5%)</td>
+    </tr>
+    <tr>
+      <td>分红连续性</td>
+      <td><span class="tag tag-green">优秀</span></td>
+      <td class="num">8/10</td>
+      <td>连续8年分红，无中断记录</td>
+    </tr>
+    <tr>
+      <td>派息率可持续性</td>
+      <td><span class="tag tag-green">良好</span></td>
+      <td class="num">8/10</td>
+      <td>53.62%适中，有提升空间，未来3年可持续</td>
+    </tr>
+    <tr>
+      <td>分红增长性</td>
+      <td><span class="tag tag-yellow">中等</span></td>
+      <td class="num">6/10</td>
+      <td>每股股息稳步增长，但增速随ROE下行可能放缓</td>
+    </tr>
+    <tr>
+      <td>红利安全性</td>
+      <td><span class="tag tag-yellow">中等</span></td>
+      <td class="num">6/10</td>
+      <td>拨备下降+信用减值增加是隐忧，需持续监控</td>
+    </tr>
+  </table>
+  <div style="margin-top:12px;padding:12px;background:var(--surface2);border-radius:8px">
+    <strong style="color:var(--green)">红利适配总分：7.4 / 10</strong> — 适合作为红利网格策略标的，但需将信用减值趋势作为核心监控指标。当前0.35%仓位过轻，有充足加仓空间。
+  </div>
+</div>
+
+<!-- 网格策略建议 -->
+<h2>红利网格策略适配</h2>
+<div class="card">
+  <p style="margin-bottom:12px;color:var(--text2);font-size:.85rem">基于用户「红利网格」策略（金字塔网格，2.18%间距），以下为针对江苏金租的网格参数建议：</p>
+  <table>
+    <tr><th>网格层级</th><th>买入价</th><th>卖出价</th><th>建议股数</th><th>累计仓位</th></tr>
+    <tr><td>第1层（底仓）</td><td class="num">6.55</td><td class="num">—</td><td class="num">800（已有）</td><td class="num">0.35%</td></tr>
+    <tr><td>第2层</td><td class="num">6.40</td><td class="num">6.68</td><td class="num">3,000</td><td class="num">2.0%</td></tr>
+    <tr><td>第3层</td><td class="num">6.26</td><td class="num">6.54</td><td class="num">3,000</td><td class="num">3.3%</td></tr>
+    <tr><td>第4层</td><td class="num">6.12</td><td class="num">6.40</td><td class="num">4,000</td><td class="num">4.9%</td></tr>
+    <tr><td>第5层（极限）</td><td class="num">5.98</td><td class="num">6.26</td><td class="num">0（不触发）</td><td class="num">—</td></tr>
+  </table>
+  <p style="margin-top:8px;font-size:.8rem;color:var(--text2)">注：第4层为硬上限（4.9%），第5层仅在基本面未恶化且价格跌至极低位时才考虑触发。止损线 5.50 位于第5层之下。</p>
+</div>
+
+<!-- 关键风险监控清单 -->
+<h2>关键风险监控清单</h2>
+<div class="card">
+  <table>
+    <tr><th>风险点</th><th>当前状态</th><th>监控频率</th><th>预警阈值</th><th>触发动作</th></tr>
+    <tr>
+      <td>信用减值增速</td>
+      <td><span class="tag tag-red">+42.75%</span></td>
+      <td>季度</td>
+      <td>>50%</td>
+      <td>减仓至2%</td>
+    </tr>
+    <tr>
+      <td>拨备覆盖率</td>
+      <td><span class="tag tag-yellow">401%↓</span></td>
+      <td>季度</td>
+      <td><380%</td>
+      <td>清仓</td>
+    </tr>
+    <tr>
+      <td>不良率</td>
+      <td><span class="tag tag-green">0.88%</span></td>
+      <td>季度</td>
+      <td>>1.20%</td>
+      <td>清仓</td>
+    </tr>
+    <tr>
+      <td>经营现金流</td>
+      <td><span class="tag tag-red">-96.3亿</span></td>
+      <td>季度</td>
+      <td>连续2季为负</td>
+      <td>减仓至1%</td>
+    </tr>
+    <tr>
+      <td>北向资金</td>
+      <td><span class="tag tag-red">连续减持</span></td>
+      <td>月度</td>
+      <td>减持至<0.5%</td>
+      <td>减仓至2%</td>
+    </tr>
+    <tr>
+      <td>分红政策</td>
+      <td><span class="tag tag-green">正常</span></td>
+      <td>年度</td>
+      <td>削减>15%</td>
+      <td>清仓</td>
+    </tr>
+  </table>
+</div>
+
+<!-- 分析师团队 -->
+<h2>分析团队与评分汇总</h2>
+<div class="card">
+  <table>
+    <tr><th>角色</th><th>职责</th><th>评分</th><th>核心结论</th></tr>
+    <tr><td>市场技术分析师</td><td>技术面分析</td><td class="num">6.5/10</td><td>短期偏弱，支撑6.20，压力7.00</td></tr>
+    <tr><td>基本面分析师</td><td>财务分析</td><td class="num">7.3/10</td><td>ROE行业最高，但信用减值是隐忧</td></tr>
+    <tr><td>新闻分析师</td><td>新闻政策</td><td class="num">7.5/10</td><td>政策环境友好，行业景气度回升</td></tr>
+    <tr><td>情绪分析师</td><td>资金情绪</td><td class="num">4.9/10</td><td>北向减持+融券增加，情绪偏弱</td></tr>
+    <tr><td>多头研究员</td><td>看多辩论</td><td>—</td><td>15条看多论点，权重7-9</td></tr>
+    <tr><td>空头研究员</td><td>看空辩论</td><td>—</td><td>15条看空论点，权重5-10</td></tr>
+    <tr><td>研究主管</td><td>辩论裁判</td><td>—</td><td>BUY，置信度中等</td></tr>
+    <tr><td>交易员</td><td>交易提案</td><td>—</td><td>BUY，R:R=5.20:1，网格部署</td></tr>
+    <tr><td>激进风险分析师</td><td>风险评估</td><td class="num">3.0/10</td><td>低风险，建议8-10%仓位</td></tr>
+    <tr><td>保守风险分析师</td><td>风险评估</td><td class="num">7.0/10</td><td>偏高风险，建议≤1-2%</td></tr>
+    <tr><td>中性风险分析师</td><td>风险评估</td><td class="num">5.5/10</td><td>中等风险，两段式部署</td></tr>
+    <tr><td>风险主管</td><td>最终裁定</td><td>—</td><td>BUY，中等置信度，中等风险</td></tr>
+  </table>
+</div>
+
+<!-- 免责声明 -->
+<div class="disclaimer">
+  <strong>⚠️ 免责声明</strong><br>
+  本报告由 AI 多角色辩论系统自动生成，仅供参考学习，不构成任何投资建议。股票投资有风险，入市需谨慎。所有数据截至 2026-08-13 收盘，分析基于公开信息，可能存在滞后或误差。投资者应独立做出投资决策，自行承担投资风险。本报告不承诺任何收益，不对任何投资损失承担责任。
+</div>
+
+<div class="footer">
+  江苏金租 SH600901 交易分析报告 | 生成时间：2026-08-13 | 由 12 Agent 交易分析团队生成
+</div>
+
+<script>
+// 雷达图
+new Chart(document.getElementById('radarChart'), {
+  type: 'radar',
+  data: {
+    labels: ['技术面', '基本面', '新闻面', '情绪面', '红利属性', '估值安全'],
+    datasets: [{
+      label: '江苏金租 SH600901',
+      data: [6.5, 7.3, 7.5, 4.9, 7.4, 3.5],
+      backgroundColor: 'rgba(88,166,255,.15)',
+      borderColor: 'rgba(88,166,255,.8)',
+      pointBackgroundColor: 'rgba(88,166,255,1)',
+      pointRadius: 5,
+      borderWidth: 2
+    },{
+      label: '行业平均参考',
+      data: [5.5, 6.0, 6.0, 5.5, 5.5, 5.0],
+      backgroundColor: 'rgba(139,148,158,.08)',
+      borderColor: 'rgba(139,148,158,.5)',
+      pointBackgroundColor: 'rgba(139,148,158,.8)',
+      pointRadius: 3,
+      borderWidth: 1.5,
+      borderDash: [5,5]
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      r: {
+        beginAtZero: true, max: 10,
+        grid: { color: 'rgba(48,54,61,.5)' },
+        angleLines: { color: 'rgba(48,54,61,.5)' },
+        pointLabels: { color: '#e6edf3', font: { size: 13 } },
+        ticks: { color: '#8b949e', backdropColor: 'transparent', stepSize: 2 }
+      }
+    },
+    plugins: { legend: { labels: { color: '#e6edf3' } } }
+  }
+});
+
+// 价格走势图
+new Chart(document.getElementById('priceChart'), {
+  type: 'line',
+  data: {
+    labels: ['4月','5月','6月','7月初','7月中','7月末','8月初','8/13'],
+    datasets: [{
+      label: '股价(元)',
+      data: [6.90, 6.75, 6.60, 6.70, 6.62, 6.58, 6.50, 6.55],
+      borderColor: '#58a6ff',
+      backgroundColor: 'rgba(88,166,255,.1)',
+      fill: true, tension: 0.3, pointRadius: 4, borderWidth: 2
+    },{
+      label: '目标价 7.20',
+      data: [7.20,7.20,7.20,7.20,7.20,7.20,7.20,7.20],
+      borderColor: 'rgba(63,185,80,.6)', borderDash:[8,4], pointRadius:0, fill:false, borderWidth:1.5
+    },{
+      label: '买入价 6.40',
+      data: [6.40,6.40,6.40,6.40,6.40,6.40,6.40,6.40],
+      borderColor: 'rgba(210,153,34,.6)', borderDash:[8,4], pointRadius:0, fill:false, borderWidth:1.5
+    },{
+      label: '止损价 5.50',
+      data: [5.50,5.50,5.50,5.50,5.50,5.50,5.50,5.50],
+      borderColor: 'rgba(248,81,73,.6)', borderDash:[8,4], pointRadius:0, fill:false, borderWidth:1.5
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      y: {
+        grid: { color: 'rgba(48,54,61,.3)' },
+        ticks: { color: '#8b949e' }
+      },
+      x: { grid: { display:false }, ticks: { color: '#8b949e' } }
+    },
+    plugins: { legend: { labels: { color: '#e6edf3', boxWidth: 30 } } }
+  }
+});
+
+// 多空对比柱状图
+new Chart(document.getElementById('bullBearChart'), {
+  type: 'bar',
+  data: {
+    labels: ['ROE竞争力','分红质量','资产质量','估值吸引力','现金流健康','资金面','信用风险','成长性'],
+    datasets: [{
+      label: '看多评分',
+      data: [9, 8, 7, 3, 3, 4, 4, 6],
+      backgroundColor: 'rgba(63,185,80,.6)',
+      borderColor: 'rgba(63,185,80,1)',
+      borderWidth: 1
+    },{
+      label: '看空评分(反向)',
+      data: [2, 3, 4, 8, 8, 7, 8, 5],
+      backgroundColor: 'rgba(248,81,73,.6)',
+      borderColor: 'rgba(248,81,73,1)',
+      borderWidth: 1
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      y: {
+        beginAtZero: true, max: 10,
+        grid: { color: 'rgba(48,54,61,.3)' },
+        ticks: { color: '#8b949e' }
+      },
+      x: { grid: { display:false }, ticks: { color: '#8b949e', font:{size:11} } }
+    },
+    plugins: { legend: { labels: { color: '#e6edf3' } } }
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+# ===== Obsidian 工作区（个人本地配置，不入版本控制）=====
+.obsidian/
+
+# ===== Windows 系统文件 =====
+Thumbs.db
+desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+
+# ===== macOS（跨平台兼容）=====
+.DS_Store
+
+# ===== 编辑器 / 临时文件 =====
+*.tmp
+*.bak
+*.swp
+*~
+
+# ===== 日志 =====
+*.log

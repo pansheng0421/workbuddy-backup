@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>青岛港(601298) 投资分析报告 - 2026-09-04</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --border:#334155; --gold:#f59e0b; --red:#ef4444; --green:#22c55e; --blue:#3b82f6; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); max-width:1080px; margin:0 auto; padding:24px; line-height:1.6; }
+  .decision-card { background:linear-gradient(135deg,#92400e,#b45309); color:#fff; padding:32px; border-radius:16px; margin-bottom:24px; }
+  .decision-card h1 { font-size:48px; margin:0 0 8px; }
+  .badges { display:flex; gap:12px; margin:12px 0; flex-wrap:wrap; }
+  .badge { padding:4px 14px; border-radius:20px; font-size:13px; font-weight:600; }
+  .badge-confidence { background:rgba(255,255,255,0.25); }
+  .badge-risk { background:rgba(255,255,255,0.2); }
+  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:16px; }
+  .grid-item { background:rgba(255,255,255,0.15); padding:14px; border-radius:10px; text-align:center; }
+  .grid-item .label { font-size:12px; opacity:0.8; }
+  .grid-item .value { font-size:22px; font-weight:700; margin-top:4px; }
+  .chart-card { background:var(--card); padding:24px; border-radius:12px; margin-bottom:24px; border:1px solid var(--border); }
+  .chart-card h2 { font-size:18px; margin-bottom:16px; color:var(--text); }
+  .chart-container { position:relative; height:320px; }
+  .vs-table { width:100%; border-collapse:collapse; font-size:13px; }
+  .vs-table th,.vs-table td { padding:8px 12px; text-align:left; border-bottom:1px solid var(--border); }
+  .vs-table .side { font-weight:700; width:50px; }
+  .bull .side { color:var(--green); }
+  .bear .side { color:var(--red); }
+  .weight-bar { display:inline-block; height:18px; border-radius:4px; vertical-align:middle; }
+  .weight-bar.bull { background:var(--green); }
+  .weight-bar.bear { background:var(--red); }
+  .detail-section { margin-bottom:16px; }
+  .detail-section h3 { font-size:15px; color:var(--gold); margin-bottom:8px; cursor:pointer; }
+  .detail-section .content { font-size:14px; color:var(--muted); }
+  .compare-table { width:100%; border-collapse:collapse; font-size:13px; margin:12px 0; }
+  .compare-table th,.compare-table td { padding:6px 10px; text-align:center; border:1px solid var(--border); }
+  .compare-table th { background:var(--border); }
+  .compare-table .up { color:var(--green); }
+  .compare-table .down { color:var(--red); }
+  .disclaimer { color:var(--muted); font-size:12px; padding:16px; border-top:1px solid var(--border); margin-top:24px; line-height:1.8; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:4px; font-size:11px; margin:2px; }
+  .tag-red { background:rgba(239,68,68,0.2); color:#fca5a5; }
+  .tag-green { background:rgba(34,197,94,0.2); color:#86efac; }
+  .tag-yellow { background:rgba(245,158,11,0.2); color:#fcd34d; }
+  .summary-box { background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.3); padding:16px; border-radius:8px; margin:16px 0; font-size:14px; }
+  ul { padding-left:20px; } li { margin:4px 0; }
+  .ah-box { background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.3); padding:14px; border-radius:8px; margin:12px 0; font-size:13px; }
+  .ah-box strong { color:var(--blue); }
+</style>
+</head>
+<body>
+
+<!-- 1. 决策卡片 -->
+<div class="decision-card">
+  <h1>🟡 HOLD</h1>
+  <p style="font-size:16px;opacity:0.9;">温和止盈版 · 策略升级（从中性HOLD升级为主动温和降仓）</p>
+  <div class="badges">
+    <span class="badge badge-confidence">信心：中</span>
+    <span class="badge badge-risk">风险：中高（6.0/10）</span>
+    <span class="badge badge-risk">再次覆盖 · 距上次31天</span>
+  </div>
+  <div class="grid4">
+    <div class="grid-item"><div class="label">现价</div><div class="value">9.22</div></div>
+    <div class="grid-item"><div class="label">短期目标</div><div class="value">9.50</div></div>
+    <div class="grid-item"><div class="label">软止损</div><div class="value">8.50</div></div>
+    <div class="grid-item"><div class="label">仓位</div><div class="value">2.69%→1.69%</div></div>
+  </div>
+</div>
+
+<!-- 2. 综合评分雷达图 -->
+<div class="chart-card">
+  <h2>📊 综合评分雷达图（本期 vs 上期）</h2>
+  <div class="chart-container"><canvas id="radarChart"></canvas></div>
+</div>
+
+<!-- 3. 价格走势图 -->
+<div class="chart-card">
+  <h2>📈 近60日价格走势 + SMA20/SMA60 + 目标/止损参考线</h2>
+  <div class="chart-container" style="height:380px;"><canvas id="priceChart"></canvas></div>
+</div>
+
+<!-- 4. 多空论点对比 -->
+<div class="chart-card">
+  <h2>⚖️ 多空论点对比（多头42 vs 空头53）</h2>
+  <div class="chart-container" style="height:360px;"><canvas id="bullBearChart"></canvas></div>
+</div>
+
+<!-- 5. 风险评估三角 -->
+<div class="chart-card">
+  <h2>📋 三方风险评估三角图</h2>
+  <div class="chart-container"><canvas id="riskChart"></canvas></div>
+</div>
+
+<!-- 6. 详细分析文本区 -->
+<div class="chart-card">
+  <h2>📝 详细分析文本区</h2>
+
+  <div class="detail-section">
+    <h3>🔧 四维分析摘要</h3>
+    <div class="content">
+      <table class="compare-table">
+        <tr><th>维度</th><th>上次(08-04)</th><th>本期(09-04)</th><th>变化</th><th>核心信号</th></tr>
+        <tr><td>📈技术面</td><td>4.0</td><td class="up">6.5</td><td class="up">+2.5</td><td>MA金叉+MACD零轴上方，趋势反转；短期超买(KDJ K&lt;D/RSI66/布林%B89.9%)</td></tr>
+        <tr><td>📊基本面</td><td>5.0</td><td class="up">5.5</td><td class="up">+0.5</td><td>中报营收+10.84%/扣非+2.07%/FCF 2.37x/ROE 11%；但归母-2.80%/PE 93%分位</td></tr>
+        <tr><td>📰新闻面</td><td>6.0</td><td class="up">6.5</td><td class="up">+0.5</td><td>中报偏正面/中期分红10派1.399/AI政策催化/SCFI 5连涨</td></tr>
+        <tr><td>💰情绪面</td><td>3.0</td><td class="up">4.5</td><td class="up">+1.5</td><td>融资3连增/主力流出收窄44%/股东户数-4.57%；但融券续增51.5%/换手率0.14%</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="detail-section">
+    <h3>⚔️ 多空辩论结论</h3>
+    <div class="content">
+      <p><strong>空头53 vs 多头42（空头胜出11分）</strong>，较上次差距19收窄至11，多空收敛但空头仍占优。</p>
+      <p><strong>多头核心</strong>：中报三条件达标=框架级加仓信号(8)/分红铁壁加固(8)/技术反转(7)/聪明资金撤离-94.5%(6)</p>
+      <p><strong>空头王牌</strong>：PE 93%分位极度偏高(10)/盈利质量恶化(9)/应收+38%+资本支出(7)/干散货-47%+财务费用+116%(7)</p>
+      <p><strong>研究主管裁决</strong>：框架说加仓估值说不——估值护栏优先。中报三条件达标但框架遗漏估值维度，PE 93%分位构成"估值禁区"。盈利"量"达标但"质"恶化。</p>
+      <p><strong>风险主管裁决</strong>：HOLD温和止盈版。基本面拐点(慢变量)支撑持有 vs 聪明资金撤离(快变量)警示短期风险 → 主动温和降仓而非被动等待或盲目加仓。</p>
+    </div>
+  </div>
+
+  <div class="detail-section">
+    <h3>🛡️ 风险评估结论</h3>
+    <div class="content">
+      <table class="compare-table">
+        <tr><th>分析师</th><th>评分</th><th>裁决后</th><th>核心主张</th><th>裁决</th></tr>
+        <tr><td>🔥激进派</td><td>3.5</td><td>4.0</td><td>加仓1000-1500股，PE分位是统计幻觉</td><td>❌拒绝加仓（采纳估值不极端判断）</td></tr>
+        <tr><td>🛡️保守派</td><td>7.5</td><td>6.5</td><td>减持30-50%+上移止损</td><td>❌拒绝大幅减持（采纳三大真实风险）</td></tr>
+        <tr><td>⚖️中性派</td><td>5.5</td><td>6.0</td><td>小幅分批止盈+AH替代</td><td>✅核心采纳作为决策骨架</td></tr>
+        <tr><td><strong>风险主管</strong></td><td><strong>6.0</strong></td><td><strong>6.0</strong></td><td><strong>HOLD温和止盈版</strong></td><td><strong>最终决策</strong></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="detail-section">
+    <h3>📋 最终交易方案</h3>
+    <div class="content">
+      <table class="compare-table">
+        <tr><th>触发价</th><th>操作</th><th>数量</th><th>剩余持仓</th><th>条件</th></tr>
+        <tr><td><strong>9.24(现价)</strong></td><td style="color:var(--red);">减仓1/4</td><td>1100股</td><td>3300股</td><td>现价即触发，锁定部分浮盈</td></tr>
+        <tr><td>9.50</td><td style="color:var(--red);">减仓1/4</td><td>1100股</td><td>2200股</td><td>短期目标，第二批止盈</td></tr>
+        <tr><td>9.80</td><td style="color:var(--red);">减仓1/4</td><td>1100股</td><td>1100股</td><td>中期目标，第三批止盈</td></tr>
+        <tr><td>10.50+</td><td>保留底仓</td><td>1100股</td><td>1100股</td><td>乐观目标，底仓博弈</td></tr>
+        <tr><td><strong>8.50</strong></td><td style="color:var(--gold);">软止损</td><td>→1100底仓</td><td>1100股</td><td>触发后立即降至底仓</td></tr>
+        <tr><td><strong>7.95</strong></td><td style="color:var(--red);">硬止损</td><td>清仓</td><td>0</td><td>基本面恶化，认错离场</td></tr>
+      </table>
+      <p style="margin-top:8px;"><strong>加仓路径</strong>：暂停A股加仓；未来增量首选H股(01580.HK)，PE 7.95低31%、股息率5.32%高42%</p>
+      <p><strong>8.30关键分支点已废弃</strong>：原交易员方案8.30买入/止损/跌停价三重冲突，风险主管调整为软8.50/硬7.95，逻辑自洽。</p>
+    </div>
+  </div>
+
+  <div class="ah-box">
+    <strong>🌍 AH替代方案（风险主管采纳为加仓原则）</strong><br>
+    A股 9.22 (PE 11.55/PB 1.27/股息率3.74%) vs H股 ≈6.74元 (PE 7.95/PB 0.87/股息率5.32%)<br>
+    AH溢价37%。未来加仓首选H股；若A股触及9.50且H股溢价仍>20%，可考虑A股底仓全部切换H股。
+  </div>
+
+  <div class="detail-section">
+    <h3>⏰ 关键催化剂 & 风险事件</h3>
+    <div class="content">
+      <p><span class="tag tag-green">利好</span> 三季报(10月底)：若Q3营收延续+14%+增速，盈利拐点确认</p>
+      <p><span class="tag tag-green">利好</span> 中期分红10派1.399元（9/10 H股除净，10/28派发）</p>
+      <p><span class="tag tag-green">利好</span> AI/智慧港口政策催化（8/18交通运输部指南）+ SCFI 5周连涨</p>
+      <p><span class="tag tag-red">利空</span> PE 93%分位估值回归压力（回归50%分位对应-13.5%至8.00）</p>
+      <p><span class="tag tag-red">利空</span> 聪明资金撤离信号（北向Q2减持43.4%/主力20日净流出3137万/红利基金减仓）</p>
+      <p><span class="tag tag-red">利空</span> 净现金流TTM为负(-14.02亿)，分红可持续性红旗</p>
+      <p><span class="tag tag-yellow">监控</span> 应收账款+38%回款情况（Q3报验证）</p>
+      <p><span class="tag tag-yellow">监控</span> 投资收益-43.5%是否企稳</p>
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <strong>一句话总结</strong>：框架说加仓，估值说不——风险主管选择主动温和降仓：现价9.24首轮减1100股锁定浮盈，后续9.50/9.80各减1100股，保留1100股底仓，止损软8.50/硬7.95，未来加仓首选H股。
+  </div>
+
+  <p style="font-size:12px;color:var(--muted);">数据来源：NeoData 金融数据服务（行情/财务/资金流/机构持仓）+ 交易所公告（2026中报原始三张表）</p>
+</div>
+
+<div class="disclaimer">
+  ⚠️ 以上内容由 AI 基于公开信息整理生成，仅供参考，不构成任何投资建议或个股推荐。投资有风险，决策需谨慎。本报告由交易分析团队（12位AI分析师5阶段协作）产出，分析日期2026-09-04，数据截止2026-09-03收盘+2026中报。用户持仓4400股@有效成本8.204/仓位2.69%/浮盈+12.4%。
+</div>
+
+<script>
+// 60日收盘价数据
+const prices = [9.04,9.04,8.64,8.25,8.34,8.16,8.12,8.2,8.05,8.05,7.92,8.09,7.85,7.79,7.85,7.87,7.89,7.79,7.89,7.86,7.9,8.02,8.22,8.27,8.17,8.39,8.53,8.43,8.42,8.42,8.43,8.5,8.7,8.77,8.84,8.84,8.87,8.74,8.79,8.73,8.68,8.88,8.78,8.76,8.69,8.69,8.78,8.74,8.93,8.92,8.87,9.0,8.97,9.06,8.98,9.07,9.15,9.27,9.19,9.22];
+const dates = ["06-11","06-12","06-15","06-16","06-17","06-18","06-22","06-23","06-24","06-25","06-26","06-29","06-30","07-01","07-02","07-03","07-06","07-07","07-08","07-09","07-10","07-13","07-14","07-15","07-16","07-17","07-20","07-21","07-22","07-23","07-24","07-27","07-28","07-29","07-30","07-31","08-03","08-04","08-05","08-06","08-07","08-10","08-11","08-12","08-13","08-14","08-17","08-18","08-19","08-20","08-21","08-24","08-25","08-26","08-27","08-28","08-31","09-01","09-02","09-03"];
+
+// SMA20
+function calcSMA(data, period) {
+  const result = [];
+  for (let i = 0; i < data.length; i++) {
+    if (i < period - 1) { result.push(null); continue; }
+    let sum = 0;
+    for (let j = i - period + 1; j <= i; j++) sum += data[j];
+    result.push(sum / period);
+  }
+  return result;
+}
+const sma20 = calcSMA(prices, 20);
+const sma60 = calcSMA(prices, 60);
+
+// Chart defaults
+Chart.defaults.color = '#94a3b8';
+Chart.defaults.borderColor = '#334155';
+Chart.defaults.font.family = '-apple-system, "PingFang SC", sans-serif';
+
+// 2. Radar Chart
+new Chart(document.getElementById('radarChart'), {
+  type: 'radar',
+  data: {
+    labels: ['技术面', '基本面', '新闻面', '情绪面', '风险面'],
+    datasets: [{
+      label: '本期(09-04)',
+      data: [6.5, 5.5, 6.5, 4.5, 6.0],
+      borderColor: '#f59e0b',
+      backgroundColor: 'rgba(245,158,11,0.2)',
+      pointBackgroundColor: '#f59e0b',
+      borderWidth: 2
+    },{
+      label: '上次(08-04)',
+      data: [4.0, 5.0, 6.0, 3.0, 5.5],
+      borderColor: '#64748b',
+      backgroundColor: 'rgba(100,116,139,0.1)',
+      pointBackgroundColor: '#64748b',
+      borderWidth: 1.5,
+      borderDash: [5,5]
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: { r: { min: 0, max: 10, ticks: { stepSize: 2, color: '#64748b' }, grid: { color: '#334155' }, pointLabels: { color: '#e2e8f0', font: { size: 13 } } } },
+    plugins: { legend: { position: 'bottom', labels: { color: '#e2e8f0' } } }
+  }
+});
+
+// 3. Price Chart
+new Chart(document.getElementById('priceChart'), {
+  type: 'line',
+  data: {
+    labels: dates,
+    datasets: [{
+      label: '收盘价', data: prices, borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,0.1)', borderWidth: 1.5, pointRadius: 0, fill: true, tension: 0.3
+    },{
+      label: 'SMA20', data: sma20, borderColor: '#f59e0b', borderWidth: 1.5, pointRadius: 0, fill: false
+    },{
+      label: 'SMA60', data: sma60, borderColor: '#a855f7', borderWidth: 1.5, pointRadius: 0, fill: false, borderDash: [3,3]
+    },{
+      label: '目标价9.50', data: Array(60).fill(9.50), borderColor: '#22c55e', borderWidth: 1, borderDash: [5,5], pointRadius: 0, fill: false
+    },{
+      label: '软止损8.50', data: Array(60).fill(8.50), borderColor: '#ef4444', borderWidth: 1, borderDash: [5,5], pointRadius: 0, fill: false
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: { x: { ticks: { maxTicksLimit: 10, color: '#64748b' }, grid: { color: '#1e293b' } }, y: { ticks: { color: '#64748b' }, grid: { color: '#1e293b' } } },
+    plugins: { legend: { position: 'bottom', labels: { color: '#e2e8f0', boxWidth: 15 } }, tooltip: { mode: 'index', intersect: false } }
+  }
+});
+
+// 4. Bull vs Bear Chart
+new Chart(document.getElementById('bullBearChart'), {
+  type: 'bar',
+  data: {
+    labels: ['框架级加仓信号(8)','分红铁壁(8)','技术反转(7)','聪明资金缓和(6)','集装箱+AI(6)','催化密集期(5)','估值合理(2)','PE93%分位(10)','盈利恶化(9)','应收+38%(7)','干散货-47%(7)','聪明资金撤离(6)','技术超买(5)','集装箱不可持续(5)'],
+    datasets: [{
+      label: '多头(42)', data: [8,8,7,6,6,5,2,null,null,null,null,null,null,null],
+      backgroundColor: 'rgba(34,197,94,0.7)', borderColor: '#22c55e', borderWidth: 1
+    },{
+      label: '空头(53)', data: [null,null,null,null,null,null,null,10,9,7,7,6,5,5],
+      backgroundColor: 'rgba(239,68,68,0.7)', borderColor: '#ef4444', borderWidth: 1
+    }]
+  },
+  options: {
+    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+    scales: { x: { min: 0, max: 11, ticks: { color: '#64748b' }, grid: { color: '#1e293b' } }, y: { ticks: { color: '#e2e8f0', font: { size: 10 } }, grid: { color: '#1e293b' } } },
+    plugins: { legend: { position: 'bottom', labels: { color: '#e2e8f0' } } }
+  }
+});
+
+// 5. Risk Triangle
+new Chart(document.getElementById('riskChart'), {
+  type: 'radar',
+  data: {
+    labels: ['激进派', '保守派', '中性派'],
+    datasets: [{
+      label: '原始评分',
+      data: [3.5, 7.5, 5.5],
+      borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,0.15)', pointBackgroundColor: '#3b82f6', borderWidth: 2
+    },{
+      label: '裁决后评分',
+      data: [4.0, 6.5, 6.0],
+      borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.15)', pointBackgroundColor: '#f59e0b', borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: { r: { min: 0, max: 10, ticks: { stepSize: 2, color: '#64748b' }, grid: { color: '#334155' }, pointLabels: { color: '#e2e8f0', font: { size: 13 } } } },
+    plugins: { legend: { position: 'bottom', labels: { color: '#e2e8f0' } } }
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>万年青(sz000789) 投资分析报告 - 2026-08-27</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; max-width: 1100px; margin: 0 auto; padding: 24px; background: #f4f5f7; color: #1f2937; line-height: 1.6; }
+  h1, h2, h3, h4 { margin-top: 0; }
+  .report-header { text-align: center; padding: 16px 0 8px; border-bottom: 2px solid #e5e7eb; margin-bottom: 24px; }
+  .report-header h1 { font-size: 26px; color: #0f172a; }
+  .report-header .sub { color: #6b7280; font-size: 14px; margin-top: 4px; }
+  /* 决策卡片 */
+  .decision-card { background: linear-gradient(135deg, #b45309 0%, #d97706 100%); color: white; padding: 32px; border-radius: 16px; margin-bottom: 24px; box-shadow: 0 4px 12px rgba(180,83,9,0.25); }
+  .decision-card .badge-row { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .decision-card .badge { background: rgba(255,255,255,0.25); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+  .decision-card h1 { font-size: 52px; margin: 0 0 8px; font-weight: 800; letter-spacing: 2px; }
+  .decision-card .subtitle { font-size: 16px; opacity: 0.95; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
+  .grid-item { background: rgba(255,255,255,0.18); padding: 14px; border-radius: 10px; text-align: center; }
+  .grid-item .label { font-size: 12px; opacity: 0.9; }
+  .grid-item .value { font-size: 20px; font-weight: 700; margin-top: 4px; }
+  /* 卡片 */
+  .chart-card { background: white; padding: 24px; border-radius: 12px; margin-bottom: 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .chart-card h2 { font-size: 18px; color: #0f172a; border-left: 4px solid #d97706; padding-left: 12px; margin-bottom: 16px; }
+  .chart-card h3 { font-size: 15px; color: #374151; margin: 18px 0 8px; }
+  .chart-wrap { position: relative; height: 360px; }
+  .chart-wrap.small { height: 300px; }
+  /* 文本区 */
+  .text-block { font-size: 14px; color: #374151; }
+  .text-block ul { padding-left: 20px; }
+  .text-block li { margin-bottom: 6px; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; margin-right: 4px; }
+  .pill-bull { background: #fee2e2; color: #b91c1c; }
+  .pill-bear { background: #dcfce7; color: #15803d; }
+  .pill-neutral { background: #fef3c7; color: #b45309; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+  th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; }
+  th { background: #f9fafb; color: #374151; font-weight: 600; }
+  .highlight-row { background: #fffbeb; }
+  .disclaimer { color: #6b7280; font-size: 12px; padding: 16px; border-top: 1px solid #e5e7eb; margin-top: 24px; line-height: 1.7; }
+  .footnote { color: #9ca3af; font-size: 12px; margin-top: 8px; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; font-weight: 600; color: #d97706; padding: 8px 0; }
+  .kpi-row { display: flex; gap: 16px; flex-wrap: wrap; margin: 12px 0; }
+  .kpi { flex: 1; min-width: 140px; background: #f9fafb; padding: 10px 14px; border-radius: 8px; border-left: 3px solid #d97706; }
+  .kpi .k { font-size: 12px; color: #6b7280; }
+  .kpi .v { font-size: 16px; font-weight: 700; color: #0f172a; }
+</style>
+</head>
+<body>
+
+<div class="report-header">
+  <h1>万年青（sz000789）投资分析报告</h1>
+  <div class="sub">江西万年青水泥股份有限公司 · 首次分析 · 2026-08-27 · 数据源：NeoData 金融数据服务</div>
+</div>
+
+<!-- 1. 决策卡片 -->
+<div class="decision-card">
+  <div class="badge-row">
+    <span class="badge">信心水平：中</span>
+    <span class="badge">风险等级：中高</span>
+    <span class="badge">分析类型：首次分析（未持有）</span>
+  </div>
+  <h1>HOLD</h1>
+  <div class="subtitle">偏空观察 · 不建仓 · 等待基本面右侧确认</div>
+  <div class="grid">
+    <div class="grid-item"><div class="label">当前价</div><div class="value">4.18 元</div></div>
+    <div class="grid-item"><div class="label">目标价(基础/乐观)</div><div class="value">4.50-4.80 / 5.55</div></div>
+    <div class="grid-item"><div class="label">止损价</div><div class="value">3.00 元</div></div>
+    <div class="grid-item"><div class="label">仓位上限</div><div class="value">10%</div></div>
+  </div>
+</div>
+
+<!-- 2. 综合评分雷达图 -->
+<div class="chart-card">
+  <h2>综合评分雷达图（五维 0-10 分）</h2>
+  <div class="chart-wrap small">
+    <canvas id="radarChart"></canvas>
+  </div>
+  <p class="footnote">评分由各阶段分析师产出折算：技术面(market) / 基本面(fundamentals) / 新闻面(news) / 情绪面(sentiment) / 风险面(risk-manager 最终裁定)。分越低=该维度越不利。</p>
+</div>
+
+<!-- 3. 价格走势图 -->
+<div class="chart-card">
+  <h2>近 60 交易日价格走势（含 SMA20/SMA60 及价位参考线）</h2>
+  <div class="chart-wrap">
+    <canvas id="priceChart"></canvas>
+  </div>
+  <p class="footnote">数据来源：neodata-financial-search 前复权日线。绿色虚线=乐观目标价5.55，橙色虚线=基础目标价4.65，红色虚线=止损3.00，灰色点线=评估区下限3.30。</p>
+</div>
+
+<!-- 4. 多空论点对比图 -->
+<div class="chart-card">
+  <h2>多空论点对比（权重 1-10）</h2>
+  <div class="chart-wrap">
+    <canvas id="bullBearChart"></canvas>
+  </div>
+  <p class="footnote">多头有效分 14.9 vs 空头有效分 44.5（约 1:3），空头在最高权重三条论点上均给出"强"级反驳。研究主管裁决：不建仓偏空观察。</p>
+</div>
+
+<!-- 5. 风险评估三角图 -->
+<div class="chart-card">
+  <h2>风险评估三方辩论 + 裁定</h2>
+  <div class="chart-wrap small">
+    <canvas id="riskChart"></canvas>
+  </div>
+  <p class="footnote">激进派 6.0（值得承担）· 保守派 2.5（不宜）· 中性派 5.5（中偏高）· 风险主管最终裁定 3.5（对红利投资者施加激进派折扣，因期权框架与红利哲学错配）。</p>
+</div>
+
+<!-- 6. 详细分析文本区 -->
+<div class="chart-card">
+  <h2>详细分析</h2>
+
+  <h3>一、公司画像三问速写（首次分析必答）</h3>
+  <div class="text-block">
+    <p><strong>① 背景介绍：</strong>江西地方国企（双百企业），1997 年深交所上市，主营水泥/熟料/商砼/骨料；近 11 年（2015-2025）连续分红累计派现约 37 亿元（行业派现募资比 424% 排名第 2），但分红金额随水泥景气剧烈波动（峰值 10 派 8 元→谷值 10 派 0.9 元）；盈利模式为重资产水泥制造，当前受房地产下行与产能过剩双重压制，前景偏弱。</p>
+    <p><strong>② 成本侧：</strong>水泥生产成本以煤炭（占 50-60%）、电力、石灰石及折旧为主；2023-2025 年煤价回落有利于成本端，但折旧/人工等固定成本刚性使总成本降幅（-18%）跟不上营收降幅（-23%），毛利率从 27.4%（2021）压缩至 15.0%（2025）。</p>
+    <p><strong>③ 营收侧与利润侧：</strong>营收端受水泥量价双杀（房地产需求崩塌 + 产能过剩价格战）冲击，营收从 142 亿（2021）骤降至 45.6 亿（2025），4 年降幅 68%；利润端因吨毛利收窄叠加资产/信用减值损失增加（2025 年减值 1.29 亿）而加速恶化，扣非净利润已连续两年亏损（2024:-0.30 亿，2025:-1.68 亿），2026H1 归母净利润转亏 -0.48 亿。</p>
+  </div>
+
+  <h3>二、四维分析摘要</h3>
+  <details>
+    <summary>📊 技术面（评分 5.0/10）—— 震荡偏多弱反弹，短期超买</summary>
+    <div class="text-block">
+      <ul>
+        <li>60 日 V 型修复：4.38 → 3.74（6/30 低点）→ 4.18，从低点反弹 12%，60 日 -6.28%</li>
+        <li>站上 MA5/10/20/60 全部均线，但 MA10 略低于 MA20 均线纠缠，多头排列未确认；MA60 仍缓慢下行</li>
+        <li>MACD 金叉且零轴上方（DIF+0.026/DEA+0.021），但红柱仅 0.0093 力度弱</li>
+        <li>RSI(14)=58.10 中性偏多；KDJ-J=93.19 接近超买；BOLL %B=0.98 触及上轨 4.1825 短期超买</li>
+        <li>ADX=18.18 &lt; 20 无趋势，震荡市；换手率 0.41% 极低，量比 0.85 缩量</li>
+        <li>支撑：4.07-4.11 / 4.00-4.03 / 3.83-3.87 / 3.73-3.74（60 日最低）；压力：4.19 / 4.26-4.30 / 4.44-4.50</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary>📑 基本面（评分 3.5/10）—— 盈利能力坍塌，红利可持续性脆弱</summary>
+    <div class="text-block">
+      <ul>
+        <li>营收 142 亿(2021)→45.6 亿(2025)，4 年 -68%；2026H1 -24% 加速恶化</li>
+        <li>扣非连亏 2 年（2024:-0.30 亿，2025:-1.68 亿）；2026H1 归母 -0.48 亿转亏</li>
+        <li>毛利率 27.4%(2021)→15.0%(2025)，净利率转负 -0.006%(2025) / -3.5%(2026H1)</li>
+        <li>ROE 从 20.1%(2021)→0.43%(2025)→-0.77%(2026H1) 转负，4 年跌幅超 95%</li>
+        <li><strong>红利可持续性：</strong>11 年连续分红零中断（累计派现 37 亿行业第 2）；FY2024 10 派 1.5 元（2025 年 7 月落地）；<strong>FY2025 年度决议"不分配不转增"——11 年首次实质中断</strong>；派息率 FY2024 约 920%、FY2025 约 414%（吃老本）；经营 CF 2021-2025 覆盖分红 4.6-10.6 倍，但 2026H1 首次转负 -0.24 亿</li>
+        <li>资产负债率 42.7%(2022)→29%(2026H1) 持续去杠杆；净现金为正；货币资金 18 个月从 46.59 亿降至 16.77 亿（-64%，年化消耗约 20 亿，其中约 8 亿去杠杆偿债 + 约 6-8 亿 FY2024 超额派息，前瞻性经营消耗约 3-5 亿/年）</li>
+        <li>留存收益 52.5 亿；PB 0.53x（历史 5 年分位 6.62%）；PE-TTM 失真（亏损）；股息率 3.59%（FY2024 历史）；<strong>华泰预测 2026E 股息率仅 0.40%</strong></li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary>📰 新闻面（评分 4.0/10）—— 偏空，由盈转亏 + 分红存疑</summary>
+    <div class="text-block">
+      <ul>
+        <li>2026H1 由盈转亏（预亏 4000-5500 万）；2025 年报营收 -23.5%/净利 -87.8%，主业实际亏损（资产处置收益 2.54 亿对冲）</li>
+        <li>FY2025 不分配不转增；累计派现 36.98 亿派现募资比 424% 行业第 2</li>
+        <li>资产负债率 34.3% 持续优化，现金 28 亿流动性安全</li>
+        <li>供给侧改革政策密集（《十五五碳达峰》《反内卷》《建材稳增长方案》）；江西基建 +6.2% 区域相对优势</li>
+        <li>全国水泥价 1-7 月 -9%，江西 -14% 居全国前列；煤价高位；地产投资 -16.2% 需求坍塌；全行业亏损面 60%</li>
+        <li>华泰维持增持目标价 5.75 元（+36% 但较前值 6.86 下调 16%），预测 26-28 年净利 0.4/0.7/1.1 亿（较前值 -78%/-68%）</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary>💹 情绪面（评分 3.5/10）—— 中性偏空，机构双重撤离</summary>
+    <div class="text-block">
+      <ul>
+        <li>主力资金近 5 日净流出 110 万、近 10 日微幅净流入 67 万，金额温和无异常</li>
+        <li>机构评级全增持/持有无卖出，综合目标价 5.55 元（+36%），但仅 4 家覆盖</li>
+        <li>融资余额 1.19 亿 3 连降杠杆退潮，融券做空极弱</li>
+        <li><strong>北向资金季度减持 88%</strong>（326 万→36 万股）强空信号</li>
+        <li><strong>公募基金从 23 家锐减至 1 家近乎清仓</strong></li>
+        <li>股东人数持续降至 4.2 万户筹码集中（个人大户吸筹）；换手 0.41% 关注度低跑输板块；年初至今 -17.83% 破 52 周下沿</li>
+      </ul>
+    </div>
+  </details>
+
+  <h3>三、多空辩论结论</h3>
+  <div class="text-block">
+    <p><span class="pill pill-bull">多头</span>核心：PB 0.53 破净安全垫 + 留存收益 52.5 亿 &gt; 市值 33.3 亿 + 双百国企分红恢复期权 + 供给侧改革反转期权 + 机构目标价 +36%。目标价 5.55 元（+33%）。</p>
+    <p><span class="pill pill-bear">空头</span>核心：PB 0.53 是 ROE 崩塌（20.1%→-0.77%）的定价非安全垫（用户"低 PB≠便宜"原则教科书案例）；留存收益 52.5 亿 ≠ 可分配现金（货币资金已降至 16.77 亿）；分红已实质断裂（FY2025 不分配）+ 前瞻股息率 0.40% 对红利投资者零效用；周期底部是期权非事实（营收 -24% 加速 = 自由落体）；机构三重撤退。基准目标价 3.60 元（-14%）。</p>
+    <p><span class="pill pill-neutral">裁决</span>研究主管裁决空头有效分 44.5 vs 多头 14.9（约 3:1），<strong>不建仓/偏空观察</strong>。空头对多头最高三条权重论点（9/8/7）均给出"强"级反驳且证据扎实，承重墙逐根拆除。</p>
+  </div>
+
+  <h3>四、风险评估结论</h3>
+  <div class="text-block">
+    <p><span class="pill pill-bull">激进派（6.0）</span>：现价 4.18 应建 3-5% 底仓，PB 0.53 + 留存收益 &gt; 市值 + 供给侧改革 = 不对称期权，最大组合损失仅 -0.84%。</p>
+    <p><span class="pill pill-bear">保守派（2.5）</span>：网格越跌越买 = 接飞刀（ROE 转负价值毁灭 + CF 转负失血）；触发条件存在逻辑悖论（基本面改善则股价不回 3.50-3.70）；尾部目标 2.60 元。</p>
+    <p><span class="pill pill-neutral">中性派（5.5）</span>：1-2% 观察底仓保持跟踪黏性 + 条件触发网格 + 基本面止损优先于价格止损；当前 4.18 约等于中性公允价值。</p>
+    <p><strong>风险主管最终裁定（3.5）</strong>：HOLD 偏空。否决激进派期权框架（与红利哲学根本错配）与中性派观察底仓（跟踪无需占用资金）；部分采纳保守派（仓位上限 20%→10%、基本面熔断、时间止损、评估区下调）；网格逻辑重构为"基本面驱动 + 价格辅助"消除悖论。</p>
+  </div>
+
+  <h3>五、最终操作方案</h3>
+  <div class="kpi-row">
+    <div class="kpi"><div class="k">当前仓位</div><div class="v">0%（不建仓）</div></div>
+    <div class="kpi"><div class="k">仓位上限</div><div class="v">10%（下调自 20%）</div></div>
+    <div class="kpi"><div class="k">首批建仓</div><div class="v">≤3%</div></div>
+    <div class="kpi"><div class="k">时间止损</div><div class="v">12 个月</div></div>
+  </div>
+  <table>
+    <tr><th>层级</th><th>价格区间</th><th>条件</th><th>仓位</th></tr>
+    <tr><td>关注区</td><td>3.60-3.80</td><td>价格提醒触发，开始每日盯盘</td><td>0%</td></tr>
+    <tr><td>评估区</td><td>3.30-3.60</td><td>≥2 项基本面触发条件满足</td><td>0%→首批 3%</td></tr>
+    <tr class="highlight-row"><td>建仓区</td><td>3.00-3.30</td><td>≥3 项触发 + 技术面放量突破</td><td>累计 3%→6%→10% 封顶</td></tr>
+    <tr><td>危险区</td><td>&lt;3.00</td><td>不加仓；现金&gt;12 亿且无恶化可考虑 3% 抄底</td><td>视情况</td></tr>
+  </table>
+  <p class="footnote">注：触发条件与价格区间为"或"关系——若基本面 ≥2 项触发已满足，可在当前价附近（4.00-4.20）建 3% 底仓，无需等价格回落（消除保守派悖论）。</p>
+
+  <h3>六、基本面触发条件（5 选 ≥2 启动建仓，≥3 加仓，≥4 封顶）</h3>
+  <table>
+    <tr><th>#</th><th>触发条件</th><th>当前状态</th><th>阈值</th></tr>
+    <tr><td>①</td><td>经营 CF 连续 2 季回正</td><td>2026H1 首次转负 -0.24 亿</td><td>季度 CF&gt;0 持续 2 季</td></tr>
+    <tr><td>②</td><td>ROE（扣非）转正或趋势性收窄</td><td>-0.77%(2026H1)</td><td>单季扣非 ROE 转正，或连续 3 季环比改善且最新季&gt;-0.2%</td></tr>
+    <tr><td>③</td><td>江西水泥月度均价环比连续 3 月持平/回升</td><td>持续下行</td><td>月度均价 3 个月 MA 环比 ≥0</td></tr>
+    <tr><td>④</td><td>年度分红决议恢复派现</td><td>FY2025 中断（11 年首次）</td><td>董事会提议分红且派息率&lt;80% 经常性利润</td></tr>
+    <tr><td>⑤</td><td>货币资金企稳不再趋势性下降</td><td>16.77 亿且 18 月 -64%</td><td>连续 2 季货币资金环比不下降</td></tr>
+  </table>
+
+  <h3>七、四重止损防线</h3>
+  <table>
+    <tr><th>类型</th><th>触发条件</th><th>操作</th></tr>
+    <tr><td>硬止损</td><td>持仓成本 -10% 或价格触及 3.00 元（取先到者）</td><td>全清</td></tr>
+    <tr><td>基本面止损</td><td>经营 CF 连续 3 季为负</td><td>立即停止加仓；已建仓减仓 50%</td></tr>
+    <tr><td>基本面清仓</td><td>货币资金 &lt;10 亿 或 资产负债率 &gt;35%</td><td>全清（现金安全垫击穿）</td></tr>
+    <tr><td>时间止损</td><td>首次建仓后 12 个月内分红未恢复且 ROE 未转正</td><td>清仓退出</td></tr>
+  </table>
+
+  <h3>八、关键催化剂与风险事件</h3>
+  <div class="text-block">
+    <p><strong>催化剂（利好，按时间）：</strong></p>
+    <ul>
+      <li>2026 年 9-11 月：Q3 水泥传统旺季 + 供给侧改革政策落地效应观察</li>
+      <li>2026 年 10 月中旬：Q3 季报——重点看经营 CF 能否回正、营收降幅收窄</li>
+      <li>2026 年冬：煤价若持续回落，2027 年成本弹性显现</li>
+      <li>2027 年 3-4 月：FY2026 年报 + 分红决议——分红恢复是最强催化剂</li>
+      <li>中期（1-2 年）：反内卷/碳达峰推动产能实质性出清</li>
+    </ul>
+    <p><strong>风险事件（利空，按时间）：</strong></p>
+    <ul>
+      <li>2026 年 10 月：Q3 季报若续亏且现金继续消耗——强化"价值陷阱"判断</li>
+      <li>2026 年 12 月-2027 年 2 月：水泥淡季价格进一步下行</li>
+      <li>2027 年初：FY2026 若再次不分配——分红断裂坐实</li>
+      <li>持续：货币资金若跌破 10 亿——流动性危机预警</li>
+      <li>宏观：地产投资持续 -16% 以上——需求端无改善</li>
+    </ul>
+  </div>
+
+  <h3>九、下次分析时间建议</h3>
+  <div class="text-block">
+    <ul>
+      <li><strong>价格触发：</strong>股价触及 3.60/3.30/3.00 三档价格提醒时立即复盘</li>
+      <li><strong>财报触发：</strong>2026 年 10 月 Q3 季报披露窗口（强制复盘，核验 CF/营收/现金）</li>
+      <li><strong>事件触发：</strong>任何分红恢复公告 / 重大供给侧改革落地细则</li>
+      <li><strong>基本面触发：</strong>经营 CF 连续 2 季回正，或 ROE 扭亏转正时启动正式建仓评估</li>
+      <li><strong>日历兜底：</strong>2027 年 3 月年报季前必须全面复盘一次</li>
+    </ul>
+  </div>
+</div>
+
+<div class="disclaimer">
+  ⚠️ <strong>免责声明：</strong>本报告由 AI 交易分析团队（12 位 AI 分析师 5 阶段全流程）基于公开信息整理生成，数据来源为 NeoData 金融数据服务。报告内容仅供参考，不构成任何投资建议、个股推荐或买卖要约。投资有风险，决策需谨慎。报告中所有价位、仓位、止损均为基于公开数据的分析框架，实际执行需结合用户自身风险承受能力、资金状况与最新市场环境独立判断。用户据此操作，风险自担，盈亏自负。
+</div>
+
+<script>
+// 五维评分
+const radarCtx = document.getElementById('radarChart').getContext('2d');
+new Chart(radarCtx, {
+  type: 'radar',
+  data: {
+    labels: ['技术面', '基本面', '新闻面', '情绪面', '风险面'],
+    datasets: [{
+      label: '万年青 五维评分',
+      data: [5.0, 3.5, 4.0, 3.5, 3.5],
+      backgroundColor: 'rgba(217, 119, 6, 0.2)',
+      borderColor: 'rgba(217, 119, 6, 1)',
+      borderWidth: 2,
+      pointBackgroundColor: 'rgba(217, 119, 6, 1)',
+      pointRadius: 5
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      r: {
+        min: 0, max: 10,
+        ticks: { stepSize: 2, color: '#6b7280', font: { size: 11 } },
+        pointLabels: { color: '#1f2937', font: { size: 13, weight: '600' } },
+        grid: { color: '#e5e7eb' },
+        angleLines: { color: '#e5e7eb' }
+      }
+    },
+    plugins: { legend: { display: false } }
+  }
+});
+
+// 价格走势
+const dates = ['06-03','06-04','06-05','06-08','06-09','06-10','06-11','06-12','06-15','06-16','06-17','06-18','06-22','06-23','06-24','06-25','06-26','06-29','06-30','07-01','07-02','07-03','07-06','07-07','07-08','07-09','07-10','07-13','07-14','07-15','07-16','07-17','07-20','07-21','07-22','07-23','07-24','07-27','07-28','07-29','07-30','07-31','08-03','08-04','08-05','08-06','08-07','08-10','08-11','08-12','08-13','08-14','08-17','08-18','08-19','08-20','08-21','08-24','08-25','08-26'];
+const close = [4.38,4.30,4.32,4.25,4.27,4.24,4.17,4.26,4.25,4.21,4.16,4.11,4.06,4.11,3.97,3.91,3.91,3.87,3.74,3.87,3.88,3.94,3.96,3.87,3.89,3.84,3.87,3.84,3.93,4.04,4.08,4.02,3.99,3.90,3.86,3.92,3.83,3.88,3.90,4.03,4.07,4.07,4.14,4.10,4.07,4.12,4.06,4.16,4.12,4.18,4.11,4.08,4.12,4.10,4.04,4.10,4.09,4.08,4.14,4.18];
+// SMA20 from 06-22 (idx 12)
+const sma20 = [null,null,null,null,null,null,null,null,null,null,null,null,4.286,4.270,4.251,4.232,4.212,4.185,4.148,4.118,4.093,4.075,4.057,4.038,4.019,3.999,3.984,3.963,3.947,3.939,3.935,3.930,3.927,3.916,3.911,3.911,3.907,3.908,3.916,3.924,3.933,3.940,3.949,3.960,3.969,3.983,3.993,4.009,4.018,4.025,4.027,4.030,4.036,4.046,4.055,4.064,4.077,4.087,4.099,4.107];
+// SMA60 from 08-17 (idx 52)
+const sma60 = [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4.083,4.077,4.072,4.069,4.065,4.060,4.054,4.049];
+
+const priceCtx = document.getElementById('priceChart').getContext('2d');
+new Chart(priceCtx, {
+  type: 'line',
+  data: {
+    labels: dates,
+    datasets: [
+      { label: '收盘价', data: close, borderColor: '#1f2937', backgroundColor: 'rgba(31,41,55,0.05)', borderWidth: 2, pointRadius: 0, tension: 0.25, fill: true },
+      { label: 'SMA20', data: sma20, borderColor: '#6366f1', borderWidth: 1.5, pointRadius: 0, tension: 0.3, borderDash: [4,3] },
+      { label: 'SMA60', data: sma60, borderColor: '#f59e0b', borderWidth: 1.5, pointRadius: 0, tension: 0.3, borderDash: [6,3] },
+      { label: '乐观目标 5.55', data: Array(60).fill(5.55), borderColor: '#16a34a', borderWidth: 1, borderDash: [5,5], pointRadius: 0 },
+      { label: '基础目标 4.65', data: Array(60).fill(4.65), borderColor: '#d97706', borderWidth: 1, borderDash: [5,5], pointRadius: 0 },
+      { label: '止损 3.00', data: Array(60).fill(3.00), borderColor: '#dc2626', borderWidth: 1, borderDash: [5,5], pointRadius: 0 },
+      { label: '评估区下限 3.30', data: Array(60).fill(3.30), borderColor: '#9ca3af', borderWidth: 1, borderDash: [2,4], pointRadius: 0 }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+    scales: {
+      x: { ticks: { color: '#6b7280', font: { size: 9 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 12 }, grid: { display: false } },
+      y: { min: 2.8, max: 5.8, ticks: { color: '#6b7280', font: { size: 10 } }, grid: { color: '#f3f4f6' } }
+    }
+  }
+});
+
+// 多空对比
+const bullWeights = [9,8,7,6,5,5,4,4];
+const bearWeights = [9,8,7,6,5,5,4,4];
+const pointLabels = ['PB破净\n安全垫','分红暂停\n≠断裂','周期底部\n+供给侧','机构目标价\n+36%','技术面V型\n+金叉','去杠杆\n+净现金','筹码集中\n卖压枯竭','煤价下行\n成本弹性'];
+const bbCtx = document.getElementById('bullBearChart').getContext('2d');
+new Chart(bbCtx, {
+  type: 'bar',
+  data: {
+    labels: pointLabels,
+    datasets: [
+      { label: '多头论点权重', data: bullWeights, backgroundColor: '#fca5a5', borderColor: '#dc2626', borderWidth: 1 },
+      { label: '空头反驳权重(反驳后多头有效分)', data: bearWeights.map((b,i)=>+(bullWeights[i]*( [0.30,0.20,0.35,0.50,0.40,0.25,0.25,0.20][i])).toFixed(1)), backgroundColor: '#86efac', borderColor: '#16a34a', borderWidth: 1 }
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } }, tooltip: { callbacks: { label: function(c){ return c.dataset.label+': '+c.raw; } } } },
+    scales: {
+      x: { min: 0, max: 10, ticks: { color: '#6b7280', font: { size: 10 } }, grid: { color: '#f3f4f6' } },
+      y: { ticks: { color: '#374151', font: { size: 10 } }, grid: { display: false } }
+    }
+  }
+});
+
+// 风险三角
+const riskCtx = document.getElementById('riskChart').getContext('2d');
+new Chart(riskCtx, {
+  type: 'bar',
+  data: {
+    labels: ['激进派', '保守派', '中性派', '风险主管裁定'],
+    datasets: [{
+      label: '风险评分(分越高=风险越值得承担)',
+      data: [6.0, 2.5, 5.5, 3.5],
+      backgroundColor: ['#fca5a5','#86efac','#fcd34d','#f59e0b'],
+      borderWidth: 1,
+      borderColor: ['#dc2626','#16a34a','#d97706','#b45309']
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { min: 0, max: 10, ticks: { color: '#6b7280', font: { size: 10 } }, grid: { color: '#f3f4f6' } },
+      x: { ticks: { color: '#374151', font: { size: 11 } }, grid: { display: false } }
+    }
+  }
+});
+</script>
+</body>
+</html>

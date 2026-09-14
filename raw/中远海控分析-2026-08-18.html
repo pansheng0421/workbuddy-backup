@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>中远海控 (SH601919) 投资分析报告 - 2026-08-18</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; max-width: 1080px; margin: 0 auto; padding: 24px; background: #0f172a; color: #e2e8f0; }
+  .decision-card { background: linear-gradient(135deg, #ca8a04, #a16207); color: white; padding: 36px; border-radius: 16px; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(202,138,4,0.3); }
+  .decision-card h1 { font-size: 52px; margin: 0 0 8px 0; font-weight: 800; }
+  .decision-card .subtitle { font-size: 16px; opacity: 0.9; margin-bottom: 20px; }
+  .badges { display: flex; gap: 12px; margin-bottom: 20px; }
+  .badge { background: rgba(255,255,255,0.2); padding: 6px 16px; border-radius: 20px; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .grid-item { background: rgba(255,255,255,0.15); padding: 14px; border-radius: 10px; text-align: center; }
+  .grid-item .label { font-size: 12px; opacity: 0.8; margin-bottom: 4px; }
+  .grid-item .value { font-size: 18px; font-weight: 700; }
+  .chart-card { background: #1e293b; padding: 24px; border-radius: 12px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+  .chart-card h2 { font-size: 18px; margin-bottom: 16px; color: #f1f5f9; border-left: 4px solid #ca8a04; padding-left: 10px; }
+  .chart-container { position: relative; height: 320px; }
+  .text-section { margin-bottom: 16px; }
+  .text-section h3 { font-size: 15px; color: #ca8a04; margin-bottom: 8px; cursor: pointer; }
+  .text-section .content { font-size: 14px; line-height: 1.7; color: #cbd5e1; display: block; }
+  .qa-box { background: #1e293b; border-radius: 10px; padding: 20px; margin-bottom: 16px; border-left: 4px solid #3b82f6; }
+  .qa-box h3 { color: #60a5fa; font-size: 16px; margin-bottom: 10px; }
+  .qa-box p { font-size: 14px; line-height: 1.8; color: #cbd5e1; }
+  .qa-box .highlight { color: #fbbf24; font-weight: 600; }
+  .table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0; }
+  .table th { background: #334155; padding: 8px 10px; text-align: left; color: #f1f5f9; }
+  .table td { padding: 8px 10px; border-bottom: 1px solid #334155; color: #cbd5e1; }
+  .disclaimer { color: #64748b; font-size: 12px; padding: 16px 0; border-top: 1px solid #334155; margin-top: 24px; line-height: 1.6; }
+  .risk-redline { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; padding: 14px; margin: 8px 0; }
+  .risk-redline .red { color: #f87171; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- 1. 决策卡片 -->
+<div class="decision-card">
+  <h1>🟡 HOLD</h1>
+  <div class="subtitle">中远海控 (SH601919.SH) · 全球集装箱航运龙头 · 强周期股 · 2026-08-18</div>
+  <div class="badges">
+    <span class="badge">信心：中</span>
+    <span class="badge">风险：中</span>
+    <span class="badge">五维综合：5.6/10</span>
+    <span class="badge">多空：空头略占优 (33 vs 30)</span>
+  </div>
+  <div class="grid">
+    <div class="grid-item">
+      <div class="label">入场价（网格·中报后激活）</div>
+      <div class="value">15.50 - 14.00</div>
+    </div>
+    <div class="grid-item">
+      <div class="label">目标价</div>
+      <div class="value">17.00 - 18.50</div>
+    </div>
+    <div class="grid-item">
+      <div class="label">止损价</div>
+      <div class="value">14.50 / 13.00</div>
+    </div>
+    <div class="grid-item">
+      <div class="label">仓位（0.15% → 上限）</div>
+      <div class="value">2.0%</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. 雷达图 -->
+<div class="chart-card">
+  <h2>📊 综合评分雷达图（五维 0-10）</h2>
+  <div class="chart-container"><canvas id="radarChart"></canvas></div>
+</div>
+
+<!-- 3. 价格走势图 -->
+<div class="chart-card">
+  <h2>📈 近66日收盘价走势 + SMA20/SMA60 + 参考线</h2>
+  <div class="chart-container" style="height:360px;"><canvas id="priceChart"></canvas></div>
+</div>
+
+<!-- 4. 多空论点对比图 -->
+<div class="chart-card">
+  <h2>⚖️ 多空论点对比图（研究主管裁决权重 1-10）</h2>
+  <div class="chart-container" style="height:360px;"><canvas id="bullBearChart"></canvas></div>
+</div>
+
+<!-- 5. 风险评估三角图 -->
+<div class="chart-card">
+  <h2>📋 风险评估三方评分（Phase 4）</h2>
+  <div class="chart-container"><canvas id="riskChart"></canvas></div>
+</div>
+
+<!-- 6. 详细文本区 -->
+<div class="chart-card">
+  <h2>📝 详细分析与用户问题回答</h2>
+
+  <div class="qa-box">
+    <h3>Q1：持有中远海控应关注什么？（成本端/营收端/盈利驱动）</h3>
+    <p><span class="highlight">成本端：</span>燃油占成本25-30%，是最大变量。Brent约93美元/桶（上行），红海绕行推高燃油消耗30-40%。关注油价走势及红海是否复航——复航将降本但同时也降运价。</p>
+    <p style="margin-top:8px;"><span class="highlight">营收端：</span>运价是核心变量。SCFI 3355点（即期热）vs CCFI 1840点（长协冷）的分化是关键信号——若CCFI追涨突破2000，盈利改善可持续；运量+5.76%稳健但单箱收入-11.8%（量增价跌）。</p>
+    <p style="margin-top:8px;"><span class="highlight">盈利驱动：</span>利润=运量×运价−成本。当前运价下跌是利润下滑主因。2025归母308.7亿(-37.1%)→2026E 234.6亿→2027E 182亿（两年降41%）。关注Q2是否兑现+20%~51%前瞻指引。</p>
+    <p style="margin-top:8px;"><span class="highlight">最核心跟踪指标（按优先级）：</span>①8/29中报Q2归母+FCF+分红指引 ②每周SCFI走势 ③季度FCF是否回正 ④2027-2028新船交付节奏</p>
+  </div>
+
+  <div class="qa-box">
+    <h3>Q2：以长期持有（1年+）分红为目标，是否值得继续持有？</h3>
+    <p><span class="highlight">结论：值得持有，但需修正定位。</span>对你的100股@0.846（前复权）而言，实际股息率约118%——这是任何新投资者都无法复制的安全垫。即使分红减半至10派5元，成本股息率仍有590%。这100股是"零成本压舱石"，无论周期如何波动都不应卖出。</p>
+    <p style="margin-top:8px;"><span class="highlight">但必须清醒：</span>①中远海控是强周期股，不是真正的"收息养老股"——利润两年降41%，分红绝对额必然下降；②前瞻股息率从6.13%（按当前价）可能降至3.5%（2027E），这是新资金不宜追高的原因；③正确定位是"零成本周期底仓+分红权利"，而非"收息养老"。</p>
+    <p style="margin-top:8px;"><span class="highlight">持有条件：</span>分红率维持≥40% + 不出现连续两年亏损 + 股价不跌破14.50追踪止损。三者满足则坚定持有。</p>
+  </div>
+
+  <div class="qa-box">
+    <h3>Q3：短期加仓点位判断？以哪些指标判断？</h3>
+    <p><span class="highlight">当前16.31元：坚决不加仓。</span>RSI=73/KDJ J=97极度超买 + PE 96.69%分位（周期股高位） + 利润下行通道未关闭 + 8/29中报前不确定性 = 四重逆势，追高风险收益比极差。</p>
+    <p style="margin-top:8px;"><span class="highlight">加仓窗口（中报后激活）：</span></p>
+    <table class="table">
+      <tr><th>梯队</th><th>价格区间</th><th>触发条件</th><th>仓位</th></tr>
+      <tr><td>第一梯队</td><td>15.50-14.50</td><td>中报乐观（Q2+20%以上，FCF转正）</td><td>1.0-1.5%</td></tr>
+      <tr><td>第二梯队</td><td>14.00-13.50</td><td>中报中性/略弱+大盘回调</td><td>0.5%</td></tr>
+      <tr><td>不加仓</td><td>16.31当前</td><td>RSI 73超买+PE分位极端</td><td>—</td></tr>
+      <tr><td>不加仓</td><td>&gt;17.00</td><td>中报后追高</td><td>—</td></tr>
+    </table>
+    <p style="margin-top:8px;"><span class="highlight">加仓技术信号（至少满足2个）：</span>①RSI回落至60以下 ②KDJ J值回落至50以下 ③20日主力资金流向转正 ④成交量缩量回踩后放量反弹</p>
+  </div>
+
+  <div class="text-section">
+    <h3>🔻 四维分析摘要</h3>
+    <div class="content">
+      <p><b>技术面 6.5/10：</b>均线完美多头排列（SMA5>10>20>60>120>250），MACD金叉确认，周期底部反转初期。但RSI=73、KDJ J=97极度超买，突破布林上轨，短期回调概率高。60日涨幅+24.7%，13.08可能是周期底部。</p>
+      <p style="margin-top:6px;"><b>基本面 5.0/10：</b>2025营收2195亿(-6.1%)，归母308.7亿(-37.1%)，毛利率20.1%(-9.5pct)，ROE 13.2%。量增价跌（运量+5.76%/单箱收入-11.8%）。FCF覆盖1.02x勉强，Q1转负-11.9亿。但现金1514.7亿（占市值58%）、负债率41%（15年新低），抗周期史上最强。2025全年分红10派10.0元，派息率50.3%。</p>
+      <p style="margin-top:6px;"><b>新闻面 6.0/10：</b>SCFI 3355点回升、马士基上调EBIT指引83%、Q2前瞻+20%~51%、集运期货涨10%。但CCFI仅1840（分化=即期热长协冷），红海复航风险悬顶，2027-2028新船集中交付。</p>
+      <p style="margin-top:6px;"><b>情绪面 5.0/10：</b>近5日主力+3.17亿但20日仍-3.22亿。融资余额40亿→37.59亿持续净偿还。北向Q2降至2.14%。但红利ETF+2928万股、中国人寿新进、股东户数-3.94%。结构分化：红利/被动资金进场，主动/杠杆资金撤退。</p>
+    </div>
+  </div>
+
+  <div class="text-section">
+    <h3>🔻 多空辩论结论</h3>
+    <div class="content">
+      <p>空头略占优（33 vs 30）。最强多头论点：1514.7亿现金+41%负债率（权重8）=真实安全垫。最强空头论点：利润下行通道未关闭（权重9）=压倒性约束。最弱论点：空头PE陷阱论（权重5）——周期股PE高位是常态，非陷阱。</p>
+      <p style="margin-top:6px;">裁决HOLD：盈利下行未关闭排除BUY，零成本压舱石+现金安全垫排除SELL。8/29中报是决定性验证点。</p>
+    </div>
+  </div>
+
+  <div class="text-section">
+    <h3>🔻 风险评估结论</h3>
+    <div class="content">
+      <p>三方分歧明显：激进派(3.0)要加仓、保守派(7.5)要减仓、中性派(5.5)要等待。风险主管裁决采纳中性派框架——中报前纯HOLD，中报后预案驱动。否决激进派主动加仓（四重逆势），否决保守派减持50股（0.15%仓位过度风控，773元利润<分红权利价值）。</p>
+    </div>
+  </div>
+
+  <div class="text-section">
+    <h3>🔻 关键催化剂与风险事件</h3>
+    <div class="content">
+      <table class="table">
+        <tr><th>时间</th><th>事件</th><th>方向</th><th>影响</th></tr>
+        <tr><td>8/29</td><td>2026年中报</td><td>双向</td><td>最关键。Q2归母+FCF+分红指引</td></tr>
+        <tr><td>持续</td><td>SCFI周度走势</td><td>偏多</td><td>运价拐点信号</td></tr>
+        <tr><td>持续</td><td>红海局势</td><td>偏多</td><td>支撑运价但推高成本</td></tr>
+        <tr><td>2027-2028</td><td>新船集中交付</td><td>偏空</td><td>运力供给压力</td></tr>
+        <tr><td>持续</td><td>公司回购</td><td>偏多</td><td>7.7-15.4亿回购注销</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="text-section">
+    <h3>🔻 关键风险红线</h3>
+    <div class="risk-redline">
+      <p><span class="red">R1：</span>收盘价跌破14.50 → 底仓追踪止损，网格仓全部清仓</p>
+      <p><span class="red">R2：</span>中报FCF持续为负 + 分红率<40% → 重新评估底仓持有逻辑</p>
+      <p><span class="red">R3：</span>SCFI连续3周下跌>5% → 暂停所有网格买入</p>
+      <p><span class="red">R4：</span>PE分位突破98% + RSI>80 → 即使中报乐观也不追高</p>
+    </div>
+  </div>
+</div>
+
+<div class="disclaimer">
+  ⚠️ 本报告由 AI 基于公开信息整理生成，仅供参考，不构成任何投资建议或个股推荐。中远海控为强周期股，分红高度依赖航运周期（SCFI/CCFI运价指数），历史分红（5年累计息率51.99%）系2021-2022航运超级周期所致，不可外推。投资有风险，决策需谨慎。<br><br>
+  数据来源：NeoData 金融数据服务 | 分析方法：12位AI分析师5阶段协作（四维评分→多空辩论→交易决策→三方风险评估→整合报告）
+</div>
+
+<script>
+// 2. 雷达图
+new Chart(document.getElementById('radarChart'), {
+  type: 'radar',
+  data: {
+    labels: ['技术面', '基本面', '新闻面', '情绪面', '风险面'],
+    datasets: [{
+      label: '中远海控 五维评分',
+      data: [6.5, 5.0, 6.0, 5.0, 5.5],
+      backgroundColor: 'rgba(202,138,4,0.2)',
+      borderColor: '#ca8a04',
+      borderWidth: 2,
+      pointBackgroundColor: '#fbbf24',
+      pointRadius: 5
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      r: {
+        beginAtZero: true, max: 10,
+        grid: { color: '#334155' },
+        angleLines: { color: '#334155' },
+        pointLabels: { color: '#e2e8f0', font: { size: 13 } },
+        ticks: { color: '#64748b', backdropColor: 'transparent', stepSize: 2 }
+      }
+    },
+    plugins: {
+      legend: { labels: { color: '#e2e8f0' } }
+    }
+  }
+});
+
+// 3. 价格走势图
+const closes = [13.56,13.58,14.05,14.23,14.17,14.21,14.12,13.90,13.73,13.70,14.42,14.47,14.20,14.03,14.56,14.58,14.37,13.97,13.79,14.13,14.05,13.80,13.60,13.36,13.71,13.55,13.56,13.38,13.39,13.40,13.26,13.16,13.19,13.72,13.98,13.83,13.99,13.92,13.98,14.12,14.41,14.66,14.55,14.54,14.93,14.87,15.14,15.27,15.32,15.31,15.43,15.55,15.70,15.63,15.72,15.36,15.40,15.37,15.43,15.64,15.48,15.42,15.25,15.39,15.97,16.31];
+const labels = closes.map((_,i) => 'D'+(i+1));
+// SMA20
+const sma20 = closes.map((_,i) => {
+  if(i<19) return null;
+  let s=0; for(let j=i-19;j<=i;j++) s+=closes[j];
+  return s/20;
+});
+// SMA60
+const sma60 = closes.map((_,i) => {
+  if(i<59) return null;
+  let s=0; for(let j=i-59;j<=i;j++) s+=closes[j];
+  return s/60;
+});
+
+new Chart(document.getElementById('priceChart'), {
+  type: 'line',
+  data: {
+    labels: labels,
+    datasets: [
+      { label: '收盘价', data: closes, borderColor: '#60a5fa', borderWidth: 2, pointRadius: 0, tension: 0.3 },
+      { label: 'SMA20', data: sma20, borderColor: '#fbbf24', borderWidth: 1.5, pointRadius: 0, borderDash: [5,3] },
+      { label: 'SMA60', data: sma60, borderColor: '#a78bfa', borderWidth: 1.5, pointRadius: 0, borderDash: [5,3] },
+      { label: '目标价17.00', data: closes.map(()=>17.00), borderColor: '#22c55e', borderWidth: 1, borderDash: [2,2], pointRadius: 0 },
+      { label: '止损14.50', data: closes.map(()=>14.50), borderColor: '#ef4444', borderWidth: 1, borderDash: [2,2], pointRadius: 0 },
+      { label: '网格买入15.50', data: closes.map(()=>15.50), borderColor: '#3b82f6', borderWidth: 1, borderDash: [4,2], pointRadius: 0 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      x: { ticks: { color: '#64748b', maxTicksLimit: 10 }, grid: { color: '#1e293b' } },
+      y: { ticks: { color: '#64748b' }, grid: { color: '#334155' } }
+    },
+    plugins: {
+      legend: { labels: { color: '#e2e8f0', font: { size: 11 } } }
+    }
+  }
+});
+
+// 4. 多空对比图
+new Chart(document.getElementById('bullBearChart'), {
+  type: 'bar',
+  data: {
+    labels: ['周期反转', '股息率6.13%', '现金1514亿', '运价拐点', '资金进场', '利润下行', 'FCF转负', '股息后视镜', 'PE陷阱', '供给洪峰'],
+    datasets: [
+      { label: '多头权重', data: [6, 7, 8, 6.5, 4, 0, 0, 0, 0, 0], backgroundColor: '#22c55e' },
+      { label: '空头权重', data: [0, 0, 0, 0, 0, 9, 7, 6.5, 5, 7.5], backgroundColor: '#ef4444' }
+    ]
+  },
+  options: {
+    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+    scales: {
+      x: { beginAtZero: true, max: 10, ticks: { color: '#64748b' }, grid: { color: '#334155' } },
+      y: { ticks: { color: '#e2e8f0', font: { size: 11 } }, grid: { color: '#1e293b' } }
+    },
+    plugins: {
+      legend: { labels: { color: '#e2e8f0' } }
+    }
+  }
+});
+
+// 5. 风险三角图
+new Chart(document.getElementById('riskChart'), {
+  type: 'radar',
+  data: {
+    labels: ['激进风险评分', '保守风险评分', '中性风险评分'],
+    datasets: [{
+      label: '三方风险评分（0=无风险, 10=极高风险）',
+      data: [3.0, 7.5, 5.5],
+      backgroundColor: 'rgba(96,165,250,0.2)',
+      borderColor: '#60a5fa',
+      borderWidth: 2,
+      pointBackgroundColor: ['#22c55e', '#ef4444', '#fbbf24'],
+      pointRadius: 6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      r: {
+        beginAtZero: true, max: 10,
+        grid: { color: '#334155' },
+        angleLines: { color: '#334155' },
+        pointLabels: { color: '#e2e8f0', font: { size: 13 } },
+        ticks: { color: '#64748b', backdropColor: 'transparent', stepSize: 2 }
+      }
+    },
+    plugins: {
+      legend: { labels: { color: '#e2e8f0', font: { size: 11 } } }
+    }
+  }
+});
+</script>
+</body>
+</html>

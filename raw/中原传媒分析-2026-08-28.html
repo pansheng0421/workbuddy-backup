@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中原传媒(000719) 投资分析报告 - 2026-08-28</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; max-width: 1100px; margin: 0 auto; padding: 24px; background: #f4f5f7; color: #1f2937; line-height: 1.6; }
+  h1, h2, h3, h4 { margin-top: 0; }
+  .report-header { text-align: center; padding: 16px 0 8px; border-bottom: 2px solid #e5e7eb; margin-bottom: 24px; }
+  .report-header h1 { font-size: 26px; color: #0f172a; }
+  .report-header .sub { color: #6b7280; font-size: 14px; margin-top: 4px; }
+  /* 决策卡片 */
+  .decision-card { background: linear-gradient(135deg, #047857 0%, #10b981 100%); color: white; padding: 32px; border-radius: 16px; margin-bottom: 24px; box-shadow: 0 4px 12px rgba(4,120,87,0.25); }
+  .decision-card .badge-row { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .decision-card .badge { background: rgba(255,255,255,0.25); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+  .decision-card h1 { font-size: 52px; margin: 0 0 8px; font-weight: 800; letter-spacing: 2px; }
+  .decision-card .subtitle { font-size: 16px; opacity: 0.95; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
+  .grid-item { background: rgba(255,255,255,0.18); padding: 14px; border-radius: 10px; text-align: center; }
+  .grid-item .label { font-size: 12px; opacity: 0.9; }
+  .grid-item .value { font-size: 20px; font-weight: 700; margin-top: 4px; }
+  /* 卡片 */
+  .chart-card { background: white; padding: 24px; border-radius: 12px; margin-bottom: 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .chart-card h2 { font-size: 18px; color: #0f172a; border-left: 4px solid #d97706; padding-left: 12px; margin-bottom: 16px; }
+  .chart-card h3 { font-size: 15px; color: #374151; margin: 18px 0 8px; }
+  .chart-wrap { position: relative; height: 360px; }
+  .chart-wrap.small { height: 300px; }
+  /* 文本区 */
+  .text-block { font-size: 14px; color: #374151; }
+  .text-block ul { padding-left: 20px; }
+  .text-block li { margin-bottom: 6px; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; margin-right: 4px; }
+  .pill-bull { background: #fee2e2; color: #b91c1c; }
+  .pill-bear { background: #dcfce7; color: #15803d; }
+  .pill-neutral { background: #fef3c7; color: #b45309; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+  th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; }
+  th { background: #f9fafb; color: #374151; font-weight: 600; }
+  .highlight-row { background: #fffbeb; }
+  .disclaimer { color: #6b7280; font-size: 12px; padding: 16px; border-top: 1px solid #e5e7eb; margin-top: 24px; line-height: 1.7; }
+  .footnote { color: #9ca3af; font-size: 12px; margin-top: 8px; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; font-weight: 600; color: #d97706; padding: 8px 0; }
+  .kpi-row { display: flex; gap: 16px; flex-wrap: wrap; margin: 12px 0; }
+  .kpi { flex: 1; min-width: 140px; background: #f9fafb; padding: 10px 14px; border-radius: 8px; border-left: 3px solid #d97706; }
+  .kpi .k { font-size: 12px; color: #6b7280; }
+  .kpi .v { font-size: 16px; font-weight: 700; color: #0f172a; }
+</style>
+</head>
+<body>
+
+<div class="report-header">
+  <h1>中原传媒（000719.SZ）投资分析报告</h1>
+  <div class="sub">中原大地传媒股份有限公司 · 首次分析（未持有） · 2026-08-28 · 数据源：NeoData 金融数据服务 · 投资主线：红利可持续性</div>
+</div>
+
+<!-- 1. 决策卡片 -->
+<div class="decision-card">
+  <div class="badge-row">
+    <span class="badge">信心水平：中</span>
+    <span class="badge">风险等级：中</span>
+    <span class="badge">分析类型：首次分析（未持有）</span>
+  </div>
+  <h1>BUY</h1>
+  <div class="subtitle">轻仓 · 慢节奏 · 等更好买点 —— 红利可持续性占优，成长性慢变量限制仓位</div>
+  <div class="grid">
+    <div class="grid-item"><div class="label">当前价</div><div class="value">11.61 元</div></div>
+    <div class="grid-item"><div class="label">目标价 (T1 / T2)</div><div class="value">12.25 / 12.93</div></div>
+    <div class="grid-item"><div class="label">止损价</div><div class="value">10.36 元</div></div>
+    <div class="grid-item"><div class="label">仓位上限 (首仓 / 建满)</div><div class="value">3% / ≤18%</div></div>
+  </div>
+</div>
+
+<!-- 2. 综合评分雷达图 -->
+<div class="chart-card">
+  <h2>综合评分雷达图（五维 0-10 分）</h2>
+  <div class="chart-wrap small">
+    <canvas id="radarChart"></canvas>
+  </div>
+  <p class="footnote">评分由各阶段分析师产出折算：技术面(market) / 基本面(fundamentals) / 新闻面(news) / 情绪面(sentiment) / 风险面(risk-manager 最终裁定)。分越低=该维度越不利。基本面与风险面为本次 BUY 的主要支撑，技术面（下行趋势）为当前短板，故策略强调"轻仓、慢节奏、等更好买点"。</p>
+</div>
+
+<!-- 3. 价格走势图 -->
+<div class="chart-card">
+  <h2>近 60 交易日价格走势（含 SMA20 及价位参考线）</h2>
+  <div class="chart-wrap">
+    <canvas id="priceChart"></canvas>
+  </div>
+  <p class="footnote">数据来源：neodata-financial-search 前复权日线（58 个连续交易日）。绿色虚线=目标上限 12.93（T2）/ 橙色虚线=目标基准 12.25（T1）；灰色点线=当前价 11.61；蓝色虚线=强支撑 10.90（10.85–10.95 平台）；红色虚线=止损 10.36。当前价（11.61）已跌破 SMA20（约 12.31），处下行回落段、贴布林下轨。</p>
+</div>
+
+<!-- 4. 多空论点对比图 -->
+<div class="chart-card">
+  <h2>多空论点对比（权重 1-10）</h2>
+  <div class="chart-wrap">
+    <canvas id="bullBearChart"></canvas>
+  </div>
+  <p class="footnote">多头原始论点权重 60 vs 空头反驳后多头有效分 ≈34（约 1:0.57）。多头在"红利可持续性"核心论点（高股息 / 现金充裕 / 覆盖倍数）上占优且反驳因子高（0.60–0.65），空头主要在"成长性慢变量"（营收下滑 / 人口出生率）上施压（反驳因子 0.50–0.55）。研究主管裁决：BUY，慢节奏。</p>
+</div>
+
+<!-- 5. 风险评估三角图 -->
+<div class="chart-card">
+  <h2>风险评估三方辩论 + 裁定</h2>
+  <div class="chart-wrap small">
+    <canvas id="riskChart"></canvas>
+  </div>
+  <p class="footnote">激进派 7.0（主张更积极建仓）· 保守派 4.0（审慎，等右侧确认）· 中性派 6.0（支持 BUY 但控仓）· 风险主管最终裁定 5.5（BUY 轻仓慢节奏：首仓由 5% 降至 3%、建满≤15–18% 保留 40–50% 弹药、止损 10.36、加仓门槛=2027 春免费教科书资质续约 + 2026 年报分红维持）。</p>
+</div>
+
+<!-- 6. 详细分析文本区 -->
+<div class="chart-card">
+  <h2>详细分析</h2>
+
+  <h3>一、公司画像三问速写（首次分析必答）</h3>
+  <div class="text-block">
+    <p><strong>① 背景介绍：</strong>河南国资委控股（70.34%）的出版传媒国企，核心业务为河南省中小学教材教辅的出版与发行（省内教材发行垄断渠道）+ 一般图书 + 印刷 + 物资贸易；盈利模式以教材发行"压舱石"为主、一般图书与多元业务为辅；前景受出生率下降 / 学生人数减少的慢变量压制，但短期靠免费教科书政府采购托底。</p>
+    <p><strong>② 成本侧主导因素：</strong>以内容采购 / 版税、纸张印刷、人工与发行渠道成本为主；有息负债率仅 0.0063%、货币资金 64.94 亿使财务成本近乎为零，毛利率连 8 年升至 42.3%，反映成本管控与高毛利教材占比提升。</p>
+    <p><strong>③ 营收侧与利润侧主导因素：</strong>营收由教材教辅（刚性但随学生数缓降）+ 一般图书（市场化）+ 物资贸易（低毛利）构成；利润侧靠高毛利教材发行与政府免费教科书采购托底，2026H1 扣非首负（−5.8%）显示市场化业务承压，但分红靠经营现金流（覆盖 2.46 倍）而非吃老本。</p>
+  </div>
+
+  <h3>二、四维分析摘要</h3>
+  <details>
+    <summary>📊 技术面（评分 4.0/10）—— 下跌趋势，短期偏弱未超卖</summary>
+    <div class="text-block">
+      <ul>
+        <li>价格低于全部关键均线：11.61 &lt; 10日EMA(12.02) &lt; 20日SMA/布林中轨(12.25) &lt; 50日SMA(11.89) &lt; 120日MA(12.35) &lt; 250日MA(12.04)，空头排列雏形</li>
+        <li>高点 / 低点逐级下移：8/4 盘中 13.09 → 8/19 高 12.52 → 8/27 收盘 11.61（盘中 11.46），下降通道清晰</li>
+        <li>MACD 死叉：DIF −0.07 / DEA 0.013 / 柱 −0.166，下行动能释放未现底背离</li>
+        <li>RSI(14)=39.95 中性偏弱，未达超卖（&lt;30）；KDJ-J=19.5 短期超卖初现</li>
+        <li>布林带(20,2)：上 12.895 / 中 12.249 / 下 11.602；8/27 收 11.61 贴下轨，盘中 11.46 已破下轨</li>
+        <li>8/24 放量 1029 万手（样本最大）收 −2.90%，为空头主动破位日</li>
+        <li>支撑：11.46–11.60 / 10.85–10.95 / 10.36–10.61；压力：12.25（中轨）/ 12.50–12.93</li>
+        <li>红利网格定位：当前 11.61=网格 0 档，距 −1 加仓档（11.36，−2.18%）极近，且深档（−3 档 10.87、−5 档 10.40）精准落在历史支撑</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary>📑 基本面（评分 6.5/10）—— 破净高股息，现金充裕，但营收下滑</summary>
+    <div class="text-block">
+      <ul>
+        <li>破净 PB 0.98、PE-TTM 8.8（分位 37%），处历史相对低位</li>
+        <li><strong>红利可持续性核心：</strong>股息率 5.68%、每股分红 0.66 元（+10%）、派息率 49%（健康）、连续 10 年分红零中断；FCF / 分红 2.46 倍（经营现金流足额覆盖，非吃老本）</li>
+        <li>现金极度充裕：货币资金 64.94 亿（占净资产 53%）、有息负债率 0.0063%、资产负债率 35.4%——财务成本近乎为零、抗风险能力强</li>
+        <li>ROE 11.58%（破净股中偏高）；毛利率连 8 年升至 42.3%（成本管控与高毛利教材占比提升）</li>
+        <li><strong>隐忧：</strong>营收 2025 −5.1% / 2026H1 −12.0% 加速下滑；扣非净利润 2026H1 −5.8% 首次转负，市场化业务承压</li>
+        <li>控股股东河南国资委 70.34%，国企属性 + 省内教材发行垄断护城河</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary>📰 新闻面（评分 5.0/10）—— 中性，政策托底与慢变量并存</summary>
+    <div class="text-block">
+      <ul>
+        <li><strong>核心催化剂 / 风险：</strong>免费教科书政府采购资质（约 2027 春续约）是营收托底关键，续约与否直接影响基本盘</li>
+        <li>教材循环使用 + 数字化转型压缩传统采购规模</li>
+        <li>出生率下降、学生人数减少为长期慢变量，逐步侵蚀教材教辅需求</li>
+        <li>文化数字化、国企改革、国资估值修复政策偏利好</li>
+        <li>机构覆盖度低，卖方关注有限；暂无重大负面违规事件</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary>💹 情绪面（评分 5.5/10）—— 中性偏多，红利 / 破净资金关注</summary>
+    <div class="text-block">
+      <ul>
+        <li>破净（PB&lt;1）+ 高股息（5.68%）天然吸引红利 / 价值策略资金，与用户"红利收息"体系高度契合</li>
+        <li>下行趋势中短线情绪偏弱，但低估值提供安全边际认知</li>
+        <li>机构低覆盖、换手温和，无显著资金异动或杠杆踩踏</li>
+        <li>国资控股背景降低"价值陷阱"尾部风险（相较民企破净股）</li>
+      </ul>
+    </div>
+  </details>
+
+  <h3>三、多空辩论结论</h3>
+  <div class="text-block">
+    <p><span class="pill pill-bull">多头</span>核心：破净（PB 0.98）+ 高股息（5.68%）+ 连续 10 年分红 + 现金 64.94 亿（占净资产 53%）零有息负债 + 河南国资委垄断护城河 + FCF 覆盖分红 2.46 倍——红利可持续性扎实，对收息型选手为优良标的。目标价 12.93 元（+11%）。</p>
+    <p><span class="pill pill-bear">空头</span>核心：低 PB 是成长性缺失 / ROE 下行的定价（非安全垫，符合用户"低 PB≠便宜"原则）；营收加速下滑（2026H1 −12%）+ 扣非首负；人口出生率↓ 学生数↓ 长期侵蚀教材基本盘；免费教科书政策续约（2027 春）存在不确定性；数字化与循环使用冲击传统采购。基准看空至 10.00 元附近（破净恶化 PB&lt;0.85）。</p>
+    <p><span class="pill pill-neutral">裁决</span>研究主管裁决：多头有效分 ≈34 vs 空头反驳——多头在"红利可持续性"核心论点（高股息 / 现金 / 覆盖倍数）上占优且反驳因子高，空头主要在"成长性慢变量"施压、不构成立即威胁。<strong>结论：BUY，但慢节奏</strong>（成长性隐忧限制仓位上限，不追高）。</p>
+  </div>
+
+  <h3>四、风险评估结论</h3>
+  <div class="text-block">
+    <p><span class="pill pill-bull">激进派（7.0）</span>：破净 + 现金充裕 + 垄断护城河构成不对称下行保护，应更积极首仓（原交易员提案 5%），组合最大回撤可控。</p>
+    <p><span class="pill pill-bear">保守派（4.0）</span>：当前处下行趋势、MACD 死叉、营收首负，急于建仓等于"接飞刀"；人口慢变量使成长性逻辑受损，建议等右侧（站稳 11.46 或回落强支撑）再动手。</p>
+    <p><span class="pill pill-neutral">中性派（6.0）</span>：认同红利可持续主线，支持 BUY 但必须控仓、分档建，优先"等更好买点"降低持仓成本。</p>
+    <p><strong>风险主管最终裁定（5.5）</strong>：BUY 轻仓慢节奏。采纳保守派"等买点"与中性派"控仓"，部分否决激进派仓位（首仓 5%→3%）；建满 ≤15–18%（保留 40–50% 弹药）；止损 10.36（破净恶化 PB&lt;0.85 即 ≈10.00 收紧）；加仓门槛 = 2027 春免费教科书资质续约 + 2026 年报分红维持。</p>
+  </div>
+
+  <h3>五、最终操作方案（红利网格 · 金字塔 · 间距 2.18%）</h3>
+  <div class="kpi-row">
+    <div class="kpi"><div class="k">当前仓位</div><div class="v">0%（未持有）</div></div>
+    <div class="kpi"><div class="k">首仓</div><div class="v">3%（下调自 5%）</div></div>
+    <div class="kpi"><div class="k">建满上限</div><div class="v">≤18%（上限 20% 内）</div></div>
+    <div class="kpi"><div class="k">时间止损</div><div class="v">12 个月</div></div>
+  </div>
+  <table>
+    <tr><th>层级</th><th>网格 / 价格</th><th>触发条件</th><th>累计仓位</th></tr>
+    <tr><td>首仓区</td><td>11.46 上方（或当前 11.61）</td><td>站稳 11.46 上方确认支撑有效</td><td>0% → 3%</td></tr>
+    <tr class="highlight-row"><td>加仓 1</td><td>−1 档 11.36（−2.18%）</td><td>回落触发网格，且基本面未恶化</td><td>3% → 8%</td></tr>
+    <tr><td>加仓 2</td><td>−3 档 10.87</td><td>回落至 6–7 月底部平台（10.85–10.95）</td><td>8% → 15%</td></tr>
+    <tr><td>加仓 3</td><td>−5 档 10.40</td><td>接近 6 月恐慌底，破净加深但现金安全</td><td>15% → 18% 封顶</td></tr>
+    <tr><td>止损线</td><td>10.36（PB&lt;0.85≈10.00 收紧）</td><td>破位或破净恶化，全清 / 收紧</td><td>—</td></tr>
+  </table>
+  <p class="footnote">执行提示：① ATR≈3.12% &gt; 网格间距 2.18%，单日波动可跨一档，挂单需留余量、避免追价；② 单标的仓位上限 20%，金字塔逐档加仓累计控制 ≤18%；③ 以"长期持有 1 年+"承接下行波动，越向下网格股息率越高，对红利收息型为有利情景。</p>
+
+  <h3>六、加仓门槛（满足方推进至下一档）</h3>
+  <table>
+    <tr><th>#</th><th>条件</th><th>当前状态</th><th>阈值</th></tr>
+    <tr><td>①</td><td>2027 春免费教科书政府采购资质续约确认</td><td>待续约窗口（约 2027 春）</td><td>官方公告确认续约</td></tr>
+    <tr><td>②</td><td>2026 年报分红维持</td><td>FY 每股 0.66（+10%），派息率 49%</td><td>派息率不大幅下降（≥40%）</td></tr>
+    <tr><td>③</td><td>营收降幅收窄</td><td>2026H1 −12.0%（加速）</td><td>单季营收同比降幅环比改善</td></tr>
+    <tr><td>④</td><td>扣非净利转正或降幅收敛</td><td>2026H1 扣非 −5.8%（首负）</td><td>单季扣非同比降幅收窄或转正</td></tr>
+    <tr><td>⑤</td><td>破净未进一步恶化</td><td>PB 0.98</td><td>PB ≥ 0.90 且不持续下行</td></tr>
+  </table>
+
+  <h3>七、四重止损防线</h3>
+  <table>
+    <tr><th>类型</th><th>触发条件</th><th>操作</th></tr>
+    <tr><td>硬止损</td><td>价格 ≤10.36 或 持仓成本 −10%（取先到者）</td><td>减仓 / 全清</td></tr>
+    <tr><td>基本面止损</td><td>2026 年报分红大幅下降（派息率&lt;30%）或中断</td><td>立即停止加仓，已建仓减仓 50%</td></tr>
+    <tr><td>破净恶化止损</td><td>PB&lt;0.85（≈10.00）且持续</td><td>收紧止损线，减仓</td></tr>
+    <tr><td>时间止损</td><td>首次建仓后 12 个月内未达 T1 且无加仓触发</td><td>重新评估，清仓退出</td></tr>
+  </table>
+
+  <h3>八、关键催化剂与风险事件</h3>
+  <div class="text-block">
+    <p><strong>催化剂（利好，按时间）：</strong></p>
+    <ul>
+      <li>2026 年 10 月：Q3 季报——重点看营收降幅是否收窄、扣非是否收敛</li>
+      <li>2027 年初：2026 年报 + 高分红落地（每股 0.66+ 维持则强化红利主线）</li>
+      <li>2027 春：免费教科书政府采购资质续约（最强基本面催化剂）</li>
+      <li>中期：国资估值修复 / 文化数字化政策 / 利率下行红利资产重估</li>
+    </ul>
+    <p><strong>风险事件（利空，按时间）：</strong></p>
+    <ul>
+      <li>2026 年 10 月：Q3 若续滑、现金消耗加速——强化"价值陷阱"担忧</li>
+      <li>2027 春：免费教科书资质未续约 / 采购价压降——基本盘松动</li>
+      <li>持续：出生率↓ 学生数↓ 加速、数字化转型冲击、破净加深（PB&lt;0.85）</li>
+    </ul>
+  </div>
+
+  <h3>九、下次分析时间建议</h3>
+  <div class="text-block">
+    <ul>
+      <li><strong>价格触发：</strong>触及 11.36 / 10.87 / 10.40 网格档，或跌破 10.36 止损线时立即复盘</li>
+      <li><strong>财报触发：</strong>2026 年 10 月 Q3 季报披露窗口（强制复盘，核验营收 / 扣非 / 现金）</li>
+      <li><strong>事件触发：</strong>任何免费教科书政策 / 资质续约公告</li>
+      <li><strong>日历兜底：</strong>2027 年 3 月年报季前全面复盘 + 持续跟踪 2027 春资质续约</li>
+    </ul>
+  </div>
+</div>
+
+<div class="disclaimer">
+  ⚠️ <strong>免责声明：</strong>本报告由 AI 交易分析团队（12 位 AI 分析师 5 阶段全流程）基于公开信息整理生成，数据来源为 NeoData 金融数据服务。报告内容仅供参考，不构成任何投资建议、个股推荐或买卖要约。投资有风险，决策需谨慎。报告中所有价位、仓位、止损均为基于公开数据的分析框架，实际执行需结合用户自身风险承受能力、资金状况与最新市场环境独立判断。用户据此操作，风险自担，盈亏自负。
+</div>
+
+<script>
+// 五维评分
+const radarCtx = document.getElementById('radarChart').getContext('2d');
+new Chart(radarCtx, {
+  type: 'radar',
+  data: {
+    labels: ['技术面', '基本面', '新闻面', '情绪面', '风险面'],
+    datasets: [{
+      label: '中原传媒 五维评分',
+      data: [4.0, 6.5, 5.0, 5.5, 6.0],
+      backgroundColor: 'rgba(16, 185, 129, 0.2)',
+      borderColor: 'rgba(4, 120, 87, 1)',
+      borderWidth: 2,
+      pointBackgroundColor: 'rgba(4, 120, 87, 1)',
+      pointRadius: 5
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      r: {
+        min: 0, max: 10,
+        ticks: { stepSize: 2, color: '#6b7280', font: { size: 11 } },
+        pointLabels: { color: '#1f2937', font: { size: 13, weight: '600' } },
+        grid: { color: '#e5e7eb' },
+        angleLines: { color: '#e5e7eb' }
+      }
+    },
+    plugins: { legend: { display: false } }
+  }
+});
+
+// 价格走势
+const dates = ['06-04','06-05','06-08','06-09','06-10','06-11','06-12','06-15','06-16','06-17','06-18','06-22','06-23','06-24','06-25','06-26','06-29','06-30','07-01','07-02','07-03','07-06','07-07','07-08','07-09','07-10','07-13','07-14','07-15','07-16','07-17','07-20','07-21','07-22','07-23','07-24','07-27','07-28','07-29','07-30','07-31','08-03','08-04','08-05','08-10','08-11','08-12','08-13','08-14','08-17','08-18','08-19','08-20','08-21','08-24','08-25','08-26','08-27'];
+const close = [12.45,12.6,12.24,12.14,11.91,11.66,11.68,11.61,11.61,11.29,11.28,10.97,10.89,10.89,10.84,10.61,10.73,10.77,10.85,11.3,11.36,11.93,12.07,11.92,11.45,11.35,11.41,11.48,11.97,12.02,12.0,12.09,12.18,11.99,12.3,12.27,12.22,12.54,12.8,12.84,12.8,12.93,12.72,12.48,12.36,12.19,12.11,12.15,12.08,12.17,12.27,12.5,12.3,12.05,11.7,12.11,11.93,11.61];
+// SMA20（已用 python 校验，末值≈12.31，与 API 20日SMA 12.25 一致）
+const sma20 = [null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,11.416,11.361,11.328,11.319,11.308,11.286,11.27,11.256,11.25,11.268,11.305,11.341,11.396,11.461,11.516,11.589,11.672,11.747,11.835,11.933,12.009,12.082,12.131,12.164,12.192,12.238,12.28,12.314,12.348,12.354,12.361,12.375,12.395,12.401,12.404,12.374,12.366,12.351,12.305];
+const N = close.length;
+
+const priceCtx = document.getElementById('priceChart').getContext('2d');
+new Chart(priceCtx, {
+  type: 'line',
+  data: {
+    labels: dates,
+    datasets: [
+      { label: '收盘价', data: close, borderColor: '#1f2937', backgroundColor: 'rgba(31,41,55,0.05)', borderWidth: 2, pointRadius: 0, tension: 0.25, fill: true },
+      { label: 'SMA20', data: sma20, borderColor: '#6366f1', borderWidth: 1.5, pointRadius: 0, tension: 0.3, borderDash: [4,3] },
+      { label: '目标上限 12.93', data: Array(N).fill(12.93), borderColor: '#16a34a', borderWidth: 1, borderDash: [5,5], pointRadius: 0 },
+      { label: '目标基准 12.25', data: Array(N).fill(12.25), borderColor: '#d97706', borderWidth: 1, borderDash: [5,5], pointRadius: 0 },
+      { label: '当前价 11.61', data: Array(N).fill(11.61), borderColor: '#9ca3af', borderWidth: 1, borderDash: [2,4], pointRadius: 0 },
+      { label: '强支撑 10.90', data: Array(N).fill(10.90), borderColor: '#0ea5e9', borderWidth: 1, borderDash: [5,5], pointRadius: 0 },
+      { label: '止损 10.36', data: Array(N).fill(10.36), borderColor: '#dc2626', borderWidth: 1, borderDash: [5,5], pointRadius: 0 }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+    scales: {
+      x: { ticks: { color: '#6b7280', font: { size: 9 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 12 }, grid: { display: false } },
+      y: { min: 9.8, max: 13.2, ticks: { color: '#6b7280', font: { size: 10 } }, grid: { color: '#f3f4f6' } }
+    }
+  }
+});
+
+// 多空对比
+const bullWeights = [9,9,8,8,7,6,7,6];
+const rebuttal = [0.60,0.50,0.60,0.50,0.65,0.60,0.55,0.55];
+const pointLabels = ['PB破净\n+PE低位','高股息\n+10年分红','现金64.94亿\n零有息负债','国资控股\n教材垄断','FCF覆盖\n2.46倍','毛利率\n8年升至42%','ROE11.58%\n高于破净股','免费教科书\n政府采购'];
+const bbCtx = document.getElementById('bullBearChart').getContext('2d');
+new Chart(bbCtx, {
+  type: 'bar',
+  data: {
+    labels: pointLabels,
+    datasets: [
+      { label: '多头论点原始权重', data: bullWeights, backgroundColor: '#fca5a5', borderColor: '#dc2626', borderWidth: 1 },
+      { label: '空头反驳后多头有效分', data: bullWeights.map((b,i)=>+(b*rebuttal[i]).toFixed(1)), backgroundColor: '#86efac', borderColor: '#16a34a', borderWidth: 1 }
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } }, tooltip: { callbacks: { label: function(c){ return c.dataset.label+': '+c.raw; } } } },
+    scales: {
+      x: { min: 0, max: 10, ticks: { color: '#6b7280', font: { size: 10 } }, grid: { color: '#f3f4f6' } },
+      y: { ticks: { color: '#374151', font: { size: 10 } }, grid: { display: false } }
+    }
+  }
+});
+
+// 风险三角
+const riskCtx = document.getElementById('riskChart').getContext('2d');
+new Chart(riskCtx, {
+  type: 'bar',
+  data: {
+    labels: ['激进派', '保守派', '中性派', '风险主管裁定'],
+    datasets: [{
+      label: '风险评分(分越高=风险越值得承担)',
+      data: [7.0, 4.0, 6.0, 5.5],
+      backgroundColor: ['#fca5a5','#86efac','#fcd34d','#10b981'],
+      borderWidth: 1,
+      borderColor: ['#dc2626','#16a34a','#d97706','#047857']
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { min: 0, max: 10, ticks: { color: '#6b7280', font: { size: 10 } }, grid: { color: '#f3f4f6' } },
+      x: { ticks: { color: '#374151', font: { size: 11 } }, grid: { display: false } }
+    }
+  }
+});
+</script>
+</body>
+</html>

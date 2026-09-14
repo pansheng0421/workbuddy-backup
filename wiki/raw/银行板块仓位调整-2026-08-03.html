@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>银行板块仓位调整计划 - 2026-08-03</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    max-width: 1100px; margin: 0 auto; padding: 24px;
+    background: #0f172a; color: #e2e8f0; line-height: 1.6;
+  }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-bottom: 12px; color: #f1f5f9; }
+  h3 { font-size: 16px; margin: 16px 0 8px; color: #cbd5e1; }
+  .subtitle { color: #94a3b8; font-size: 14px; margin-bottom: 24px; }
+
+  /* Decision Card */
+  .decision-card {
+    background: linear-gradient(135deg, #1e3a5f, #0f766e);
+    border-radius: 16px; padding: 28px; margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .decision-card h1 { color: #fff; font-size: 32px; }
+  .decision-badges { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .badge {
+    padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600;
+  }
+  .badge-target { background: rgba(34,197,94,0.25); color: #4ade80; border: 1px solid #22c55e; }
+  .badge-capital { background: rgba(59,130,246,0.25); color: #60a5fa; border: 1px solid #3b82f6; }
+  .badge-priority { background: rgba(245,158,11,0.25); color: #fbbf24; border: 1px solid #f59e0b; }
+
+  /* Grid stats */
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+  .stat-item {
+    background: rgba(255,255,255,0.08); border-radius: 10px; padding: 14px;
+    text-align: center; backdrop-filter: blur(4px);
+  }
+  .stat-item .label { font-size: 12px; color: #94a3b8; margin-bottom: 4px; }
+  .stat-item .value { font-size: 20px; font-weight: 700; color: #f1f5f9; }
+  .stat-item .delta { font-size: 11px; margin-top: 2px; }
+  .delta-up { color: #4ade80; }
+  .delta-down { color: #f87171; }
+
+  /* Chart cards */
+  .chart-card {
+    background: #1e293b; border-radius: 12px; padding: 20px; margin-bottom: 24px;
+    border: 1px solid #334155;
+  }
+  .chart-container { position: relative; height: 320px; }
+  .chart-container-sm { position: relative; height: 260px; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: #334155; color: #cbd5e1; padding: 10px 12px; text-align: left;
+    font-weight: 600; border-bottom: 2px solid #475569; white-space: nowrap;
+  }
+  td {
+    padding: 8px 12px; border-bottom: 1px solid #334155; color: #cbd5e1;
+  }
+  tr:hover td { background: rgba(255,255,255,0.03); }
+  .text-right { text-align: right; }
+  .text-center { text-align: center; }
+  .text-green { color: #4ade80; font-weight: 600; }
+  .text-red { color: #f87171; font-weight: 600; }
+  .text-yellow { color: #fbbf24; font-weight: 600; }
+  .text-blue { color: #60a5fa; font-weight: 600; }
+  .text-muted { color: #64748b; }
+
+  /* Action cards */
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .action-card { border-radius: 12px; padding: 20px; border: 1px solid; }
+  .action-reduce { background: #1c1917; border-color: #7f1d1d; }
+  .action-add { background: #052e16; border-color: #14532d; }
+  .action-card h3 { font-size: 16px; margin-bottom: 12px; }
+  .action-card.reduce h3 { color: #fca5a5; }
+  .action-card.add h3 { color: #86efac; }
+
+  /* Timeline */
+  .timeline-item {
+    display: flex; gap: 16px; padding: 12px 0;
+    border-bottom: 1px solid #334155;
+  }
+  .timeline-item:last-child { border-bottom: none; }
+  .timeline-date {
+    min-width: 100px; font-weight: 600; color: #60a5fa; font-size: 13px;
+  }
+  .timeline-content { flex: 1; font-size: 13px; color: #cbd5e1; }
+
+  /* Summary box */
+  .summary-box {
+    background: #1e293b; border-left: 4px solid #3b82f6; border-radius: 8px;
+    padding: 16px 20px; margin-bottom: 24px; font-size: 14px;
+  }
+  .summary-box strong { color: #f1f5f9; }
+
+  /* Comparison badges */
+  .conclusion-badge {
+    display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;
+  }
+  .c-buy { background: rgba(34,197,94,0.2); color: #4ade80; }
+  .c-hold-up { background: rgba(59,130,246,0.2); color: #60a5fa; }
+  .c-hold-down { background: rgba(245,158,11,0.2); color: #fbbf24; }
+  .c-sell { background: rgba(239,68,68,0.2); color: #f87171; }
+
+  .disclaimer {
+    color: #64748b; font-size: 12px; padding: 16px 0; border-top: 1px solid #334155;
+    margin-top: 24px; line-height: 1.8;
+  }
+
+  .arrow-up::before { content: "▲ "; color: #4ade80; }
+  .arrow-down::before { content: "▼ "; color: #f87171; }
+  .arrow-flat::before { content: "▶ "; color: #fbbf24; }
+
+  @media (max-width: 768px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .action-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 1. 决策卡片 ===== -->
+<div class="decision-card">
+  <h1>银行板块仓位调整计划</h1>
+  <div class="subtitle">基于5家银行12位AI分析师报告综合制定 | 2026-08-03</div>
+  <div class="decision-badges">
+    <span class="badge badge-target">目标仓位 20.0%（29.0万）</span>
+    <span class="badge badge-capital">当前总仓位 145万</span>
+    <span class="badge badge-priority">减：南京→兴业→建行 | 加：招行→交行</span>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="label">当前银行板块市值</div>
+      <div class="value">26.6万</div>
+      <div class="delta delta-down">占比 18.4%</div>
+    </div>
+    <div class="stat-item">
+      <div class="label">目标市值</div>
+      <div class="value">29.0万</div>
+      <div class="delta delta-up">占比 20.0%</div>
+    </div>
+    <div class="stat-item">
+      <div class="label">净增资金需求</div>
+      <div class="value">+2.4万</div>
+      <div class="delta">减仓释放3.8万→加仓投入6.2万</div>
+    </div>
+    <div class="stat-item">
+      <div class="label">调整标的数</div>
+      <div class="value">5只</div>
+      <div class="delta">减3 + 加2</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 2. 核心策略概述 ===== -->
+<div class="summary-box">
+  <strong>核心策略：质量迁移 + 总量微增</strong><br>
+  将银行板块从 18.4% 提升至 20.0%，核心操作是「卖弱买强」——减持 ROE 下行/估值过高的南京、兴业、建行，
+  释放资金加仓 ROE 最高且稳定、分红 10 年连增的招商银行，并在交通银行回调至 MA20 后补仓。
+  减仓释放约 <strong>3.8 万元</strong>，加仓投入约 <strong>6.2 万元</strong>，净增资金约 <strong>2.4 万元</strong>（可来自现金储备或其他板块再平衡）。
+</div>
+
+<!-- ===== 3. 当前 vs 目标对比图 ===== -->
+<div class="chart-card">
+  <h2>当前 vs 目标仓位对比</h2>
+  <div class="chart-container">
+    <canvas id="allocChart"></canvas>
+  </div>
+</div>
+
+<!-- ===== 4. 五行质量评分对比 ===== -->
+<div class="chart-card">
+  <h2>五家银行质量评分与操作方向</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>银行</th>
+          <th>ROE</th>
+          <th>ROE趋势</th>
+          <th>PB</th>
+          <th>股息率(TTM)</th>
+          <th>派息率</th>
+          <th>分红连续性</th>
+          <th>分析结论</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>招商银行</strong></td>
+          <td class="text-green">13.44%</td>
+          <td class="text-green">稳定(最高)</td>
+          <td>0.90</td>
+          <td>5.09%</td>
+          <td class="text-green">35.4%</td>
+          <td class="text-green">10年连增</td>
+          <td><span class="conclusion-badge c-buy">BUY 加仓</span></td>
+          <td class="text-green">加仓 +1,300股</td>
+        </tr>
+        <tr>
+          <td><strong>交通银行</strong></td>
+          <td>7.47%</td>
+          <td class="text-green">稳定(唯一不降)</td>
+          <td>0.56</td>
+          <td>4.44%</td>
+          <td>32.3%</td>
+          <td class="text-yellow">10年(2025减息)</td>
+          <td><span class="conclusion-badge c-hold-up">HOLD偏多</span></td>
+          <td class="text-green">回调后加仓 +1,400股</td>
+        </tr>
+        <tr>
+          <td><strong>兴业银行</strong></td>
+          <td class="text-red">9.15%</td>
+          <td class="text-red">趋势下行</td>
+          <td class="text-green">0.48</td>
+          <td class="text-green">5.83%</td>
+          <td>30.2%</td>
+          <td>10年(弱)</td>
+          <td><span class="conclusion-badge c-hold-down">HOLD偏空</span></td>
+          <td class="text-red">减仓 -700股</td>
+        </tr>
+        <tr>
+          <td><strong>南京银行</strong></td>
+          <td>12.05%</td>
+          <td class="text-red">4年连降</td>
+          <td class="text-red">0.76(溢价)</td>
+          <td>4.62%</td>
+          <td class="text-red">19%⚠️</td>
+          <td>10年</td>
+          <td><span class="conclusion-badge c-hold-down">HOLD偏空</span></td>
+          <td class="text-red">优先减仓 -1,300股</td>
+        </tr>
+        <tr>
+          <td><strong>建设银行</strong></td>
+          <td>10.04%</td>
+          <td class="text-red">↓0.7pct</td>
+          <td class="text-red">0.80(溢价25%)</td>
+          <td class="text-red">3.58%</td>
+          <td>30%</td>
+          <td class="text-red">2025减息3.5%</td>
+          <td><span class="conclusion-badge c-sell">SELL 减持</span></td>
+          <td class="text-red">减持 -900股</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== 5. 减仓计划 ===== -->
+<div class="action-grid">
+  <div class="action-card action-reduce reduce">
+    <h3>🔻 减仓计划（3只）</h3>
+
+    <h3 style="color:#fca5a5">① 建设银行 — SELL 减持30-35%</h3>
+    <table>
+      <tr><th>操作</th><th>触发条件</th><th>数量</th><th>释放资金</th></tr>
+      <tr><td>减持第一批</td><td>10.80-11.00（现价附近）</td><td class="text-red">-500股</td><td>~5,500</td></tr>
+      <tr><td>减持第二批</td><td>10.50-10.70（冲高回落）</td><td class="text-red">-400股</td><td>~4,240</td></tr>
+      <tr><td>保留底仓</td><td>—</td><td>1,900股</td><td>成本股息率5.92%</td></tr>
+      <tr><td>条件回补①</td><td>10.2（PB回0.75）</td><td class="text-green">+300股</td><td>~3,060</td></tr>
+      <tr><td>条件回补②</td><td>9.7（股息率回4.0%）</td><td class="text-green">+300股</td><td>~2,910</td></tr>
+      <tr><td>条件回补③</td><td>9.2（股息率4.3%）</td><td class="text-green">+300股</td><td>~2,760</td></tr>
+      <tr><td>⛔ 止损</td><td>收<9.0</td><td>评估清仓</td><td>—</td></tr>
+      <tr><td>⚠️ 加速减持</td><td>按揭不良>1.0%或息差<1.35%</td><td>减至800股</td><td>—</td></tr>
+    </table>
+    <p style="font-size:12px;color:#94a3b8;margin-top:8px">回补前提：息差未下行 + 按揭不良<1.0%。现价股息率3.58%已破红利门槛5%。</p>
+
+    <h3 style="color:#fca5a5;margin-top:16px">② 南京银行 — HOLD偏空，优先减</h3>
+    <table>
+      <tr><th>操作</th><th>触发条件</th><th>数量</th><th>释放资金</th></tr>
+      <tr><td>战术获利</td><td>≥11.50 且 RSI>80</td><td class="text-red">-1,300股</td><td>~14,950</td></tr>
+      <tr><td>Q3裁决减仓</td><td>ROE < 11.8%</td><td class="text-red">-500股</td><td>~5,730</td></tr>
+      <tr><td>Q3退守</td><td>ROE < 11.5%</td><td class="text-red">-500股</td><td>~5,730</td></tr>
+      <tr><td>一级止损</td><td>收<10.50 + RSI<40</td><td class="text-red">减至4,000</td><td>—</td></tr>
+      <tr><td>⛔ 二级止损</td><td>连续2日收<10.20</td><td class="text-red">减至3,500</td><td>—</td></tr>
+      <tr><td>🟢 加仓(反转)</td><td>≤10.20 + RSI<45</td><td class="text-green">+1,500股</td><td>—</td></tr>
+    </table>
+    <p style="font-size:12px;color:#94a3b8;margin-top:8px">ROE四年连降(15.12%→12.05%)是核心风险。PB 0.76比兴业贵58%但ROE仅高31%，溢价过度。</p>
+
+    <h3 style="color:#fca5a5;margin-top:16px">③ 兴业银行 — HOLD偏空，第二减</h3>
+    <table>
+      <tr><th>操作</th><th>触发条件</th><th>数量</th><th>释放资金</th></tr>
+      <tr><td>减持T1</td><td>18.67-18.80</td><td class="text-red">-700股</td><td>~13,090</td></tr>
+      <tr><td>减持T2(条件)</td><td>19.00-19.44</td><td class="text-red">-1,400股</td><td>~26,600</td></tr>
+      <tr><td>保留底仓</td><td>—</td><td>1,500-2,100股</td><td>吃股息5.83%</td></tr>
+      <tr><td>⚡ 闪电止损</td><td>单日跌≥5%</td><td class="text-red">-1,050股</td><td>—</td></tr>
+      <tr><td>🔴 MA20止损</td><td>收盘破17.64</td><td class="text-red">-1,200股</td><td>—</td></tr>
+      <tr><td>⛔ 硬止损</td><td>破17.00</td><td class="text-red">减至1,500</td><td>—</td></tr>
+      <tr><td>🟢 加仓(5条件AND)</td><td>Q2 ROE≥9%+股东降5%+回调MA20+RSI<60+PB≤0.50</td><td class="text-green">+1,050-2,100</td><td>—</td></tr>
+    </table>
+    <p style="font-size:12px;color:#94a3b8;margin-top:8px">股东户数+46.3%是经典派发形态，机构出/散户接。PB 0.48极端低位提供估值底线。</p>
+  </div>
+
+  <div class="action-card action-add add">
+    <h3>🔺 加仓计划（2只）</h3>
+
+    <h3 style="color:#86efac">④ 招商银行 — BUY 适度加仓（首选）</h3>
+    <table>
+      <tr><th>操作</th><th>触发条件</th><th>数量</th><th>投入资金</th></tr>
+      <tr><td>第一批(立即)</td><td>~39.6（锁定5.09%股息率）</td><td class="text-green">+100股</td><td>~3,962</td></tr>
+      <tr><td>第二批(限价30天)</td><td>37.5-38.0</td><td class="text-green">+200股</td><td>~7,550</td></tr>
+      <tr><td>第三批(条件)</td><td>≤37.0（PB≤0.85, 接近成本区）</td><td class="text-green">+500股</td><td>~18,500</td></tr>
+      <tr><td>第四批(深度回调)</td><td>≤36.0（PB≈0.83）</td><td class="text-green">+500股</td><td>~18,000</td></tr>
+      <tr><td>目标持仓</td><td>—</td><td class="text-green">2,200股</td><td>~87,164</td></tr>
+      <tr><td>软止损</td><td>35.0</td><td class="text-red">评估</td><td>—</td></tr>
+      <tr><td>⛔ 硬止损</td><td>33.0</td><td class="text-red">重新评估</td><td>—</td></tr>
+      <tr><td>🔴 再平衡减仓</td><td>PB>1.1 或 ROE<12%</td><td class="text-red">降至300-500</td><td>—</td></tr>
+    </table>
+    <p style="font-size:12px;color:#94a3b8;margin-top:8px">ROE 13.44%四行最高且稳，分红10年连增(CAGR 11.8%)，派息率35.4%最高，净利润现金含量2.99x。当前2.46%仓位与质量严重错配。</p>
+
+    <h3 style="color:#86efac;margin-top:16px">⑤ 交通银行 — HOLD偏多，回调后加仓</h3>
+    <table>
+      <tr><th>操作</th><th>触发条件</th><th>数量</th><th>投入资金</th></tr>
+      <tr><td>⚠️ 除权窗口期</td><td>至 2026-08-10</td><td colspan="2" style="color:#fbbf24">仅买不卖，网格卖单暂停</td></tr>
+      <tr><td>加仓T1</td><td>≤6.82（MA20）+ RSI<50</td><td class="text-green">+1,400股</td><td>~9,548</td></tr>
+      <tr><td>加仓T2(条件)</td><td>≤6.64（MA60）</td><td class="text-green">+2,300股</td><td>~15,272</td></tr>
+      <tr><td>目标持仓</td><td>—</td><td class="text-green">8,200-9,100股</td><td>~60,024-66,612</td></tr>
+      <tr><td>🔴 止损减仓</td><td><5.50</td><td class="text-red">减至3,400</td><td>—</td></tr>
+      <tr><td>⛔ 财政部/汇丰减持公告</td><td>—</td><td class="text-red">立即清仓</td><td>—</td></tr>
+    </table>
+    <p style="font-size:12px;color:#94a3b8;margin-top:8px">ROE 7.47%三行唯一不降，财政部35%+前十大79.89%高度集中。当前RSI 94.44极端超买，严禁追高，等回调。成本股息率5.31%。</p>
+  </div>
+</div>
+
+<!-- ===== 6. 资金流向图 ===== -->
+<div class="chart-card">
+  <h2>资金流向：减仓释放 → 加仓投入</h2>
+  <div class="chart-container-sm">
+    <canvas id="flowChart"></canvas>
+  </div>
+  <div class="table-wrap" style="margin-top:16px">
+    <table>
+      <thead>
+        <tr>
+          <th>资金来源（减仓释放）</th>
+          <th class="text-right">金额</th>
+          <th>资金去向（加仓投入）</th>
+          <th class="text-right">金额</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>南京银行 -1,300股@11.50</td>
+          <td class="text-right text-red">+14,950</td>
+          <td>招商银行 +1,300股@均价~38.3</td>
+          <td class="text-right text-green">-49,790</td>
+        </tr>
+        <tr>
+          <td>兴业银行 -700股@18.70</td>
+          <td class="text-right text-red">+13,090</td>
+          <td>交通银行 +1,400股@6.82</td>
+          <td class="text-right text-green">-9,548</td>
+        </tr>
+        <tr>
+          <td>建设银行 -900股@10.72</td>
+          <td class="text-right text-red">+9,648</td>
+          <td>—</td>
+          <td class="text-right text-muted">—</td>
+        </tr>
+        <tr style="font-weight:bold">
+          <td>减仓合计</td>
+          <td class="text-right text-red">+37,688</td>
+          <td>加仓合计</td>
+          <td class="text-right text-green">-59,338</td>
+        </tr>
+        <tr style="background:rgba(59,130,246,0.1)">
+          <td colspan="3">净增资金需求（从现金/其他板块调入）</td>
+          <td class="text-right text-yellow">+21,650</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:12px;color:#94a3b8;margin-top:8px">
+    注：招行加仓分4批执行，上表为全部4批合计。实际执行中可根据资金情况灵活调整批次。减仓释放资金先用于招行第一批（立即）+第二批（限价），剩余资金等待回调触发。
+  </p>
+</div>
+
+<!-- ===== 7. 仓位变化对比 ===== -->
+<div class="chart-card">
+  <h2>各银行仓位变化（当前 → 目标）</h2>
+  <div class="chart-container-sm">
+    <canvas id="changeChart"></canvas>
+  </div>
+  <div class="table-wrap" style="margin-top:16px">
+    <table>
+      <thead>
+        <tr>
+          <th>银行</th>
+          <th class="text-center">当前持股</th>
+          <th class="text-center">当前市值</th>
+          <th class="text-center">当前占比</th>
+          <th class="text-center">目标持股</th>
+          <th class="text-center">目标市值</th>
+          <th class="text-center">目标占比</th>
+          <th class="text-center">变动</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>招商银行</td>
+          <td class="text-center">900</td>
+          <td class="text-center">35,658</td>
+          <td class="text-center">2.46%</td>
+          <td class="text-center text-green">2,200</td>
+          <td class="text-center text-green">87,164</td>
+          <td class="text-center text-green">6.01%</td>
+          <td class="text-center text-green arrow-up">+1,300股</td>
+        </tr>
+        <tr>
+          <td>交通银行</td>
+          <td class="text-center">6,800</td>
+          <td class="text-center">49,776</td>
+          <td class="text-center">3.43%</td>
+          <td class="text-center text-green">8,200</td>
+          <td class="text-center text-green">60,024</td>
+          <td class="text-center text-green">4.14%</td>
+          <td class="text-center text-green arrow-up">+1,400股</td>
+        </tr>
+        <tr>
+          <td>兴业银行</td>
+          <td class="text-center">4,200</td>
+          <td class="text-center">78,120</td>
+          <td class="text-center">5.39%</td>
+          <td class="text-center text-red">3,500</td>
+          <td class="text-center text-red">65,100</td>
+          <td class="text-center text-red">4.49%</td>
+          <td class="text-center text-red arrow-down">-700股</td>
+        </tr>
+        <tr>
+          <td>南京银行</td>
+          <td class="text-center">6,300</td>
+          <td class="text-center">72,198</td>
+          <td class="text-center">4.98%</td>
+          <td class="text-center text-red">5,000</td>
+          <td class="text-center text-red">57,300</td>
+          <td class="text-center text-red">3.95%</td>
+          <td class="text-center text-red arrow-down">-1,300股</td>
+        </tr>
+        <tr>
+          <td>建设银行</td>
+          <td class="text-center">2,800</td>
+          <td class="text-center">30,380</td>
+          <td class="text-center">2.10%</td>
+          <td class="text-center text-red">1,900</td>
+          <td class="text-center text-red">20,615</td>
+          <td class="text-center text-red">1.42%</td>
+          <td class="text-center text-red arrow-down">-900股</td>
+        </tr>
+        <tr style="font-weight:bold;background:rgba(59,130,246,0.1)">
+          <td>合计</td>
+          <td class="text-center">21,000</td>
+          <td class="text-center">266,132</td>
+          <td class="text-center">18.36%</td>
+          <td class="text-center">20,800</td>
+          <td class="text-center">290,203</td>
+          <td class="text-center text-green">20.01%</td>
+          <td class="text-center text-yellow arrow-flat">-200股(结构优化)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:12px;color:#94a3b8;margin-top:8px">
+    价格基准：招行39.62 / 交行7.32 / 兴业18.60 / 南京11.46 / 建行10.85（各银行分析时收盘价，2026-07-28~31）。实际执行时以实时行情为准。
+  </p>
+</div>
+
+<!-- ===== 8. 关键时间节点 ===== -->
+<div class="chart-card">
+  <h2>关键时间节点与执行节奏</h2>
+  <div class="timeline-item">
+    <div class="timeline-date">8/3-8/10</div>
+    <div class="timeline-content">
+      <strong>交通银行除权窗口期</strong> — 仅买不卖，网格卖单暂停。此期间可执行招行第一批加仓（100股@现价）。
+    </div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-date">8/4-8/10</div>
+    <div class="timeline-content">
+      <strong>减仓窗口期（建行+南京）</strong> — 建行第一批-500股@10.80-11.00；南京银行若RSI>80触发战术获利-1,300股@11.50-11.64。
+    </div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-date">8/10-8/20</div>
+    <div class="timeline-content">
+      <strong>交行窗口期结束+招行第二批</strong> — 交行网格恢复正常；招行第二批限价200股@37.5-38.0（30天有效期）。建行第二批-400股@10.50-10.70（若触发）。兴业T1 -700股@18.67-18.80。
+    </div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-date">8月底</div>
+    <div class="timeline-content">
+      <strong>中报披露窗口（所有银行）</strong> — 关注：(1)招行NIM/不良率/中期分红是否延续；(2)兴业Q2 ROE是否≥9%+股东户数是否下降；(3)南京Q3 ROE裁决（若<11.8%再减500股）；(4)建行按揭不良是否>1.0%；(5)交行ROE是否稳定≥7.3%。
+    </div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-date">9月-10月</div>
+    <div class="timeline-content">
+      <strong>招行第三批+交行加仓窗口</strong> — 若招行回调至≤37.0（PB≤0.85）执行第三批+500股；交行若回调至MA20(6.82)+RSI<50执行T1加仓+1,400股。
+    </div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-date">10月底</div>
+    <div class="timeline-content">
+      <strong>Q3季报裁决（南京银行关键节点）</strong> — 若ROE≥12%企稳可考虑停止减仓；若<11.5%加速下滑则减至3,500股。
+    </div>
+  </div>
+</div>
+
+<!-- ===== 9. 风险提示与注意事项 ===== -->
+<div class="chart-card">
+  <h2>风险提示与注意事项</h2>
+  <h3>⚠️ 执行纪律</h3>
+  <table>
+    <tr><th>规则</th><th>说明</th></tr>
+    <tr><td>单标的仓位上限</td><td>≤20%（调整后最大单标的为招行6.01%，远低于上限）</td></tr>
+    <tr><td>止损规则</td><td>单标的-20%（按成本价计算），止损后不立即重建仓</td></tr>
+    <tr><td>除权窗口期</td><td>交行至8/10仅买不卖；其他银行除权日同理</td></tr>
+    <tr><td>红利网格策略</td><td>2.18%间距金字塔网格继续运行，本计划为「主动调整」层，与网格「自动执行」层互补</td></tr>
+  </table>
+
+  <h3>⚠️ 关键风险</h3>
+  <table>
+    <tr><th>风险</th><th>影响标的</th><th>监控指标</th><th>触发动作</th></tr>
+    <tr><td>银行息差持续收窄</td><td>全板块</td><td>LPR变化、NIM<1.30%</td><td>暂停加仓，评估减仓</td></tr>
+    <tr><td>房地产风险传导</td><td>建行(按揭)、招行(零售)</td><td>按揭不良率、零售不良率</td><td>建行按揭不良>1.0%→减至800股</td></tr>
+    <tr><td>ROE加速下滑</td><td>南京、兴业</td><td>季度ROE</td><td>南京<11.5%→减至3,500；兴业<8.5%→评估清仓</td></tr>
+    <tr><td>分红削减</td><td>建行(已减)、交行(已减)</td><td>中报/年报分红方案</td><td>若招行取消中期分红→重新评估</td></tr>
+    <tr><td>系统性风险</td><td>全板块</td><td>银行指数跌幅>10%</td><td>暂停所有加仓，启动减仓评估</td></tr>
+  </table>
+
+  <h3>📋 数据来源</h3>
+  <table>
+    <tr><th>分析报告</th><th>分析日期</th><th>结论</th></tr>
+    <tr><td>南京银行(601009) 5阶段12专家分析</td><td>2026-07-29</td><td>HOLD偏空</td></tr>
+    <tr><td>兴业银行(601166) 5阶段12专家分析</td><td>2026-07-28</td><td>HOLD偏空</td></tr>
+    <tr><td>交通银行(601328) 真·多Agent辩论裁决</td><td>2026-07-30</td><td>HOLD偏多</td></tr>
+    <tr><td>招商银行(600036) 基本面研究(红利可持续性)</td><td>2026-08-01</td><td>HOLD偏多→BUY</td></tr>
+    <tr><td>建设银行(601939) 5阶段12专家分析</td><td>2026-08-01</td><td>SELL减持30-35%</td></tr>
+    <tr><td>招商+建行联合分析</td><td>2026-08-01</td><td>招行BUY / 建行SELL</td></tr>
+  </table>
+</div>
+
+<div class="disclaimer">
+  ⚠️ <strong>免责声明</strong>：本计划基于历史分析报告综合制定，所有分析由 AI 基于公开信息整理生成，仅供参考，不构成任何投资建议或个股推荐。市场有风险，投资需谨慎。实际执行时请以最新行情和财报数据为准，并结合个人风险承受能力做出决策。过往分析结论不代表未来表现。
+</div>
+
+<script>
+// ===== Chart 1: Current vs Target Allocation (Stacked Bar) =====
+const ctx1 = document.getElementById('allocChart').getContext('2d');
+new Chart(ctx1, {
+  type: 'bar',
+  data: {
+    labels: ['当前', '目标'],
+    datasets: [
+      { label: '招商银行', data: [35658, 87164], backgroundColor: '#22c55e' },
+      { label: '交通银行', data: [49776, 60024], backgroundColor: '#3b82f6' },
+      { label: '兴业银行', data: [78120, 65100], backgroundColor: '#f59e0b' },
+      { label: '南京银行', data: [72198, 57300], backgroundColor: '#ef4444' },
+      { label: '建设银行', data: [30380, 20615], backgroundColor: '#a855f7' },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { size: 12 }, padding: 12 } },
+      tooltip: {
+        callbacks: {
+          label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString()}元 (${(ctx.parsed.y/1450000*100).toFixed(2)}%)`,
+          footer: (items) => {
+            const total = items.reduce((sum, item) => sum + item.parsed.y, 0);
+            return `合计: ${total.toLocaleString()}元 (${(total/1450000*100).toFixed(2)}%)`;
+          }
+        }
+      }
+    },
+    scales: {
+      x: { stacked: true, ticks: { color: '#cbd5e1', font: { size: 14 } }, grid: { color: '#334155' } },
+      y: { stacked: true, ticks: { color: '#94a3b8', callback: (v) => (v/10000).toFixed(1) + '万' }, grid: { color: '#334155' } }
+    }
+  }
+});
+
+// ===== Chart 2: Capital Flow (Bar) =====
+const ctx2 = document.getElementById('flowChart').getContext('2d');
+new Chart(ctx2, {
+  type: 'bar',
+  data: {
+    labels: ['南京银行\n(减仓)', '兴业银行\n(减仓)', '建设银行\n(减仓)', '招商银行\n(加仓)', '交通银行\n(加仓)'],
+    datasets: [{
+      label: '资金流向',
+      data: [14950, 13090, 9648, -49790, -9548],
+      backgroundColor: ['#4ade80', '#4ade80', '#4ade80', '#f87171', '#f87171'],
+      borderWidth: 0,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: (ctx) => {
+            const v = ctx.parsed.y;
+            return v > 0 ? `释放: +${v.toLocaleString()}元` : `投入: ${v.toLocaleString()}元`;
+          }
+        }
+      }
+    },
+    scales: {
+      x: { ticks: { color: '#cbd5e1', font: { size: 11 } }, grid: { display: false } },
+      y: { ticks: { color: '#94a3b8', callback: (v) => (v/10000).toFixed(1) + '万' }, grid: { color: '#334155' } }
+    }
+  }
+});
+
+// ===== Chart 3: Share Count Change =====
+const ctx3 = document.getElementById('changeChart').getContext('2d');
+new Chart(ctx3, {
+  type: 'bar',
+  data: {
+    labels: ['招商银行', '交通银行', '兴业银行', '南京银行', '建设银行'],
+    datasets: [
+      { label: '当前持股', data: [900, 6800, 4200, 6300, 2800], backgroundColor: '#475569', borderRadius: 4 },
+      { label: '目标持股', data: [2200, 8200, 3500, 5000, 1900], backgroundColor: '#3b82f6', borderRadius: 4 },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { color: '#cbd5e1', padding: 12 } },
+      tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString()}股` } }
+    },
+    scales: {
+      x: { ticks: { color: '#cbd5e1' }, grid: { display: false } },
+      y: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
