@@ -328,9 +328,9 @@ tags: [方法论, 投资范式, 分析框架, 红利投资, AI协作, 交易分�
 
 ## 一、raw/ HTML 报告归档（首次与再次通用）
 
-- 每次分析（无论首次还是再次）都**新增一份** HTML 报告至 `raw/`，文件名 `<名称>分析-<日期>.html`（日期带连字符，如 `南京银行分析-2026-08-24.html`）；
+- 每次分析（无论首次还是再次）都**新增一份** HTML 报告至知识库根级 `raw/`（默认 `D:\PS_wb\.workbuddy\workbuddy-backup\raw\`），文件名 `<名称>分析-<日期>.html`（日期带连字符，如 `南京银行分析-2026-08-24.html`）；**严禁在 `wiki/raw/` 下双份归档或新建子目录**；
 - **历史报告全部保留**，不覆盖、不删除——这是知识库可追溯性的根基（参考南京银行 entity 页 sources 列了 `2026-07-29` 与 `2026-08-24` 两份 HTML）；
-- 同时在 `deliverables/trading-agent/` 保留一份交付件副本（若该路径在用）；
+- 交付件正本、`_phase1`–`_phase6` 过程稿、调试截图及 `_scratch/` 临时文件一律保留在外部工作区 `TAT_DELIV_ROOT`（默认 `D:\PS_DSH\deliverables\trading-agent`），**严禁写入知识库仓库根目录（`D:\PS_wb\.workbuddy\workbuddy-backup`）内**；
 - HTML 须自包含（内联 Chart.js / SVG，双击可直接打开）。
 
 ## 二、首次分析入库流程

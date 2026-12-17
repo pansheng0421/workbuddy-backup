@@ -18,3 +18,15 @@ $RECYCLE.BIN/
 
 # ===== 日志 =====
 *.log
+
+# ===== Agent 运行产物与临时调试文件（不入知识库）=====
+/deliverables/
+/wiki/raw/
+/_*.py
+/_*.csv
+/_*.txt
+/_tmp_*
+/_dbg*
+__pycache__/
+*.pyc
+
