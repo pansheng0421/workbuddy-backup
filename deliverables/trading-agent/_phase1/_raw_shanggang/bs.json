@@ -1,0 +1,22 @@
+﻿{
+  "msg": "操作成功",
+  "suc": true,
+  "traceId": "7d401348900a4f3c8a2314cd80ff000c",
+  "code": "200",
+  "data": {
+    "seParams": {},
+    "requestId": "7d401348900a4f3c8a2314cd80ff000c",
+    "apiData": {
+      "apiRecall": [],
+      "entity": [
+        {
+          "market": "CH",
+          "code": "600018.SH",
+          "name": "上港集团",
+          "type": "stock"
+        }
+      ]
+    },
+    "extraParams": {}
+  }
+}

@@ -1,0 +1,58 @@
+﻿{
+  "msg": "操作成功",
+  "suc": true,
+  "traceId": "34c909b32c3d451cab5a8a4e30722d75",
+  "code": "200",
+  "data": {
+    "seParams": {},
+    "requestId": "34c909b32c3d451cab5a8a4e30722d75",
+    "apiData": {
+      "apiRecall": [],
+      "entity": [
+        {
+          "market": "CH",
+          "code": "600018.SH",
+          "name": "上港集团",
+          "type": "stock"
+        },
+        {
+          "market": "HK",
+          "code": "06198.HK",
+          "name": "青岛港",
+          "type": "stock"
+        },
+        {
+          "market": "CH",
+          "code": "601298.SH",
+          "name": "青岛港",
+          "type": "stock"
+        },
+        {
+          "market": "CH",
+          "code": "601000.SH",
+          "name": "唐山港",
+          "type": "stock"
+        },
+        {
+          "market": "CH",
+          "code": "601018.SH",
+          "name": "宁波港",
+          "type": "stock"
+        },
+        {
+          "market": "CH",
+          "code": "001872.SZ",
+          "name": "招商港口",
+          "type": "stock"
+        },
+        {
+          "market": "HK",
+          "code": "00144.HK",
+          "name": "招商局港口",
+          "type": "stock"
+        }
+      ]
+    },
+    "extraParams": {}
+  }
+}
